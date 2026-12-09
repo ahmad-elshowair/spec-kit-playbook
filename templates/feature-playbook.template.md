@@ -16,7 +16,7 @@
 > **Rules:**
 > 1. Open a **fresh chat session** wherever `New Chat?` is **Yes** — disk artifacts (`spec.md`, `plan.md`, `tasks.md`) are your compressed memory.
 > 2. Look up concrete tools, models, and effort levels by Role in [ai-roster.md](../ai-roster.md).
-> 3. **Reviewer Rule:** Items inside `checklists/` are reviewer-owned (`[ ]` / `[x]`); no generation step toggles them.
+> 3. **Reviewer Rule:** Items inside `checklists/` are reviewer-owned (`[ ]` / `[x]`); Step 4 leaves all items unchecked (`[ ]`), and items are only toggled to `[x]` during **Step 4b** (after human-approved spec fixes) or **Step 9** (final verification).
 
 | Step | Roster Role | New Chat? | Plug-in | Output | Status |
 | :---: | :--- | :---: | :--- | :--- | :--- |
@@ -25,6 +25,7 @@
 | `2` | `T1 (Author)` | **Yes** | — | `{{SPEC_DIR}}/spec.md` | {{STEP2_STATUS}} |
 | `3` | `T2 (Auditor ≠ Step 2)` | **Yes** | EGM *(if L)* | `## Clarifications` in `spec.md` | {{STEP3_STATUS}} |
 | `4` | `T4 (Clerk)` | **Yes** | — | `{{SPEC_DIR}}/checklists/` | {{STEP4_STATUS}} |
+| `4b` | `T2 (Auditor ≠ Step 2)` | **Yes** | — | Reconciled `spec.md` + `[x]` `checklists/` | {{STEP4B_STATUS}} |
 | `5` | `T1 (Architect)` | **Yes** | Archify *(if schema/auth)* | `{{SPEC_DIR}}/plan.md` (+ `research.md`) | {{STEP5_STATUS}} |
 | `6` | `T4 (Clerk)` | **Yes** | — | `{{SPEC_DIR}}/tasks.md` | {{STEP6_STATUS}} |
 | `7` | `T2 (Auditor ≠ Step 5)` | **Yes** | — | Parity audit (may amend plan/tasks) | {{STEP7_STATUS}} |
@@ -52,6 +53,7 @@
 - **Step 1 (Constitution):** `best-practices`
 - **Step 2 (Specify):** `domain-modeling` *(optional)* + *(≤ 2 UI/UX skills from Layer 2 if applicable)*
 - **Step 3 (Clarify):** `grilling` *(optional)*
+- **Step 4b (Reconcile):** `spec-review-best-practices`, `caveman-review`
 - **Step 5 (Plan):** `codebase-design`, `ponytail` *(+ 1 Backend/Auth/Migration skill if applicable)*
 - **Step 7 (Analyze):** `spec-review-best-practices`, `caveman-review`
 - **Step 8 — Phase A (Backend / DB):** `tdd`, `ponytail`, `caveman-commit` *(swap in `nodejs-backend-patterns` / `security-audit` per phase focus, staying within the filter)*
@@ -162,6 +164,34 @@ Generate binary `[ ]` reviewer verification gates inside {{SPEC_DIR}}/checklists
 ```
 
 **Compliance Check:** Checklist items are binary and testable; reviewer-owned `[ ]` markers left unchecked.
+
+---
+
+## Step 4b: Spec-Checklist Reconciliation Gate *(Pre-Plan Audit)*
+
+> **Roster:** `T2 (Auditor — opposite family from Step 2)` (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes · **Profile S:** Skipped
+
+```prompt
+/speckit-reconcile
+
+Read {{PROJECT_CONTEXT_PATH}}, `.specify/memory/constitution.md`, {{SPEC_DIR}}/spec.md, and all files in {{SPEC_DIR}}/checklists/.
+
+Invoke skills (3-Question Admission Filter):
+$spec-review-best-practices
+$caveman-review
+
+Run a 2-turn human-in-the-loop reconciliation before Step 5 (/speckit-plan):
+
+Turn 1 — Read-only Audit (DO NOT edit files or check off boxes yet):
+1. Cross-check every `[ ]` item in {{SPEC_DIR}}/checklists/ against {{SPEC_DIR}}/spec.md and `.specify/memory/constitution.md`.
+2. Flag every gap, contradiction, unmeasurable success criterion, phantom feature, or constitution mismatch, and propose concrete wording/requirement fixes.
+
+Turn 2 — Apply & Gate (ONLY after explicit user approval of product/scope decisions):
+1. Apply approved fixes to {{SPEC_DIR}}/spec.md (and fix any stale article/requirement citations in {{SPEC_DIR}}/checklists/).
+2. Re-verify every checklist item against the updated spec and toggle `[x]` ONLY on items that truly pass.
+```
+
+**Compliance Check:** Zero unaddressed `HIGH`/`CRITICAL` gaps; `100%` of checklist items `[x]` (or explicitly waived with rationale) before Step 5 (`/speckit-plan`).
 
 ---
 
@@ -307,6 +337,7 @@ Converge {{SPEC_DIR}}/:
 | `2` | | | | |
 | `3` | | | | |
 | `4` | | | | |
+| `4b` | | | | |
 | `5` | | | | |
 | `6` | | | | |
 | `7` | | | | |

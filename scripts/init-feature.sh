@@ -96,6 +96,7 @@ STEP1_STATUS="⬜ Pending"
 STEP2_STATUS="⬜ Pending"
 STEP3_STATUS="⬜ Pending"
 STEP4_STATUS="⬜ Pending"
+STEP4B_STATUS="⬜ Pending"
 STEP5_STATUS="⬜ Pending"
 STEP6_STATUS="⬜ Pending"
 STEP7_STATUS="⬜ Pending"
@@ -108,6 +109,7 @@ case "${PROFILE}" in
     STEP1_STATUS="⏭️ Skipped (Profile S)"
     STEP3_STATUS="⏭️ Skipped (Profile S)"
     STEP4_STATUS="⏭️ Skipped (Profile S)"
+    STEP4B_STATUS="⏭️ Skipped (Profile S)"
     STEP6_STATUS="⏭️ Skipped (Profile S)"
     STEP7_STATUS="⏭️ Skipped (Profile S)"
     ACTIVE_PLUGINS="None (Profile S)"
@@ -146,6 +148,7 @@ awk \
   -v s2="${STEP2_STATUS}" \
   -v s3="${STEP3_STATUS}" \
   -v s4="${STEP4_STATUS}" \
+  -v s4b="${STEP4B_STATUS}" \
   -v s5="${STEP5_STATUS}" \
   -v s6="${STEP6_STATUS}" \
   -v s7="${STEP7_STATUS}" \
@@ -177,6 +180,7 @@ function replace_all(str, pat, rep,    pos, out, plen) {
   line = replace_all(line, "{{STEP2_STATUS}}", s2)
   line = replace_all(line, "{{STEP3_STATUS}}", s3)
   line = replace_all(line, "{{STEP4_STATUS}}", s4)
+  line = replace_all(line, "{{STEP4B_STATUS}}", s4b)
   line = replace_all(line, "{{STEP5_STATUS}}", s5)
   line = replace_all(line, "{{STEP6_STATUS}}", s6)
   line = replace_all(line, "{{STEP7_STATUS}}", s7)
