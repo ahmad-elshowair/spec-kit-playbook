@@ -3,8 +3,8 @@
 A reusable **Spec-Kit (`0 → 9`) engineering workflow template** built for solo portfolio apps and team repositories alike. It combines:
 
 - **Size Profiles (`S / M / L`)** so small bugfixes stay fast and greenfield builds get deep gating.
-- **A Master AI Roster** ([ai-roster.md](./ai-roster.md)) mapping Tool + Best Model + Fallback Model (Unavailable / Limit) + Effort Level + `Orchestrator` placement + the Two-Brain Rule (`Author ≠ Auditor`).
-- **A Two-Layer Skill Architecture** ([skills-catalog.md](./skills-catalog.md)) separating Universal Core Skills from App-Type Skill Packs (capped at `≤ 3` skills per turn).
+- **A Master AI Roster** ([ai-roster.md](./ai-roster.md)) mapping Tool + Best Model + Fallback Model (Unavailable / Limit) + Effort Level + `Orchestrator` placement + the Two-Brain Rule (`Author ≠ Auditor`), Fallback & Quota Continuity, and 2-Strike Escalation.
+- **A Two-Layer Skill Architecture** ([skills-catalog.md](./skills-catalog.md)) separating Universal Core Skills from App-Type Skill Packs, governed by the **3-Question Skill Admission Filter (`Policy WHAT` vs. `Playbook HOW`)** (soft cap `≤ 3` heavy domain skills per step/phase) and **Step 7b Finding-to-Skill Routing**.
 - **Four Conditional Tool Plug-ins** ([tools-playbook.md](./tools-playbook.md)) — **Graphify**, **EGM**, **Floorplan**, and **Archify** — wired in only when a ticket profile warrants them.
 
 ---
@@ -40,12 +40,13 @@ flowchart LR
    cp tracker.template.md tracker.md
    ```
    Fill in `{{PLACEHOLDERS}}` in `project-context.md` (stack, paths, quality gates) and toggle on only the Layer 2 Skill Packs your app uses.
-3. **Review your AI Roster:** Open [ai-roster.md](./ai-roster.md) once to verify your active Best Models, Fallbacks (when unavailable or quota-limited), and Effort Levels. Feature playbooks mirror these defaults inline per step while keeping `ai-roster.md` as the single upgrade panel.
+3. **Review your AI Roster:** Open [ai-roster.md](./ai-roster.md) once to verify your active Best Models, Fallbacks (when unavailable or quota-limited), and Effort Levels. Feature playbooks mirror these defaults inline per step while keeping `ai-roster.md` as the single upgrade panel; per-project overrides go in `project-context.md` Section 8.
 4. **Generate a feature playbook:**
    ```bash
    ./scripts/init-feature.sh FEAT-001 user-profiles M
    ```
-   This creates `playbooks/feat-001-user-profiles.md` pre-configured for the chosen Size Profile (`S`, `M`, or `L`) with per-step Best Model, Fallback Model, and Effort Level ready to run.
+   This creates `playbooks/feat-001-user-profiles.md` pre-configured for the chosen Size Profile (`S`, `M`, or `L`) with per-step Best Model, Fallback Model, and Effort Level ready to run (pass `--out <dir>` if writing outside `./playbooks`).
+5. **Run the workflow & converge:** Execute Steps `0 → 7b` in fresh chat sessions (keeping artifacts local until Step `7b` closes), cut your Step 8 branch from an up-to-date `main` for phased TDD implementation with atomic Conventional Commits, and finish in Step 9 with a cross-family diff review, fresh gates on the exact final commit SHA, a Conventional Commits PR title (`≤ 72` chars), and an evidence-separated PR summary.
 
 ---
 
@@ -53,9 +54,19 @@ flowchart LR
 
 | Profile | Best For | Active Spec-Kit Steps | Plug-in Gates |
 | :--- | :--- | :--- | :--- |
-| **`S` — Small** | Bugfixes, small UI tweaks, copy/style fixes | `2 (Specify) → 5 (Plan) → 8 (Implement) → 9 (Converge)` *(skips `4b`, `7b`)* | None (zero ceremony overhead) |
-| **`M` — Medium** *(default)* | Standard full-stack features, new endpoints/screens | Full `0 → 9` incl. `4b` & `7b` | **Floorplan** at Steps 8–9 (+ **Archify** if DB schema or auth changes) |
-| **`L` — Large** | Greenfield products, auth/DB overhauls, unfamiliar repos | Full `0 → 9` incl. `4b` & `7b` | **Graphify** (Step 0) + **EGM** (Pre-Step 5) + **Archify** (Step 5/9) + **Floorplan** (Step 8/9) |
+| **`S` — Small** | Bugfixes, small UI tweaks, copy/style fixes | `2 (Specify) → 5 (Plan) → 8 (Implement) → 9 (Converge)` *(skips `0, 1, 3, 4, 4b, 6, 7, 7b`)* | None (zero ceremony overhead) |
+| **`M` — Medium** *(default)* | Standard full-stack features, new endpoints/screens | Full `0 → 9` incl. `4b` & `7b` *(skip `7b` when Step 7 reports `0` findings)* | **Floorplan** at Steps 8–9 (+ **Archify** if DB schema or auth changes) |
+| **`L` — Large** | Greenfield products, auth/DB overhauls, unfamiliar repos | Full `0 → 9` incl. `4b` & `7b` *(skip `7b` when Step 7 reports `0` findings)* | **Graphify** (Step 0) + **EGM** (Pre-Step 5) + **Archify** (Step 5/9) + **Floorplan** (Step 8/9) |
+
+---
+
+## Key Safeguards & Quality Gates
+
+- **Step 4b (`Spec-Checklist Reconcile`):** 2-turn human-in-the-loop pre-plan audit reconciling `checklists/` against `spec.md` and `constitution.md` before Step 5 (`/speckit-plan`).
+- **Step 7b (`Analyze Remediation Gate`):** Executes approved Step 7 findings (`CRITICAL`/`HIGH` mandatory; `MEDIUM`/`LOW` fixed or explicitly deferred) across `spec.md`, `plan.md`, `tasks.md`, and `checklists/` using domain-matched skills (`≤ 3`/batch) and outputs a **Findings Closure Matrix** before cutting the Step 8 branch (skipped on Profile `S` or when Step 7 reports `0` findings).
+- **3-Question Skill Admission Filter (`Policy WHAT` vs. `Playbook HOW`):** Admits a skill only if not already enforced by Constitution/CI, non-overlapping, and needed for procedural `HOW` in that exact phase (soft cap `≤ 3` heavy domain skills/step or phase; `4` if strictly orthogonal; `5+` signals splitting the phase).
+- **Two-Brain Rule, Fallback Continuity & 2-Strike Escalation:** Keeps `Author ≠ Auditor` across paired steps even when dropping to a fallback model during outages or quota limits; escalates Step 8 builders to `T1 Rescue` (`Claude Opus 5.5` at `XHigh`/`Max`) for 1 diagnostic turn after 2 consecutive failures.
+- **Article VII Hygiene & Step 9 PR Standards:** High-signal JSDoc/docstrings (intent, invariants, preconditions, outcomes — no zero-value `@param` boilerplate) and Step 9 PR output combining a Conventional Commits title (`≤ 72` chars) with an evidence-separated body (`SOURCE / LOCAL / CI / STAGING / ACCEPTANCE`).
 
 ---
 
@@ -73,17 +84,17 @@ Keep engineering scaffolding cleanly separated from application source code:
 
 | File | Purpose |
 | :--- | :--- |
-| [ai-roster.md](./ai-roster.md) | 4-Tier Brain Architecture, `Orchestrator` guidance, Step `0–9` Tool + Best Model + Fallback (Unavailable / Limit) + Effort roster |
-| [skills-catalog.md](./skills-catalog.md) | Layer 1 Universal Core Skills + Layer 2 App-Type Skill Packs + `≤ 3` skill budget rule |
+| [ai-roster.md](./ai-roster.md) | 4-Tier Brain Architecture, `Orchestrator` guidance, Step `0–9` (incl. `4b` & `7b`) Best/Fallback models, Effort scale, `Author ≠ Auditor`, Fallback Continuity, and 2-Strike Escalation |
+| [skills-catalog.md](./skills-catalog.md) | 3-Question Skill Admission Filter (`Policy WHAT` vs. `Playbook HOW`), Layer 1 Core Skills, Layer 2 App-Type Packs, and Step 7b Finding-to-Skill Routing |
 | [tools-playbook.md](./tools-playbook.md) | Trigger rules, commands, and git hygiene for Graphify, EGM, Floorplan, and Archify |
-| [project-context.template.md](./project-context.template.md) | Single source of truth per project (stack, paths, quality gates, active skill packs) |
-| [tracker.template.md](./tracker.template.md) | Master backlog tracker + per-spec `0–9` step progress tables |
-| [templates/constitution.starter.md](./templates/constitution.starter.md) | Stack-agnostic Articles `I–VII` starter constitution with SemVer governance |
-| [templates/feature-playbook.template.md](./templates/feature-playbook.template.md) | Parameterized `0–9` feature playbook with Artifact Map, prompts, and Telemetry Log |
+| [project-context.template.md](./project-context.template.md) | Single source of truth per project (stack, paths, quality gates, active skill packs, local `ai-roster.md` overrides) |
+| [tracker.template.md](./tracker.template.md) | Master backlog tracker + per-spec `0–9` (incl. `4b` & `7b`) step progress tables |
+| [templates/constitution.starter.md](./templates/constitution.starter.md) | Stack-agnostic Articles `I–VII` starter constitution (incl. Article VII JSDoc/docstring hygiene) with SemVer governance |
+| [templates/feature-playbook.template.md](./templates/feature-playbook.template.md) | Parameterized `0–9` (incl. `4b` & `7b`) feature playbook with inline Best/Fallback models, Artifact Map, Step 9 Conventional Commits PR title, and Telemetry Log |
 | [templates/pr-summary.template.md](./templates/pr-summary.template.md) | Evidence-separated PR template (`SOURCE / LOCAL / CI / STAGING / ACCEPTANCE`) |
-| [guides/git-and-pr-techniques.md](./guides/git-and-pr-techniques.md) | Trunk-based branching, rebase/squash-merge recovery, `.git/info/exclude`, solo vs. team PR flow |
-| [guides/token-hygiene.md](./guides/token-hygiene.md) | Hard context resets, `≤ 3` skill cap, deterministic gates, Effort escalation, telemetry |
-| [scripts/init-feature.sh](./scripts/init-feature.sh) | Generator script to scaffold `playbooks/<id>-<slug>.md` for Profile `S`, `M`, or `L` |
+| [guides/git-and-pr-techniques.md](./guides/git-and-pr-techniques.md) | Trunk-based branching (`0–7b` local before Step 8 branch), rebase/squash-merge recovery, `.git/info/exclude`, solo vs. team PR flow |
+| [guides/token-hygiene.md](./guides/token-hygiene.md) | Hard context resets, 3-Question Skill Admission Filter, deterministic gates, Effort discipline, fallback chains, 2-Strike escalation, telemetry |
+| [scripts/init-feature.sh](./scripts/init-feature.sh) | Generator script (`--out <dir>` supported) to scaffold `playbooks/<id>-<slug>.md` for Profile `S`, `M`, or `L` |
 
 ---
 
