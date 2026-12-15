@@ -34,6 +34,7 @@
 | `2` | `/speckit-specify` | ⬜ Pending | — | |
 | `3` | `/speckit-clarify` *(+ EGM if L)* | ⬜ Pending | — | |
 | `4` | `/speckit-checklist` | ⬜ Pending | — | |
+| `4b` | Spec-Checklist Reconciliation Gate *(skip if S)* | ⬜ Pending | — | |
 | `5` | `/speckit-plan` *(+ Archify if needed)* | ⬜ Pending | — | |
 | `6` | `/speckit-tasks` | ⬜ Pending | — | |
 | `7` | `/speckit-analyze` | ⬜ Pending | — | |

@@ -14,7 +14,8 @@ A reusable **Spec-Kit (`0 → 9`) engineering workflow template** built for solo
 ```mermaid
 flowchart LR
     S0["Step 0: Context & Audit"] --> S1["Steps 1-4: Constitution, Specify, Clarify, Checklist"]
-    S1 --> S5["Steps 5-7: Plan, Tasks, Analyze"]
+    S1 --> S4b["Step 4b: Spec-Checklist Reconcile"]
+    S4b --> S5["Steps 5-7: Plan, Tasks, Analyze"]
     S5 --> S8["Step 8: Phased Implement"]
     S8 --> S9["Step 9: Converge & PR"]
 
@@ -51,9 +52,9 @@ flowchart LR
 
 | Profile | Best For | Active Spec-Kit Steps | Plug-in Gates |
 | :--- | :--- | :--- | :--- |
-| **`S` — Small** | Bugfixes, small UI tweaks, copy/style fixes | `2 (Specify) → 5 (Plan) → 8 (Implement) → 9 (Converge)` | None (zero ceremony overhead) |
-| **`M` — Medium** *(default)* | Standard full-stack features, new endpoints/screens | Full `0 → 9` | **Floorplan** at Steps 8–9 (+ **Archify** if DB schema or auth changes) |
-| **`L` — Large** | Greenfield products, auth/DB overhauls, unfamiliar repos | Full `0 → 9` | **Graphify** (Step 0) + **EGM** (Pre-Step 5) + **Archify** (Step 5/9) + **Floorplan** (Step 8/9) |
+| **`S` — Small** | Bugfixes, small UI tweaks, copy/style fixes | `2 (Specify) → 5 (Plan) → 8 (Implement) → 9 (Converge)` *(skips `4b`)* | None (zero ceremony overhead) |
+| **`M` — Medium** *(default)* | Standard full-stack features, new endpoints/screens | Full `0 → 9` incl. `4b` | **Floorplan** at Steps 8–9 (+ **Archify** if DB schema or auth changes) |
+| **`L` — Large** | Greenfield products, auth/DB overhauls, unfamiliar repos | Full `0 → 9` incl. `4b` | **Graphify** (Step 0) + **EGM** (Pre-Step 5) + **Archify** (Step 5/9) + **Floorplan** (Step 8/9) |
 
 ---
 

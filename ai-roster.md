@@ -26,7 +26,7 @@ Optimize **total delivery cost** (tokens + rework loops + review time), not raw 
   - **Step 8** (tight multi-file UI/refactor phases built inside Antigravity where Plan-then-Execute safety matters)
   - **Step 9** (running final release gates, fixing small review findings, syncing `tasks.md` and `tracker.md`)
 - **Skip `Orchestrator`** when a step is pure reasoning or pure mechanical conversion:
-  - Pure design/critique (`Steps 2, 3, 5, 7`) → use a direct flagship model (`High` / `XHigh`) to avoid handoff overhead.
+  - Pure design/critique (`Steps 2, 3, 4b [Turn 1], 5, 7`) → use a direct flagship model (`High` / `XHigh`) to avoid handoff overhead (`Orchestrator` is optional for `Step 4b [Turn 2]` apply & gate).
   - Pure structured conversion (`Steps 4, 6`) → use direct `Gemini Flash` (or `GLM-5.3`) for speed and minimal cost.
 
 ---
@@ -40,6 +40,7 @@ Optimize **total delivery cost** (tokens + rework loops + review time), not raw 
 | **2. Specify** | `T1` *(Author)* | Antigravity | `Claude Opus 5.5` | **`High`** | Bump to `XHigh` for complex multi-role, payment, or security specs. |
 | **3. Clarify** | `T2` *(Auditor)* | Antigravity | `Gemini 4 Neon / Hydrogen` | **`XHigh`** | Deliberate family switch (`Claude → Gemini`); add **EGM** on Profile L / greenfield. |
 | **4. Checklist** | `T4` *(Clerk)* | Antigravity *(or ZCode)* | `Gemini Flash` *(or `GLM-5.3`)* | **`Low`** | Mechanical conversion of locked FR/SC — never needs `Orchestrator` or `High`. |
+| **4b. Reconcile** | `T2` *(Auditor)* | Antigravity | `Gemini 4 Neon / Hydrogen` *(opposite Step 2 family)* | **`High`** | 2-turn audit of `checklists/` vs `spec.md` + `constitution.md` before Plan; skip on Profile S; bump to `XHigh` on Profile L. |
 | **5. Plan** | `T1` *(Architect)* | Antigravity | `Claude Opus 5.5` *(or `Gemini 4 Neon / Hydrogen` for UI-heavy)* | **`XHigh`** | Bump to **`Max`** only on Profile L greenfield, auth, or DB migrations; `High` for simple Profile S. |
 | **6. Tasks** | `T4` *(Clerk)* | Antigravity *(or ZCode)* | `Gemini Flash` *(or `GLM-5.3`)* | **`Low`** | Mechanical slicing of locked `plan.md`. |
 | **7. Analyze** | `T2` *(Auditor)* | Antigravity | `Gemini 4 Neon / Hydrogen` *(opposite Step 5 family)* | **`High`** | Cross-artifact parity check (`spec ↔ plan ↔ tasks`); bump to `XHigh` on Profile L / multi-service contracts. |
