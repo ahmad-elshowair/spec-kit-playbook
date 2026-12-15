@@ -277,7 +277,7 @@ $<phase-skill-2>
 $caveman-commit
 
 Rules:
-1. Follow TDD / minimal diff; preserve existing helpers and unrelated comments.
+1. Follow TDD / minimal diff; preserve existing helpers and unrelated comments, and follow Article VII documentation hygiene (high-signal JSDoc/docstrings explaining intent/invariants; no zero-value @param boilerplate).
 2. Run ALL binding quality gates from {{PROJECT_CONTEXT_PATH}} after completing the phase.
 3. 2-Strike Escalation: if the same bug or test fails twice, STOP looping and hand exact error + diff to your T1 Rescue model (see ai-roster.md) for 1 diagnostic turn.
 4. On GREEN: mark `T00X–T00Y` complete in tasks.md, propose one concise Conventional Commit message (`<type>(<scope>): <summary>` referencing `T00X–T00Y` and `{{TICKET_ID}}`), and STOP for approval before committing.
