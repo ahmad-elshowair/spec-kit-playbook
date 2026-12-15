@@ -30,8 +30,8 @@ Treat `constitution.md` as **Layer 0** (always-on policy — **WHAT** must hold)
 | **4b. Reconcile** | `spec-review-best-practices`, `caveman-review` | 2-turn pre-plan audit reconciling `checklists/` against `spec.md` + `constitution.md` |
 | **5. Plan** | `codebase-design`, `ponytail` *(+ `safe-refactor` or `migration` when applicable)* | Deep modules, smallest complete change, reversible transitions |
 | **6. Tasks** | *(None — keep prompt lean)* | Pure dependency-ordered task slicing |
-| **7. Analyze** | `spec-review-best-practices`, `caveman-review` | Read-only audit outputting `CRITICAL/HIGH/MEDIUM/LOW` findings + project-specific recommendations + skills |
-| **7b. Remediate** | *Dynamic by Step 7 finding domain (`≤ 3` heavy skills/batch — see Step 7b Routing Table below)* | Executes approved Step 7 findings (`CRITICAL/HIGH/MEDIUM/LOW`) across `spec.md`, `plan.md`, `tasks.md`, `checklists/` before Step 8 |
+| **7. Analyze** | `spec-review-best-practices`, `caveman-review` | Read-only on `spec.md`/`plan.md`/`tasks.md`/`checklists/` and app code; writes `CRITICAL/HIGH/MEDIUM/LOW` findings (location, project-specific recommendations, best skills) to `specs/<id>-<slug>/analyze.md` when findings `≥ 1` |
+| **7b. Remediate** | *Dynamic by Step 7 finding domain (`≤ 3` heavy skills/batch — see Step 7b Routing Table below)* | Executes approved findings from `specs/<id>-<slug>/analyze.md` (`CRITICAL/HIGH/MEDIUM/LOW`) across `spec.md`, `plan.md`, `tasks.md`, `checklists/` before Step 8 |
 | **8. Implement** | `tdd` *(or `surgical-patch` for small bugs)*, `ponytail`, `caveman-commit` | Test-first, minimal diff, clean Conventional Commits |
 | **9. Converge** | `speckit-code-review` *(or `ponytail-review`)*, `verify-and-stop`, `pr` | Diff audit + fresh gate proof + structured PR body |
 

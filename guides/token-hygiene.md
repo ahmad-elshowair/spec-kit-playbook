@@ -8,7 +8,7 @@
 
 Never run Steps `1 → 9` inside one giant chat thread. Every new turn re-sends the entire conversation history (quadratic input-token cost) and pollutes attention with stale drafts.
 
-- Your Spec-Kit files on disk (`spec.md`, `plan.md`, `tasks.md`, `project-context.md`) **are** your compressed memory.
+- Your Spec-Kit files on disk (`spec.md`, `plan.md`, `tasks.md`, `analyze.md`, `project-context.md`) **are** your compressed memory.
 - Open a **fresh chat session** at every Spec-Kit step and at every Step 8 implementation phase boundary.
 
 ---
