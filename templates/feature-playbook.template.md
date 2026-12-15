@@ -376,7 +376,7 @@ Converge {{SPEC_DIR}}/:
 1. Audit the full branch diff (`git diff main...HEAD`) for correctness, security, accessibility, minimal scope, and constitution compliance.
 2. Re-execute every binding quality gate and checklist verification fresh on the exact final commit SHA (record exact denominators).
 3. Update tracker.md and this playbook's Artifact Map, Session Log, and Telemetry Log.
-4. Draft the final PR summary using templates/pr-summary.template.md, separating SOURCE / LOCAL / CI / STAGING / ACCEPTANCE and listing anything Not Verified honestly.
+4. Draft the final PR title (Conventional Commits, `≤ 72` chars, e.g. `feat(scope): imperative summary`) and PR body using templates/pr-summary.template.md (and `$pr` formatting), separating SOURCE / LOCAL / CI / STAGING / ACCEPTANCE and listing anything Not Verified honestly.
 ```
 
 **Compliance Check:** All checklist items re-verified on exact final commit SHA; PR summary strictly honest; tracker updated.
