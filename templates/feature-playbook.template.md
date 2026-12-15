@@ -15,22 +15,23 @@
 
 > **Rules:**
 > 1. Open a **fresh chat session** wherever `New Chat?` is **Yes** — disk artifacts (`spec.md`, `plan.md`, `tasks.md`) are your compressed memory.
-> 2. Look up concrete tools, models, and effort levels by Role in [ai-roster.md](../ai-roster.md).
+> 2. Each row and step header mirrors **Best Tool & Model (Effort)** and **Fallback if Unavailable / Quota Limit (Effort)** from [ai-roster.md](../ai-roster.md) (override per project in [project-context.md]({{PROJECT_CONTEXT_PATH}}) Section 8; if fallback switches Author family in Steps `2`, `5`, or `8`, flip the paired Auditor/Reviewer so `Author ≠ Auditor`).
 > 3. **Reviewer Rule:** Items inside `checklists/` are reviewer-owned (`[ ]` / `[x]`); Step 4 leaves all items unchecked (`[ ]`), and items are only toggled to `[x]` during **Step 4b** (after human-approved spec fixes) or **Step 9** (final verification).
 
-| Step | Roster Role | New Chat? | Plug-in | Output | Status |
-| :---: | :--- | :---: | :--- | :--- | :--- |
-| `0` | `T4 / Long-Context` | **Yes** | Graphify *(if L)* | `Evidence Base` (`E1–En` below) | {{STEP0_STATUS}} |
-| `1` | `T1 (New) / T4 (Patch)` | **Yes** | — | `.specify/memory/constitution.md` | {{STEP1_STATUS}} |
-| `2` | `T1 (Author)` | **Yes** | — | `{{SPEC_DIR}}/spec.md` | {{STEP2_STATUS}} |
-| `3` | `T2 (Auditor ≠ Step 2)` | **Yes** | EGM *(if L)* | `## Clarifications` in `spec.md` | {{STEP3_STATUS}} |
-| `4` | `T4 (Clerk)` | **Yes** | — | `{{SPEC_DIR}}/checklists/` | {{STEP4_STATUS}} |
-| `4b` | `T2 (Auditor ≠ Step 2)` | **Yes** | — | Reconciled `spec.md` + `[x]` `checklists/` | {{STEP4B_STATUS}} |
-| `5` | `T1 (Architect)` | **Yes** | Archify *(if schema/auth)* | `{{SPEC_DIR}}/plan.md` (+ `research.md`) | {{STEP5_STATUS}} |
-| `6` | `T4 (Clerk)` | **Yes** | — | `{{SPEC_DIR}}/tasks.md` | {{STEP6_STATUS}} |
-| `7` | `T2 (Auditor ≠ Step 5)` | **Yes** | — | Parity audit (may amend plan/tasks) | {{STEP7_STATUS}} |
-| `8` | `T3 (Builder) + T1 Rescue` | **Yes / Phase** | Floorplan *(if M/L)* | Branch `{{BRANCH_NAME}}` + `tasks.md` | {{STEP8_STATUS}} |
-| `9` | `T2 (Reviewer ≠ Step 8) + T4 Docs` | **Yes** | Floorplan / Archify | PR summary + tracker `Done` | {{STEP9_STATUS}} |
+| Step | Role | Best Tool & Model (Effort) | Fallback if Unavailable / Limit (Effort) | New Chat? | Plug-in | Output | Status |
+| :---: | :--- | :--- | :--- | :---: | :--- | :--- | :--- |
+| `0` | `T4 / Long-Context` | Antigravity — `Gemini 4 Neon / Hydrogen (Medium)` *(or `Gemini Flash (Low)` w/ Graphify)* | Antigravity — `Gemini 4 Argon (Medium)` → `Gemini Flash (Medium)` | **Yes** | Graphify *(if L)* | `Evidence Base` (`E1–En` below) | {{STEP0_STATUS}} |
+| `1` | `T1 (New) / T4 (Patch)` | **New:** Antigravity — `Claude Opus 5.5 (High)`<br>**Patch:** Antigravity — `Orchestrator (Default)` | **New:** Antigravity — `Gemini 4 Neon / Hydrogen (High)`<br>**Patch:** Antigravity — `Gemini 4 Argon (Medium)` → ZCode — `GLM-5.4 (Standard)` | **Yes** | — | `.specify/memory/constitution.md` | {{STEP1_STATUS}} |
+| `2` | `T1 (Author)` | Antigravity — `Claude Opus 5.5 (High)` *(`XHigh` for multi-role/payment/sec)* | Antigravity — `Gemini 4 Neon / Hydrogen (High)` → ZCode — `GLM-5.4 (Thinking)` | **Yes** | — | `{{SPEC_DIR}}/spec.md` | {{STEP2_STATUS}} |
+| `3` | `T2 (Auditor ≠ Step 2)` | Antigravity — `Gemini 4 Neon / Hydrogen (XHigh)` | Antigravity — `Gemini 4 Argon (XHigh)` → ZCode — `GLM-5.4 (Thinking)` *(or `Opus 5.5 (XHigh)` if Step 2 used Gemini)* | **Yes** | EGM *(if L)* | `## Clarifications` in `spec.md` | {{STEP3_STATUS}} |
+| `4` | `T4 (Clerk)` | Antigravity — `Gemini Flash (Low)` | ZCode — `GLM-5.3 (Fast / Low)` → Antigravity — `Gemini 4 Argon (Low)` | **Yes** | — | `{{SPEC_DIR}}/checklists/` | {{STEP4_STATUS}} |
+| `4b` | `T2 (Auditor ≠ Step 2)` | Antigravity — `Gemini 4 Neon / Hydrogen (High)` *(Turn 2 opt.: `Orchestrator (Default)`)* | Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` *(keep opposite Step 2 family)* | **Yes** | — | Reconciled `spec.md` + `[x]` `checklists/` | {{STEP4B_STATUS}} |
+| `5` | `T1 (Architect)` | Antigravity — `Claude Opus 5.5 (XHigh)` *(or `Neon/Hydrogen` for UI-heavy; `Max` if L greenfield/auth/DB)* | Antigravity — `Gemini 4 Neon / Hydrogen (XHigh)` → ZCode — `GLM-5.4 (Thinking)` | **Yes** | Archify *(if schema/auth)* | `{{SPEC_DIR}}/plan.md` (+ `research.md`) | {{STEP5_STATUS}} |
+| `6` | `T4 (Clerk)` | Antigravity — `Gemini Flash (Low)` | ZCode — `GLM-5.3 (Fast / Low)` → Antigravity — `Gemini 4 Argon (Low)` | **Yes** | — | `{{SPEC_DIR}}/tasks.md` | {{STEP6_STATUS}} |
+| `7` | `T2 (Auditor ≠ Step 5)` | Antigravity — `Gemini 4 Neon / Hydrogen (High)` *(`XHigh` if L / multi-service)* | Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` *(or `Opus 5.5 (High)` if Step 5 used Gemini)* | **Yes** | — | Findings (`CRITICAL/HIGH/MED/LOW`) + recs + skills | {{STEP7_STATUS}} |
+| `7b` | `T1 / T3 (Remediator)` | Antigravity — `Orchestrator (Default)` *(or `Claude Opus 5.5 (High/XHigh)` for `CRITICAL` arch/sec)* | Antigravity — `Claude Opus 5.5 (High)` → `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` | **Yes** | — | Remediated spec/plan/tasks/checklists + Closure Matrix | {{STEP7B_STATUS}} |
+| `8` | `T3 (Builder) + T1 Rescue` | **A (API/DB/E2E):** ZCode `GLM-5.4 (Thinking/Std)`<br>**B (UI/Refactor):** Agy `Orchestrator (Default)`<br>**C (Tests/Lint):** ZCode `GLM-5.3 (Fast/Low)`<br>**D (Rescue):** Agy `Claude Opus 5.5 (XHigh/Max)` | **A:** Agy `Orchestrator (Default)` → `Argon (Med/High)`<br>**B:** Agy `Argon (Med/High)` → ZCode `GLM-5.4 (Thinking)`<br>**C:** Agy `Gemini Flash (Low)` → ZCode `GLM-5.4 (Std)`<br>**D:** Agy `Gemini 4 Neon / Hydrogen (XHigh)` | **Yes / Phase** | Floorplan *(if M/L)* | Branch `{{BRANCH_NAME}}` + `tasks.md` | {{STEP8_STATUS}} |
+| `9` | `T2 (Reviewer ≠ Step 8) + T4 Docs` | **A (Review):** Agy `Claude Opus 5.5 (High; XHigh auth/sec)`<br>**B (Gates/Docs):** Agy `Orchestrator (Default)` | **A:** Agy `Gemini 4 Neon / Hydrogen (High; XHigh auth/sec)`<br>**B:** Agy `Gemini Flash (Low)` → ZCode `GLM-5.3 (Fast/Low)` | **Yes** | Floorplan / Archify | PR summary + tracker `Done` | {{STEP9_STATUS}} |
 
 ---
 
@@ -56,6 +57,7 @@
 - **Step 4b (Reconcile):** `spec-review-best-practices`, `caveman-review`
 - **Step 5 (Plan):** `codebase-design`, `ponytail` *(+ 1 Backend/Auth/Migration skill if applicable)*
 - **Step 7 (Analyze):** `spec-review-best-practices`, `caveman-review`
+- **Step 7b (Remediate):** Dynamic by Step 7 finding domain (`≤ 3` heavy skills/batch — see Finding-to-Skill Routing in Step 7b & [skills-catalog.md](../skills-catalog.md))
 - **Step 8 — Phase A (Backend / DB):** `tdd`, `ponytail`, `caveman-commit` *(swap in `nodejs-backend-patterns` / `security-audit` per phase focus, staying within the filter)*
 - **Step 8 — Phase B (Frontend / UI):** `accessibility`, `ponytail`, `<ui-stack-skill>`
 - **Step 8 — Phase C (E2E / QA):** `webapp-testing`, `a11y-debugging`, `verify-and-stop`
@@ -66,6 +68,8 @@
 ## Step 0: Pre-Spec Audit *(Evidence Base)*
 
 > **Roster:** `T4 / Long-Context` (see [ai-roster.md](../ai-roster.md)) · **Plug-in:** Graphify if Profile `L` · **New Chat:** Yes
+> **Best:** Antigravity — `Gemini 4 Neon / Hydrogen (Medium)` *(or `Gemini Flash (Low)` if Graphify indexed; `High` on messy monorepos)*
+> **Fallback (Unavailable / Limit):** Antigravity — `Gemini 4 Argon (Medium)` → `Gemini Flash (Medium)`
 
 ```prompt
 Read {{PROJECT_CONTEXT_PATH}} and inspect the codebase for {{TICKET_ID}} ({{FEATURE_TITLE}}).
@@ -88,6 +92,8 @@ Do not edit application code.
 ## Step 1: `/speckit-constitution`
 
 > **Roster:** `T1 (New repo)` or `T4 (Verify/Patch)` (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes
+> **Best:** New repo: Antigravity — `Claude Opus 5.5 (High)` *(or `XHigh` for strict greenfield)* · Verify & Patch: Antigravity — `Orchestrator (Default)`
+> **Fallback (Unavailable / Limit):** New: Antigravity — `Gemini 4 Neon / Hydrogen (High)` · Patch: Antigravity — `Gemini 4 Argon (Medium)` → ZCode — `GLM-5.4 (Standard)`
 
 ```prompt
 /speckit-constitution
@@ -110,6 +116,8 @@ For {{TICKET_ID}} ({{FEATURE_TITLE}}):
 ## Step 2: `/speckit-specify`
 
 > **Roster:** `T1 (Author)` (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes
+> **Best:** Antigravity — `Claude Opus 5.5 (High)` *(`XHigh` for complex multi-role, payment, or security specs)*
+> **Fallback (Unavailable / Limit):** Antigravity — `Gemini 4 Neon / Hydrogen (High)` → ZCode — `GLM-5.4 (Thinking)` *(flip Step 3/4b if Step 2 uses Gemini)*
 
 ```prompt
 /speckit-specify
@@ -133,6 +141,8 @@ Specify {{TICKET_ID}} — {{FEATURE_TITLE}}:
 ## Step 3: `/speckit-clarify`
 
 > **Roster:** `T2 (Auditor — opposite family from Step 2)` (see [ai-roster.md](../ai-roster.md)) · **Plug-in:** EGM if Profile `L` · **New Chat:** Yes
+> **Best:** Antigravity — `Gemini 4 Neon / Hydrogen (XHigh)`
+> **Fallback (Unavailable / Limit):** Antigravity — `Gemini 4 Argon (XHigh)` → ZCode — `GLM-5.4 (Thinking)` *(or `Claude Opus 5.5 (XHigh)` if Step 2 used Gemini)*
 
 ```prompt
 /speckit-clarify
@@ -155,6 +165,8 @@ Audit {{SPEC_DIR}}/spec.md with fresh eyes (Author ≠ Auditor):
 ## Step 4: `/speckit-checklist`
 
 > **Roster:** `T4 (Clerk)` (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes
+> **Best:** Antigravity — `Gemini Flash (Low)`
+> **Fallback (Unavailable / Limit):** ZCode — `GLM-5.3 (Fast / Low)` → Antigravity — `Gemini 4 Argon (Low)`
 
 ```prompt
 /speckit-checklist
@@ -170,6 +182,8 @@ Generate binary `[ ]` reviewer verification gates inside {{SPEC_DIR}}/checklists
 ## Step 4b: Spec-Checklist Reconciliation Gate *(Pre-Plan Audit)*
 
 > **Roster:** `T2 (Auditor — opposite family from Step 2)` (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes · **Profile S:** Skipped
+> **Best:** Antigravity — `Gemini 4 Neon / Hydrogen (High)` *(bump to `XHigh` on Profile `L`; Turn 2 optional: `Orchestrator (Default)`)*
+> **Fallback (Unavailable / Limit):** Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` *(keep opposite Step 2 family)*
 
 ```prompt
 /speckit-reconcile
@@ -198,6 +212,8 @@ Turn 2 — Apply & Gate (ONLY after explicit user approval of product/scope deci
 ## Step 5: `/speckit-plan`
 
 > **Roster:** `T1 (Architect)` (see [ai-roster.md](../ai-roster.md)) · **Plug-in:** Archify if schema/auth changes · **New Chat:** Yes
+> **Best:** Antigravity — `Claude Opus 5.5 (XHigh)` *(or `Gemini 4 Neon / Hydrogen` for UI-heavy; `Max` for Profile `L` greenfield/auth/DB; `High` for Profile `S`)*
+> **Fallback (Unavailable / Limit):** Antigravity — `Gemini 4 Neon / Hydrogen (XHigh)` → ZCode — `GLM-5.4 (Thinking)`
 
 ```prompt
 /speckit-plan
@@ -221,6 +237,8 @@ Produce {{SPEC_DIR}}/plan.md (and research.md if needed):
 ## Step 6: `/speckit-tasks`
 
 > **Roster:** `T4 (Clerk)` (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes
+> **Best:** Antigravity — `Gemini Flash (Low)`
+> **Fallback (Unavailable / Limit):** ZCode — `GLM-5.3 (Fast / Low)` → Antigravity — `Gemini 4 Argon (Low)`
 
 ```prompt
 /speckit-tasks
@@ -236,6 +254,8 @@ Generate a dependency-ordered {{SPEC_DIR}}/tasks.md with numbered tasks (`T001�
 ## Step 7: `/speckit-analyze`
 
 > **Roster:** `T2 (Auditor — opposite family from Step 5)` (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes
+> **Best:** Antigravity — `Gemini 4 Neon / Hydrogen (High)` *(`XHigh` on Profile `L` / multi-service contracts)*
+> **Fallback (Unavailable / Limit):** Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` *(or `Claude Opus 5.5 (High)` if Step 5 used Gemini)*
 
 ```prompt
 /speckit-analyze
@@ -246,24 +266,70 @@ Invoke skills (3-Question Admission Filter):
 $spec-review-best-practices
 $caveman-review
 
-Perform a cross-artifact parity audit:
+Perform a READ-ONLY cross-artifact parity audit (DO NOT edit files in this step — findings are executed in Step 7b):
 1. Verify 100% FR/SC/Constitution coverage across spec ↔ plan ↔ tasks ↔ checklists (zero orphan requirements).
-2. Hunt for contract mismatches, security/a11y omissions, or over-engineered layers.
-3. Report crisp 1-line findings by severity and apply approved amendments to plan.md / tasks.md before coding.
+2. Hunt for contract mismatches, security/a11y omissions, missing edge/error states, or over-engineered layers.
+3. Group every finding by severity (`CRITICAL`, `HIGH`, `MEDIUM`, `LOW`) with:
+   - `ID` (`F-01..F-NN`), `Severity`, `Affected Artifact(s)`, and `Gap Description`
+   - **Project-Specific Recommendation:** Concrete fix tailored to {{PROJECT_CONTEXT_PATH}} stack, helpers, and quality gates
+   - **Recommended Skills:** Best matching skills from `skills-catalog.md` + active Layer 2 packs in {{PROJECT_CONTEXT_PATH}} for Step 7b execution
 ```
 
-**Compliance Check:** Zero `CRITICAL`/`HIGH` parity gaps remain before branching for Step 8.
+**Compliance Check:** All gaps categorized (`CRITICAL`/`HIGH`/`MEDIUM`/`LOW`) with project-specific recommendations and recommended skills. If zero findings exist across all severities, mark Step 7b `⏭️ Skipped (Zero Findings)` and proceed to Step 8.
+
+---
+
+## Step 7b: Analyze Remediation Gate *(Pre-Implement Findings Execution)*
+
+> **Roster:** `T1 / T3 (Remediator)` (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes · **Profile S:** Skipped *(or skip if Step 7 reports `0` findings)*
+> **Best:** Antigravity — `Orchestrator (Default)` *(or direct `Claude Opus 5.5 (High / XHigh)` for `CRITICAL` architecture/security redesigns; `Medium` for `MEDIUM`/`LOW`-only batches)*
+> **Fallback (Unavailable / Limit):** Antigravity — `Claude Opus 5.5 (High)` → Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)`
+
+**Finding-to-Skill Routing (`≤ 3` heavy domain skills/batch; pull matching Layer 2 packs from [project-context.md]({{PROJECT_CONTEXT_PATH}})):**
+| Step 7 Finding Domain | Best Skills to Invoke |
+| :--- | :--- |
+| Architecture / Scope / Refactor | `codebase-design`, `ponytail`, `safe-refactor` |
+| API / Backend / DB / Migrations | `nodejs-backend-patterns`, `error-handling-patterns`, `database-migration` *(+ active DB host skill)* |
+| Auth / Security / Validation | `security-audit` *(+ active auth pack in `project-context.md`)* |
+| Frontend / UI / A11y / CWV | `accessibility`, `web-design-guidelines` *(or `core-web-vitals`)* + active UI stack skill |
+| Spec / Contract / Checklist / Tests | `domain-modeling`, `tdd`, `verify-and-stop` |
+
+```prompt
+/speckit-remediate
+
+Read {{PROJECT_CONTEXT_PATH}}, `.specify/memory/constitution.md`, {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, {{SPEC_DIR}}/tasks.md, {{SPEC_DIR}}/checklists/, and the Step 7 (/speckit-analyze) findings report.
+
+Select and invoke the best skills for the Step 7 finding domains (3-Question Admission Filter — `≤ 3` heavy skills/batch; split into separate domain batches if findings span unrelated domains):
+$<selected-skill-1>
+$<selected-skill-2>
+$<selected-skill-3>
+
+Severity Disposition Policy:
+- `CRITICAL` & `HIGH`: Mandatory fix before Step 8.
+- `MEDIUM`: Execute recommended fix by default (or explicitly defer with rationale after user approval).
+- `LOW`: Batch-apply safe clarity/cleanup/ordering fixes, or mark `Deferred` with 1-line rationale so zero findings are silently dropped.
+
+Execute in 2 phases before cutting branch `{{BRANCH_NAME}}`:
+Phase 1 — Triage & Approval (read-only if product/scope trade-offs exist):
+1. Confirm disposition (`Fix` vs. `Defer`) for every finding `F-01..F-NN` and list the skill batch(es) to apply.
+2. Pause for explicit user approval on any product/scope decision or proposed deferral.
+
+Phase 2 — Execute & Sync Artifacts:
+1. Apply approved remediations cleanly across {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, {{SPEC_DIR}}/tasks.md, and {{SPEC_DIR}}/checklists/ (preserving requirement/task IDs and ordering; DO NOT write Step 8 production app code here).
+2. Re-verify cross-artifact parity and output a **Findings Closure Matrix** (`ID | Severity | Skills Used | Resolution | Updated Artifacts | Status`).
+```
+
+**Compliance Check:** `100%` of `CRITICAL`/`HIGH` findings resolved; every `MEDIUM`/`LOW` finding either resolved or explicitly deferred with rationale in `Decisions`; `spec ↔ plan ↔ tasks ↔ checklists` 100% synchronized before cutting branch `{{BRANCH_NAME}}` for Step 8.
 
 ---
 
 ## Step 8: `/speckit-implement` *(Phased + Gated)*
 
-> **Roster** (see [ai-roster.md](../ai-roster.md)):
-> - `T3 Builder — Core/API/DB/E2E`
-> - `T3 Builder — Multi-file UI/Refactor`
-> - `T3/T4 — Unit tests & lint`
-> - `T1 Rescue — 2-Strike Escalation (1 turn only)`
-> - **New Chat:** Yes, **one fresh session per phase**
+> **Roster** (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes, **one fresh session per phase**:
+> - **A. `T3 Builder — Core/API/DB/E2E`:** Best `ZCode — GLM-5.4 (Thinking on complex / Standard on CRUD)` · Fallback `Antigravity — Orchestrator (Default)` → `Gemini 4 Argon (Medium / High)`
+> - **B. `T3 Builder — Multi-file UI/Refactor`:** Best `Antigravity — Orchestrator (Default)` · Fallback `Antigravity — Gemini 4 Argon (Medium / High)` → `ZCode — GLM-5.4 (Thinking)`
+> - **C. `T3/T4 — Unit tests & lint`:** Best `ZCode — GLM-5.3 (Fast / Low)` · Fallback `Antigravity — Gemini Flash (Low)` → `ZCode — GLM-5.4 (Standard)`
+> - **D. `T1 Rescue — 2-Strike Escalation (1 turn only)`:** Best `Antigravity — Claude Opus 5.5 (XHigh / Max)` · Fallback `Antigravity — Gemini 4 Neon / Hydrogen (XHigh)`
 
 ```prompt
 /speckit-implement
@@ -292,10 +358,9 @@ Rules:
 
 ## Step 9: `/speckit-converge`
 
-> **Roster** (see [ai-roster.md](../ai-roster.md)):
-> - `T2 (Reviewer — opposite family from Step 8)` for Diff & Security Review (`Author ≠ Reviewer`)
-> - `T4 (Gates, Tracker & Docs)` for final gate run, tracker sync, and PR summary
-> - **New Chat:** Yes
+> **Roster** (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes:
+> - **9A. `T2 (Reviewer ≠ Step 8)` — Diff & Security Review:** Best `Antigravity — Claude Opus 5.5 (High; XHigh for security/auth)` · Fallback `Antigravity — Gemini 4 Neon / Hydrogen (High; XHigh for security/auth)` *(keep opposite Step 8 family)*
+> - **9B. `T4` — Gates, Tracker & Docs:** Best `Antigravity — Orchestrator (Default)` · Fallback `Antigravity — Gemini Flash (Low)` → `ZCode — GLM-5.3 (Fast / Low)`
 
 ```prompt
 /speckit-converge
@@ -330,7 +395,7 @@ Converge {{SPEC_DIR}}/:
 
 > Track across 3–5 features, then inspect in [guides/token-hygiene.md](../guides/token-hygiene.md) to tune `ai-roster.md`.
 
-| Step | Tool / Model Used | Effort | Turns / Notes | Rework Needed? |
+| Step | Tool / Model Used (Best or Fallback) | Effort | Turns / Notes | Rework Needed? |
 | :---: | :--- | :--- | :--- | :--- |
 | `0` | | | | |
 | `1` | | | | |
@@ -341,6 +406,7 @@ Converge {{SPEC_DIR}}/:
 | `5` | | | | |
 | `6` | | | | |
 | `7` | | | | |
+| `7b` | | | | |
 | `8` | | | | |
 | `9` | | | | |
 

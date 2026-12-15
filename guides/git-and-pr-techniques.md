@@ -44,7 +44,7 @@ git merge-base --is-ancestor <sha> origin/main && echo MERGED || echo NOT YET
   git switch -c <ticket-id>-<short-slug> main
   git push -u origin <ticket-id>-<short-slug>
   ```
-- **Stacked-branch rule (avoid drift):** If an earlier PR is still waiting on review, run Spec-Kit **Steps `0–7`** locally in scratch/playbooks first, then wait for that PR to merge into `main` before cutting your Step 8 implementation branch.
+- **Stacked-branch rule (avoid drift):** If an earlier PR is still waiting on review, run Spec-Kit **Steps `0–7b`** locally in scratch/playbooks first, then wait for that PR to merge into `main` before cutting your Step 8 implementation branch.
 
 ---
 

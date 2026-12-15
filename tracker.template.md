@@ -17,7 +17,7 @@
 ## Workspace & External Dependency Notes
 
 - **Workspace Layout:** Reference [project-context.md](./project-context.md) for repo paths, stack, and binding quality gates.
-- **Trunk Discipline:** Run Steps `0–7` in local scratch if waiting on an upstream PR; cut the Step 8 implementation branch only from an up-to-date `main` (see [guides/git-and-pr-techniques.md](./guides/git-and-pr-techniques.md)).
+- **Trunk Discipline:** Run Steps `0–7b` in local scratch if waiting on an upstream PR; cut the Step 8 implementation branch only from an up-to-date `main` (see [guides/git-and-pr-techniques.md](./guides/git-and-pr-techniques.md)).
 - **External Blockers / Cutovers:**
   - *(Record upstream backend dependencies, pending PRs, or migration gates here.)*
 
@@ -38,6 +38,7 @@
 | `5` | `/speckit-plan` *(+ Archify if needed)* | ⬜ Pending | — | |
 | `6` | `/speckit-tasks` | ⬜ Pending | — | |
 | `7` | `/speckit-analyze` | ⬜ Pending | — | |
+| `7b` | Analyze Remediation Gate *(skip if S or 0 findings)* | ⬜ Pending | — | |
 | `8` | `/speckit-implement` *(+ Floorplan if M/L)* | ⬜ Pending | — | |
 | `9` | `/speckit-converge` *(+ PR Summary)* | ⬜ Pending | — | |
 

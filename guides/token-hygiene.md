@@ -45,6 +45,8 @@ Run deterministic gates **first**, then paste only concise failing outputs into 
   2. Step 5 (`/speckit-plan`)
   3. Step 8D (`2-Strike Rescue`) and Step 9A (`Security/Auth Diff Review`)
 - Use **`Low` / `Fast`** (`T4 Clerk` in [ai-roster.md](../ai-roster.md)) for mechanical steps (`4 Checklist`, `6 Tasks`, tracker updates).
+- **Step 7b (`Remediate`) Defaults to `Orchestrator (Default)`:** Use `Default` for routine `HIGH`/`MEDIUM`/`LOW` artifact updates and only escalate to `Claude Opus 5.5 (High / XHigh)` on `CRITICAL` architecture or security redesigns.
+- **Fallback Chain (Unavailable / Quota Limit):** When a step's Best Model is unavailable or hits a quota limit, use the exact **Fallback** and effort listed in [ai-roster.md](../ai-roster.md) (and preserve `Author ≠ Auditor` across paired Author/Auditor steps).
 - **2-Strike Escalation Rule:** If a `T3 Builder` fails the same test or bug twice, stop burning tokens in retry loops — hand the exact failing output + diff to your `T1 Rescue` model in [ai-roster.md](../ai-roster.md) for **1 diagnostic turn**, apply the fix, then drop back down.
 
 ---

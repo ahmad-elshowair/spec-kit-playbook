@@ -100,6 +100,7 @@ STEP4B_STATUS="⬜ Pending"
 STEP5_STATUS="⬜ Pending"
 STEP6_STATUS="⬜ Pending"
 STEP7_STATUS="⬜ Pending"
+STEP7B_STATUS="⬜ Pending"
 STEP8_STATUS="⬜ Pending"
 STEP9_STATUS="⬜ Pending"
 
@@ -112,6 +113,7 @@ case "${PROFILE}" in
     STEP4B_STATUS="⏭️ Skipped (Profile S)"
     STEP6_STATUS="⏭️ Skipped (Profile S)"
     STEP7_STATUS="⏭️ Skipped (Profile S)"
+    STEP7B_STATUS="⏭️ Skipped (Profile S)"
     ACTIVE_PLUGINS="None (Profile S)"
     ACTIVE_STEPS_SUMMARY="2, 5, 8, 9"
     FIRST_STEP="Step 2 (/speckit-specify)"
@@ -152,6 +154,7 @@ awk \
   -v s5="${STEP5_STATUS}" \
   -v s6="${STEP6_STATUS}" \
   -v s7="${STEP7_STATUS}" \
+  -v s7b="${STEP7B_STATUS}" \
   -v s8="${STEP8_STATUS}" \
   -v s9="${STEP9_STATUS}" \
 '
@@ -184,6 +187,7 @@ function replace_all(str, pat, rep,    pos, out, plen) {
   line = replace_all(line, "{{STEP5_STATUS}}", s5)
   line = replace_all(line, "{{STEP6_STATUS}}", s6)
   line = replace_all(line, "{{STEP7_STATUS}}", s7)
+  line = replace_all(line, "{{STEP7B_STATUS}}", s7b)
   line = replace_all(line, "{{STEP8_STATUS}}", s8)
   line = replace_all(line, "{{STEP9_STATUS}}", s9)
   print line

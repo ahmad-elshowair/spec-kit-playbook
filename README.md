@@ -3,7 +3,7 @@
 A reusable **Spec-Kit (`0 → 9`) engineering workflow template** built for solo portfolio apps and team repositories alike. It combines:
 
 - **Size Profiles (`S / M / L`)** so small bugfixes stay fast and greenfield builds get deep gating.
-- **A Master AI Roster** ([ai-roster.md](./ai-roster.md)) mapping Tool + Exact Model + Effort Level + `Orchestrator` placement + the Two-Brain Rule (`Author ≠ Auditor`).
+- **A Master AI Roster** ([ai-roster.md](./ai-roster.md)) mapping Tool + Best Model + Fallback Model (Unavailable / Limit) + Effort Level + `Orchestrator` placement + the Two-Brain Rule (`Author ≠ Auditor`).
 - **A Two-Layer Skill Architecture** ([skills-catalog.md](./skills-catalog.md)) separating Universal Core Skills from App-Type Skill Packs (capped at `≤ 3` skills per turn).
 - **Four Conditional Tool Plug-ins** ([tools-playbook.md](./tools-playbook.md)) — **Graphify**, **EGM**, **Floorplan**, and **Archify** — wired in only when a ticket profile warrants them.
 
@@ -16,7 +16,8 @@ flowchart LR
     S0["Step 0: Context & Audit"] --> S1["Steps 1-4: Constitution, Specify, Clarify, Checklist"]
     S1 --> S4b["Step 4b: Spec-Checklist Reconcile"]
     S4b --> S5["Steps 5-7: Plan, Tasks, Analyze"]
-    S5 --> S8["Step 8: Phased Implement"]
+    S5 --> S7b["Step 7b: Analyze Remediation Gate"]
+    S7b --> S8["Step 8: Phased Implement"]
     S8 --> S9["Step 9: Converge & PR"]
 
     G["Plug-in: Graphify (Large or unfamiliar repo)"] -.-> S0
@@ -39,12 +40,12 @@ flowchart LR
    cp tracker.template.md tracker.md
    ```
    Fill in `{{PLACEHOLDERS}}` in `project-context.md` (stack, paths, quality gates) and toggle on only the Layer 2 Skill Packs your app uses.
-3. **Review your AI Roster:** Open [ai-roster.md](./ai-roster.md) once to verify your active models and effort levels. Step prompts reference **Roles** rather than hardcoded models so upgrades take one line.
+3. **Review your AI Roster:** Open [ai-roster.md](./ai-roster.md) once to verify your active Best Models, Fallbacks (when unavailable or quota-limited), and Effort Levels. Feature playbooks mirror these defaults inline per step while keeping `ai-roster.md` as the single upgrade panel.
 4. **Generate a feature playbook:**
    ```bash
    ./scripts/init-feature.sh FEAT-001 user-profiles M
    ```
-   This creates `playbooks/feat-001-user-profiles.md` pre-configured for the chosen Size Profile (`S`, `M`, or `L`).
+   This creates `playbooks/feat-001-user-profiles.md` pre-configured for the chosen Size Profile (`S`, `M`, or `L`) with per-step Best Model, Fallback Model, and Effort Level ready to run.
 
 ---
 
@@ -52,9 +53,9 @@ flowchart LR
 
 | Profile | Best For | Active Spec-Kit Steps | Plug-in Gates |
 | :--- | :--- | :--- | :--- |
-| **`S` — Small** | Bugfixes, small UI tweaks, copy/style fixes | `2 (Specify) → 5 (Plan) → 8 (Implement) → 9 (Converge)` *(skips `4b`)* | None (zero ceremony overhead) |
-| **`M` — Medium** *(default)* | Standard full-stack features, new endpoints/screens | Full `0 → 9` incl. `4b` | **Floorplan** at Steps 8–9 (+ **Archify** if DB schema or auth changes) |
-| **`L` — Large** | Greenfield products, auth/DB overhauls, unfamiliar repos | Full `0 → 9` incl. `4b` | **Graphify** (Step 0) + **EGM** (Pre-Step 5) + **Archify** (Step 5/9) + **Floorplan** (Step 8/9) |
+| **`S` — Small** | Bugfixes, small UI tweaks, copy/style fixes | `2 (Specify) → 5 (Plan) → 8 (Implement) → 9 (Converge)` *(skips `4b`, `7b`)* | None (zero ceremony overhead) |
+| **`M` — Medium** *(default)* | Standard full-stack features, new endpoints/screens | Full `0 → 9` incl. `4b` & `7b` | **Floorplan** at Steps 8–9 (+ **Archify** if DB schema or auth changes) |
+| **`L` — Large** | Greenfield products, auth/DB overhauls, unfamiliar repos | Full `0 → 9` incl. `4b` & `7b` | **Graphify** (Step 0) + **EGM** (Pre-Step 5) + **Archify** (Step 5/9) + **Floorplan** (Step 8/9) |
 
 ---
 
@@ -72,7 +73,7 @@ Keep engineering scaffolding cleanly separated from application source code:
 
 | File | Purpose |
 | :--- | :--- |
-| [ai-roster.md](./ai-roster.md) | 4-Tier Brain Architecture, `Orchestrator` guidance, Step `0–9` Tool + Model + Effort roster |
+| [ai-roster.md](./ai-roster.md) | 4-Tier Brain Architecture, `Orchestrator` guidance, Step `0–9` Tool + Best Model + Fallback (Unavailable / Limit) + Effort roster |
 | [skills-catalog.md](./skills-catalog.md) | Layer 1 Universal Core Skills + Layer 2 App-Type Skill Packs + `≤ 3` skill budget rule |
 | [tools-playbook.md](./tools-playbook.md) | Trigger rules, commands, and git hygiene for Graphify, EGM, Floorplan, and Archify |
 | [project-context.template.md](./project-context.template.md) | Single source of truth per project (stack, paths, quality gates, active skill packs) |
