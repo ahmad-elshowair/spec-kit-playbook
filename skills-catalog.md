@@ -27,9 +27,11 @@ Treat `constitution.md` as **Layer 0** (always-on policy — **WHAT** must hold)
 | **2. Specify** | `domain-modeling` *(optional — complex domain terms only)* | Sharpens glossary, boundaries, and ubiquitous language |
 | **3. Clarify** | `grilling` *(optional — vague requirements only)* | Forces hard trade-off and edge-case questions early |
 | **4. Checklist** | *(None — keep prompt lean)* | Pure conversion of locked FR/SC + Constitution |
+| **4b. Reconcile** | `spec-review-best-practices`, `caveman-review` | 2-turn pre-plan audit reconciling `checklists/` against `spec.md` + `constitution.md` |
 | **5. Plan** | `codebase-design`, `ponytail` *(+ `safe-refactor` or `migration` when applicable)* | Deep modules, smallest complete change, reversible transitions |
 | **6. Tasks** | *(None — keep prompt lean)* | Pure dependency-ordered task slicing |
-| **7. Analyze** | `spec-review-best-practices`, `caveman-review` | Concise 1-line findings per parity or structure gap |
+| **7. Analyze** | `spec-review-best-practices`, `caveman-review` | Read-only audit outputting `CRITICAL/HIGH/MEDIUM/LOW` findings + project-specific recommendations + skills |
+| **7b. Remediate** | *Dynamic by Step 7 finding domain (`≤ 3` heavy skills/batch — see Step 7b Routing Table below)* | Executes approved Step 7 findings (`CRITICAL/HIGH/MEDIUM/LOW`) across `spec.md`, `plan.md`, `tasks.md`, `checklists/` before Step 8 |
 | **8. Implement** | `tdd` *(or `surgical-patch` for small bugs)*, `ponytail`, `caveman-commit` | Test-first, minimal diff, clean Conventional Commits |
 | **9. Converge** | `speckit-code-review` *(or `ponytail-review`)*, `verify-and-stop`, `pr` | Diff audit + fresh gate proof + structured PR body |
 
@@ -46,6 +48,20 @@ Only enable packs that match your project's actual stack, and attach each skill 
 | **Auth & Security** *(Login, RBAC, 2FA, Cookies)* | `security-audit`, `better-auth-best-practices`, `better-auth-security-best-practices`, `email-and-password-best-practices`, `organization-best-practices`, `two-factor-authentication-best-practices` | Step 1/5 (security invariants), Step 8 **Auth phase**, Step 9 security audit |
 | **E2E / Browser QA & Debugging** *(Playwright, DevTools)* | `webapp-testing`, `chrome-devtools`, `a11y-debugging`, `cookie-debugging`, `diagnosing-bugs`, `investigate-first` | Step 8 **Testing/QA phase**, bugfix investigations |
 | **Cloud / CI / AI Features** *(Optional)* | `github-actions-templates`, `vercel-cli`, `deployments-cicd`, `env-vars`, `vercel-functions`, `ai-sdk`, `ai-gateway`, `mcp-builder`, `gemini-api-dev` | Only on repos deploying to Vercel, configuring GH Actions, or building AI/MCP features |
+
+---
+
+## Step 7b Finding-to-Skill Routing (Pre-Implement Remediation)
+
+Match Step 7's findings to the best domain skills (combining Layer 1 + active Layer 2 packs from `project-context.md`, governed by the **3-Question Skill Admission Filter** and `≤ 3` heavy domain skills per batch; split into separate domain batches if findings span unrelated domains):
+
+| Step 7 Finding Domain | Best Skills to Invoke (`≤ 3` / batch) |
+| :--- | :--- |
+| **Architecture / Scope / Over-engineering / Refactoring** | `codebase-design`, `ponytail`, `safe-refactor` |
+| **API / Backend / Database / Migrations** | `nodejs-backend-patterns`, `error-handling-patterns`, `database-migration` *(+ active DB host skill in `project-context.md`, e.g., `neon-postgres` / `supabase-postgres-best-practices`)* |
+| **Auth / Security / Validation / Privacy** | `security-audit` *(+ active auth pack in `project-context.md`, e.g., `better-auth-security-best-practices`)* |
+| **Frontend / UI / Accessibility / Core Web Vitals** | `accessibility`, `web-design-guidelines` *(or `core-web-vitals`)* + active UI stack skill in `project-context.md` (`mui`, `tailwind-design-system`, `shadcn`, `vercel-react-best-practices`) |
+| **Spec / Contract / Checklist / Task-Slicing / Test Coverage** | `domain-modeling`, `tdd`, `verify-and-stop` |
 
 ---
 
