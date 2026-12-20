@@ -40,13 +40,14 @@ flowchart LR
    cp tracker.template.md tracker.md
    ```
    Fill in `{{PLACEHOLDERS}}` in `project-context.md` (stack, paths, quality gates) and toggle on only the Layer 2 Skill Packs your app uses.
-3. **Review your AI Roster:** Open [ai-roster.md](./ai-roster.md) once to verify your active Best Models, Fallbacks (when unavailable or quota-limited), and Effort Levels. Feature playbooks mirror these defaults inline per step while keeping `ai-roster.md` as the single upgrade panel; per-project overrides go in `project-context.md` Section 8.
-4. **Generate a feature playbook:**
+3. **Install the skills you need:** See [guides/skills-install.md](./guides/skills-install.md) for verified repo links and install commands (plus two bundled custom skills in [skills/](./skills/)). Only **GitHub Spec-Kit** is required — Layer 1 & Layer 2 skills are optional packs you can install or omit.
+4. **Review your AI Roster:** Open [ai-roster.md](./ai-roster.md) once to verify your active Best Models, Fallbacks (when unavailable or quota-limited), and Effort Levels. Feature playbooks mirror these defaults inline per step while keeping `ai-roster.md` as the single upgrade panel; per-project overrides go in `project-context.md` Section 8.
+5. **Generate a feature playbook:**
    ```bash
    ./scripts/init-feature.sh FEAT-001 user-profiles M
    ```
    This creates `playbooks/feat-001-user-profiles.md` pre-configured for the chosen Size Profile (`S`, `M`, or `L`) with per-step Best Model, Fallback Model, and Effort Level ready to run (pass `--out <dir>` if writing outside `./playbooks`).
-5. **Run the workflow & converge:** Execute Steps `0 → 7b` in fresh chat sessions (keeping artifacts local until Step `7b` closes), cut your Step 8 branch from an up-to-date `main` for phased TDD implementation with atomic Conventional Commits, and finish in Step 9 with a cross-family diff review, fresh gates on the exact final commit SHA, a Conventional Commits PR title (`≤ 72` chars), and an evidence-separated PR summary.
+6. **Run the workflow & converge:** Execute Steps `0 → 7b` in fresh chat sessions (keeping artifacts local until Step `7b` closes), cut your Step 8 branch from an up-to-date `main` for phased TDD implementation with atomic Conventional Commits, and finish in Step 9 with a cross-family diff review, fresh gates on the exact final commit SHA, a Conventional Commits PR title (`≤ 72` chars), and an evidence-separated PR summary.
 
 ---
 
@@ -87,6 +88,8 @@ Keep engineering scaffolding cleanly separated from application source code:
 | :--- | :--- |
 | [ai-roster.md](./ai-roster.md) | 4-Tier Brain Architecture, `Orchestrator` guidance, Step `0–9` (incl. `4b` & `7b`) Best/Fallback models, Effort scale, `Author ≠ Auditor`, Fallback Continuity, and 2-Strike Escalation |
 | [skills-catalog.md](./skills-catalog.md) | 3-Question Skill Admission Filter (`Policy WHAT` vs. `Playbook HOW`), Layer 1 Core Skills, Layer 2 App-Type Packs, Step 7b Finding-to-Skill Routing, and Step 8 Task Category-to-Skill Routing |
+| [skills/](./skills/) | Bundled custom skills included with this template (`spec-review-best-practices`, `speckit-code-review`) |
+| [guides/skills-install.md](./guides/skills-install.md) | Verified source repo links, install commands, Antigravity plugins, and `Cmd+F` directory for every referenced skill |
 | [tools-playbook.md](./tools-playbook.md) | Trigger rules, commands, and git hygiene for Graphify, EGM, Floorplan, and Archify |
 | [project-context.template.md](./project-context.template.md) | Single source of truth per project (stack, paths, quality gates, active skill packs, local `ai-roster.md` overrides) |
 | [tracker.template.md](./tracker.template.md) | Master backlog tracker + per-spec `0–9` (incl. `4b` & `7b`) step progress tables |

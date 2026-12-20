@@ -1,6 +1,8 @@
 # Two-Layer Skills Catalog
 
 > **Golden Budget Rule:** Default budget is **≤ 3 heavy domain skills per step or Step 8 phase**, governed by the **3-Question Skill Admission Filter** below. Injecting 8–10 skills into every turn wastes system tokens and dilutes focus.
+>
+> **Installing & Missing Skills:** See [guides/skills-install.md](./guides/skills-install.md) for repo links and install commands for every skill below (plus bundled custom skills in [skills/](./skills/)). Only Spec-Kit is required — if a skill isn't installed, omit its `$skill` line and rely on `constitution.md` + `project-context.md`.
 
 Split skills into **Layer 1 (Universal Core)** used across all projects and **Layer 2 (App-Type Packs)** toggled on once in `project-context.md` and attached **only** to the phase that touches that layer.
 
