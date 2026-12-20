@@ -30,8 +30,8 @@ Treat `constitution.md` as **Layer 0** (always-on policy — **WHAT** must hold)
 | **4b. Reconcile** | `spec-review-best-practices`, `caveman-review` | 2-turn pre-plan audit reconciling `checklists/` against `spec.md` + `constitution.md` |
 | **5. Plan** | `codebase-design`, `ponytail` *(+ `safe-refactor` or `migration` when applicable)* | Deep modules, smallest complete change, reversible transitions |
 | **6. Tasks** | *(None — keep prompt lean)* | Pure dependency-ordered task slicing |
-| **7. Analyze** | `spec-review-best-practices`, `caveman-review` | Read-only on `spec.md`/`plan.md`/`tasks.md`/`checklists/` and app code; writes `CRITICAL/HIGH/MEDIUM/LOW` findings (location, project-specific recommendations, best skills) to `specs/<id>-<slug>/analyze.md` when findings `≥ 1` |
-| **7b. Remediate** | *Dynamic by Step 7 finding domain (`≤ 3` heavy skills/batch — see Step 7b Routing Table below)* | Executes approved findings from `specs/<id>-<slug>/analyze.md` (`CRITICAL/HIGH/MEDIUM/LOW`) across `spec.md`, `plan.md`, `tasks.md`, `checklists/` before Step 8 |
+| **7. Analyze** | `spec-review-best-practices`, `caveman-review` | Read-only on `spec.md`/`plan.md`/`tasks.md`/`checklists/` and app code; when findings `≥ 1`, writes `CRITICAL/HIGH/MEDIUM/LOW` findings (location, project-specific recommendations, best skills) to `specs/<id>-<slug>/analyze.md` and populates Step 7b's prompt in `playbooks/<id>-<slug>.md` with each finding's skills |
+| **7b. Remediate** | *Auto-populated per finding by Step 7 (`≤ 3` heavy skills/batch — see Step 7b Routing Table below)* | Executes approved findings from `specs/<id>-<slug>/analyze.md` (`CRITICAL/HIGH/MEDIUM/LOW`) across `spec.md`, `plan.md`, `tasks.md`, `checklists/` using each finding's mapped skills before Step 8 |
 | **8. Implement** | `tdd` *(or `surgical-patch` for small bugs)*, `ponytail`, `caveman-commit` | Test-first, minimal diff, clean Conventional Commits |
 | **9. Converge** | `speckit-code-review` *(or `ponytail-review`)*, `verify-and-stop`, `pr` | Diff audit + fresh gate proof + structured PR body |
 
@@ -53,7 +53,7 @@ Only enable packs that match your project's actual stack, and attach each skill 
 
 ## Step 7b Finding-to-Skill Routing (Pre-Implement Remediation)
 
-Match Step 7's findings to the best domain skills (combining Layer 1 + active Layer 2 packs from `project-context.md`, governed by the **3-Question Skill Admission Filter** and `≤ 3` heavy domain skills per batch; split into separate domain batches if findings span unrelated domains):
+Step 7 uses this table (combining Layer 1 + active Layer 2 packs from `project-context.md`, governed by the **3-Question Skill Admission Filter** and `≤ 3` heavy domain skills per batch) to assign `Best Skills to Use` in `specs/<id>-<slug>/analyze.md` and auto-populate the per-finding skills block in Step 7b's prompt inside `playbooks/<id>-<slug>.md` (splitting into separate domain batches if findings span unrelated domains):
 
 | Step 7 Finding Domain | Best Skills to Invoke (`≤ 3` / batch) |
 | :--- | :--- |

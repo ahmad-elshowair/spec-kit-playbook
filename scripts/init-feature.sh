@@ -135,6 +135,12 @@ mkdir -p "${OUT_DIR}"
 OUT_FILE="${OUT_DIR%/}/${BRANCH_NAME}.md"
 [[ ! -e "${OUT_FILE}" ]] || die "Target file already exists: ${OUT_FILE} (refusing to overwrite)"
 
+if [[ "${OUT_FILE}" == "${REPO_ROOT}/"* ]]; then
+  PLAYBOOK_PATH="${OUT_FILE#"${REPO_ROOT}/"}"
+else
+  PLAYBOOK_PATH="${OUT_FILE#./}"
+fi
+
 awk \
   -v ticket_id="${TICKET_ID}" \
   -v slug="${SLUG}" \
@@ -143,6 +149,7 @@ awk \
   -v dt="${TODAY}" \
   -v branch="${BRANCH_NAME}" \
   -v spec_dir="${SPEC_DIR}" \
+  -v playbook_path="${PLAYBOOK_PATH}" \
   -v plugins="${ACTIVE_PLUGINS}" \
   -v ctx_path="${PROJECT_CONTEXT_PATH}" \
   -v s0="${STEP0_STATUS}" \
@@ -176,6 +183,7 @@ function replace_all(str, pat, rep,    pos, out, plen) {
   line = replace_all(line, "{{DATE}}", dt)
   line = replace_all(line, "{{BRANCH_NAME}}", branch)
   line = replace_all(line, "{{SPEC_DIR}}", spec_dir)
+  line = replace_all(line, "{{PLAYBOOK_PATH}}", playbook_path)
   line = replace_all(line, "{{ACTIVE_PLUGINS}}", plugins)
   line = replace_all(line, "{{PROJECT_CONTEXT_PATH}}", ctx_path)
   line = replace_all(line, "{{STEP0_STATUS}}", s0)

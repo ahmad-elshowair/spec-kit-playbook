@@ -5,6 +5,7 @@
 - **Size Profile:** `{{PROFILE}}` *(S = Fast Track | M = Full-Stack Standard | L = Greenfield / High-Risk)*
 - **Branch Name:** `{{BRANCH_NAME}}`
 - **Spec Directory:** `{{SPEC_DIR}}/`
+- **Playbook Path:** `{{PLAYBOOK_PATH}}`
 - **Created:** `{{DATE}}`
 - **Active Plug-in Gates:** `{{ACTIVE_PLUGINS}}`
 - **Prerequisites / Scope Warnings:** *(Note any upstream PRs, frozen API contracts, or external blockers before cutting the Step 8 branch.)*
@@ -28,7 +29,7 @@
 | `4b` | `T2 (Auditor ≠ Step 2)` | Antigravity — `Gemini 4 Neon / Hydrogen (High)` *(Turn 2 opt.: `Orchestrator (Default)`)* | Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` *(keep opposite Step 2 family)* | **Yes** | — | Reconciled `spec.md` + `[x]` `checklists/` | {{STEP4B_STATUS}} |
 | `5` | `T1 (Architect)` | Antigravity — `Claude Opus 5.5 (XHigh)` *(or `Neon/Hydrogen` for UI-heavy; `Max` if L greenfield/auth/DB)* | Antigravity — `Gemini 4 Neon / Hydrogen (XHigh)` → ZCode — `GLM-5.4 (Thinking)` | **Yes** | Archify *(if schema/auth)* | `{{SPEC_DIR}}/plan.md` (+ `research.md`) | {{STEP5_STATUS}} |
 | `6` | `T4 (Clerk)` | Antigravity — `Gemini Flash (Low)` | ZCode — `GLM-5.3 (Fast / Low)` → Antigravity — `Gemini 4 Argon (Low)` | **Yes** | — | `{{SPEC_DIR}}/tasks.md` | {{STEP6_STATUS}} |
-| `7` | `T2 (Auditor ≠ Step 5)` | Antigravity — `Gemini 4 Neon / Hydrogen (High)` *(`XHigh` if L / multi-service)* | Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` *(or `Opus 5.5 (High)` if Step 5 used Gemini)* | **Yes** | — | `{{SPEC_DIR}}/analyze.md` *(if findings > 0)* | {{STEP7_STATUS}} |
+| `7` | `T2 (Auditor ≠ Step 5)` | Antigravity — `Gemini 4 Neon / Hydrogen (High)` *(`XHigh` if L / multi-service)* | Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` *(or `Opus 5.5 (High)` if Step 5 used Gemini)* | **Yes** | — | `{{SPEC_DIR}}/analyze.md` + updated Step 7b prompt in `{{PLAYBOOK_PATH}}` *(if findings > 0)* | {{STEP7_STATUS}} |
 | `7b` | `T1 / T3 (Remediator)` | Antigravity — `Orchestrator (Default)` *(or `Claude Opus 5.5 (High/XHigh)` for `CRITICAL` arch/sec)* | Antigravity — `Claude Opus 5.5 (High)` → `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` | **Yes** | — | Remediated spec/plan/tasks/checklists + Closure Matrix *(consumes `{{SPEC_DIR}}/analyze.md`)* | {{STEP7B_STATUS}} |
 | `8` | `T3 (Builder) + T1 Rescue` | **A (API/DB/E2E):** ZCode `GLM-5.4 (Thinking/Std)`<br>**B (UI/Refactor):** Agy `Orchestrator (Default)`<br>**C (Tests/Lint):** ZCode `GLM-5.3 (Fast/Low)`<br>**D (Rescue):** Agy `Claude Opus 5.5 (XHigh/Max)` | **A:** Agy `Orchestrator (Default)` → `Argon (Med/High)`<br>**B:** Agy `Argon (Med/High)` → ZCode `GLM-5.4 (Thinking)`<br>**C:** Agy `Gemini Flash (Low)` → ZCode `GLM-5.4 (Std)`<br>**D:** Agy `Gemini 4 Neon / Hydrogen (XHigh)` | **Yes / Phase** | Floorplan *(if M/L)* | Branch `{{BRANCH_NAME}}` + `tasks.md` | {{STEP8_STATUS}} |
 | `9` | `T2 (Reviewer ≠ Step 8) + T4 Docs` | **A (Review):** Agy `Claude Opus 5.5 (High; XHigh auth/sec)`<br>**B (Gates/Docs):** Agy `Orchestrator (Default)` | **A:** Agy `Gemini 4 Neon / Hydrogen (High; XHigh auth/sec)`<br>**B:** Agy `Gemini Flash (Low)` → ZCode `GLM-5.3 (Fast/Low)` | **Yes** | Floorplan / Archify | PR summary + tracker `Done` | {{STEP9_STATUS}} |
@@ -57,7 +58,7 @@
 - **Step 4b (Reconcile):** `spec-review-best-practices`, `caveman-review`
 - **Step 5 (Plan):** `codebase-design`, `ponytail` *(+ 1 Backend/Auth/Migration skill if applicable)*
 - **Step 7 (Analyze):** `spec-review-best-practices`, `caveman-review`
-- **Step 7b (Remediate):** Dynamic by Step 7 finding domain (`≤ 3` heavy skills/batch — see Finding-to-Skill Routing in Step 7b & [skills-catalog.md](../skills-catalog.md))
+- **Step 7b (Remediate):** Auto-populated per finding by Step 7 in the Step 7b prompt below (`≤ 3` heavy skills/batch — see Finding-to-Skill Routing in Step 7b & [skills-catalog.md](../skills-catalog.md))
 - **Step 8 — Phase A (Backend / DB):** `tdd`, `ponytail`, `caveman-commit` *(swap in `nodejs-backend-patterns` / `security-audit` per phase focus, staying within the filter)*
 - **Step 8 — Phase B (Frontend / UI):** `accessibility`, `ponytail`, `<ui-stack-skill>`
 - **Step 8 — Phase C (E2E / QA):** `webapp-testing`, `a11y-debugging`, `verify-and-stop`
@@ -260,14 +261,16 @@ Generate a dependency-ordered {{SPEC_DIR}}/tasks.md with numbered tasks (`T001�
 ```prompt
 /speckit-analyze
 
-Read {{PROJECT_CONTEXT_PATH}}, {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, {{SPEC_DIR}}/tasks.md, and {{SPEC_DIR}}/checklists/.
+Read {{PROJECT_CONTEXT_PATH}}, {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, {{SPEC_DIR}}/tasks.md, {{SPEC_DIR}}/checklists/, and {{PLAYBOOK_PATH}} (Step 7b prompt section).
 
 Invoke skills (3-Question Admission Filter):
 $spec-review-best-practices
 $caveman-review
 
 Perform a cross-artifact parity audit (READ-ONLY for all Spec-Kit & codebase artifacts — findings are executed in Step 7b):
-- Write Boundary (overrides `/speckit-analyze`'s default chat-only rule): DO NOT edit `spec.md`, `plan.md`, `tasks.md`, `checklists/`, `constitution.md`, or any application code. The ONLY allowed file write is creating/overwriting `{{SPEC_DIR}}/analyze.md` when findings >= 1.
+- Write Boundary (overrides `/speckit-analyze`'s default chat-only rule): DO NOT edit `spec.md`, `plan.md`, `tasks.md`, `checklists/`, `constitution.md`, any application code, or any other section of `{{PLAYBOOK_PATH}}`. The ONLY allowed file writes when findings >= 1 are:
+  (a) creating/overwriting `{{SPEC_DIR}}/analyze.md`, and
+  (b) updating ONLY the skills-per-finding block inside the Step 7b (`/speckit-remediate`) `prompt` in `{{PLAYBOOK_PATH}}`.
 1. Verify 100% FR/SC/Constitution coverage across spec ↔ plan ↔ tasks ↔ checklists (zero orphan requirements).
 2. Hunt for contract mismatches, security/a11y omissions, missing edge/error states, or over-engineered layers.
 3. If findings >= 1, write the complete structured report to `{{SPEC_DIR}}/analyze.md` using this Markdown structure:
@@ -279,12 +282,19 @@ Perform a cross-artifact parity audit (READ-ONLY for all Spec-Kit & codebase art
      - `Finding / Gap Description`: Concise description of the mismatch, omission, or risk
      - `Project-Specific Recommendation`: Concrete fix grounded in `{{PROJECT_CONTEXT_PATH}}` stack, helpers, and quality gates
      - `Best Skills to Use`: Specific matching skills from `skills-catalog.md` + active Layer 2 packs in `{{PROJECT_CONTEXT_PATH}}` (following the 3-Question Admission Filter) for Step 7b execution
-4. Chat Output Rule:
-   - If findings >= 1: Do NOT dump the full findings report in chat; reply only with a brief summary (severity counts + path `{{SPEC_DIR}}/analyze.md`).
-   - If 0 findings exist across all severities: Do NOT create `{{SPEC_DIR}}/analyze.md`; confirm 0 findings in chat and mark Step 7b `⏭️ Skipped (Zero Findings)`.
+4. If findings >= 1, update ONLY the skills-per-finding block inside the Step 7b (`/speckit-remediate`) `prompt` in `{{PLAYBOOK_PATH}}`:
+   - Replace the placeholder skill lines with EVERY finding (`F-01..F-NN`) and its exact `$skill-name` invocation(s) matching `Best Skills to Use` in `{{SPEC_DIR}}/analyze.md` (write `None (clarity/policy only)` only if a finding genuinely requires no domain skill).
+   - Group findings into numbered domain batch(es) respecting the 3-Question Admission Filter (`≤ 3` unique heavy domain skills per batch; split into separate batches if findings span unrelated domains):
+     - Batch 1 (<Domain> — invoke: $<skill-a>, $<skill-b>):
+       - F-01 (<SEVERITY>): $<skill-a>, $<skill-b>
+       - F-02 (<SEVERITY>): $<skill-a>
+   - Leave the rest of the Step 7b prompt and every other section of `{{PLAYBOOK_PATH}}` unchanged.
+5. Chat Output Rule:
+   - If findings >= 1: Do NOT dump the full findings report in chat; reply only with a brief summary (severity counts, path `{{SPEC_DIR}}/analyze.md`, and confirmation that the Step 7b prompt in `{{PLAYBOOK_PATH}}` was updated with per-finding skills).
+   - If 0 findings exist across all severities: Do NOT create `{{SPEC_DIR}}/analyze.md` and do NOT edit `{{PLAYBOOK_PATH}}`; confirm 0 findings in chat and mark Step 7b `⏭️ Skipped (Zero Findings)`.
 ```
 
-**Compliance Check:** Spec/plan/tasks/checklists/constitution and app code remain untouched. When findings >= 1, `{{SPEC_DIR}}/analyze.md` exists with every finding (`F-01..F-NN`) containing severity, exact location (`file:line` / section / ID), project-specific recommendation, and best skills, while chat contains only the brief summary + file path. If 0 findings exist across all severities, no `analyze.md` file is created, Step 7b is marked `⏭️ Skipped (Zero Findings)`, and you proceed to Step 8.
+**Compliance Check:** Spec/plan/tasks/checklists/constitution and app code remain untouched. When findings >= 1, `{{SPEC_DIR}}/analyze.md` exists with every finding (`F-01..F-NN`) containing severity, exact location (`file:line` / section / ID), project-specific recommendation, and best skills, AND the Step 7b (`/speckit-remediate`) prompt in `{{PLAYBOOK_PATH}}` is updated with the exact `$skill` mapping for every finding (`≤ 3` heavy domain skills/batch), while chat contains only the brief summary + updated file paths. If 0 findings exist across all severities, no `analyze.md` file is created, `{{PLAYBOOK_PATH}}` is unchanged, Step 7b is marked `⏭️ Skipped (Zero Findings)`, and you proceed to Step 8.
 
 ---
 
@@ -308,10 +318,10 @@ Perform a cross-artifact parity audit (READ-ONLY for all Spec-Kit & codebase art
 
 Read {{PROJECT_CONTEXT_PATH}}, `.specify/memory/constitution.md`, {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, {{SPEC_DIR}}/tasks.md, {{SPEC_DIR}}/checklists/, and {{SPEC_DIR}}/analyze.md.
 
-Select and invoke the best skills for the Step 7 finding domains (3-Question Admission Filter — `≤ 3` heavy skills/batch; split into separate domain batches if findings span unrelated domains):
-$<selected-skill-1>
-$<selected-skill-2>
-$<selected-skill-3>
+Invoke the Step 7 skills mapped to each finding (auto-populated by Step 7 from `{{SPEC_DIR}}/analyze.md`; 3-Question Admission Filter — `≤ 3` heavy skills/batch; run separate domain batches if findings span unrelated domains):
+- Batch 1 (<Domain> — invoke: $<selected-skill-1>, $<selected-skill-2>):
+  - F-01 (<SEVERITY>): $<selected-skill-1>, $<selected-skill-2>
+  - F-02 (<SEVERITY>): $<selected-skill-1>
 
 Severity Disposition Policy:
 - `CRITICAL` & `HIGH`: Mandatory fix before Step 8.
@@ -320,11 +330,11 @@ Severity Disposition Policy:
 
 Execute in 2 phases before cutting branch `{{BRANCH_NAME}}`:
 Phase 1 — Triage & Approval (read-only if product/scope trade-offs exist):
-1. Confirm disposition (`Fix` vs. `Defer`) for every finding `F-01..F-NN` and list the skill batch(es) to apply.
+1. Confirm disposition (`Fix` vs. `Defer`) for every finding `F-01..F-NN` and verify the pre-populated per-finding skill batch(es) above.
 2. Pause for explicit user approval on any product/scope decision or proposed deferral.
 
 Phase 2 — Execute & Sync Artifacts:
-1. Apply approved remediations cleanly across {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, {{SPEC_DIR}}/tasks.md, and {{SPEC_DIR}}/checklists/ (preserving requirement/task IDs and ordering; DO NOT write Step 8 production app code here).
+1. Apply approved remediations cleanly across {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, {{SPEC_DIR}}/tasks.md, and {{SPEC_DIR}}/checklists/ using each finding's mapped skills (preserving requirement/task IDs and ordering; DO NOT write Step 8 production app code here).
 2. Re-verify cross-artifact parity and output a **Findings Closure Matrix** (`ID | Severity | Skills Used | Resolution | Updated Artifacts | Status`).
 ```
 
