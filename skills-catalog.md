@@ -29,10 +29,10 @@ Treat `constitution.md` as **Layer 0** (always-on policy — **WHAT** must hold)
 | **4. Checklist** | *(None — keep prompt lean)* | Pure conversion of locked FR/SC + Constitution |
 | **4b. Reconcile** | `spec-review-best-practices`, `caveman-review` | 2-turn pre-plan audit reconciling `checklists/` against `spec.md` + `constitution.md` |
 | **5. Plan** | `codebase-design`, `ponytail` *(+ `safe-refactor` or `migration` when applicable)* | Deep modules, smallest complete change, reversible transitions |
-| **6. Tasks** | *(None — keep prompt lean)* | Pure dependency-ordered task slicing |
-| **7. Analyze** | `spec-review-best-practices`, `caveman-review` | Read-only on `spec.md`/`plan.md`/`tasks.md`/`checklists/` and app code; when findings `≥ 1`, writes `CRITICAL/HIGH/MEDIUM/LOW` findings (location, project-specific recommendations, best skills) to `specs/<id>-<slug>/analyze.md` and populates Step 7b's prompt in `playbooks/<id>-<slug>.md` with each finding's skills |
-| **7b. Remediate** | *Auto-populated per finding by Step 7 (`≤ 3` heavy skills/batch — see Step 7b Routing Table below)* | Executes approved findings from `specs/<id>-<slug>/analyze.md` (`CRITICAL/HIGH/MEDIUM/LOW`) across `spec.md`, `plan.md`, `tasks.md`, `checklists/` using each finding's mapped skills before Step 8 |
-| **8. Implement** | `tdd` *(or `surgical-patch` for small bugs)*, `ponytail`, `caveman-commit` | Test-first, minimal diff, clean Conventional Commits |
+| **6. Tasks** | *(None — keep prompt lean)* | Pure dependency-ordered task slicing: generates category-tagged phases in `tasks.md` (splitting mixed-category phases that would exceed `≤ 3` heavy skills) and auto-populates the Step 8 Phase Index and Per-Phase Prompts (with category-matched best skills & builder tracks) inside `playbooks/<id>-<slug>.md` |
+| **7. Analyze** | `spec-review-best-practices`, `caveman-review` | Read-only on `spec.md`/`plan.md`/`tasks.md`/`checklists/` and app code; when findings `≥ 1`, writes `CRITICAL/HIGH/MEDIUM/LOW` findings (location, project-specific recommendations, best skills) to `specs/<id>-<slug>/analyze.md` and populates Step 7b's prompt in `playbooks/<id>-<slug>.md` with each finding's skills; also verifies Step 8 phase/skill parity in `playbooks/<id>-<slug>.md` against `tasks.md` (logging mismatches as findings in `analyze.md`) |
+| **7b. Remediate** | *Auto-populated per finding by Step 7 (`≤ 3` heavy skills/batch — see Step 7b Routing Table below)* | Executes approved findings from `specs/<id>-<slug>/analyze.md` (`CRITICAL/HIGH/MEDIUM/LOW`) across `spec.md`, `plan.md`, `tasks.md`, `checklists/` using each finding's mapped skills before Step 8; re-syncs the Step 8 Phase Index & Per-Phase Prompts in `playbooks/<id>-<slug>.md` whenever `tasks.md` phases/tasks change |
+| **8. Implement** | *Auto-populated per phase by Step 6 from the Step 8 Task Category-to-Skill Routing Table below (`≤ 3` heavy domain skills/phase + `caveman-commit`; baseline fallback: `tdd` or `surgical-patch`, `ponytail`, `caveman-commit`)* | Phased, category-routed TDD implementation (1 fresh chat session per phase), minimal diff, clean Conventional Commits |
 | **9. Converge** | `speckit-code-review` *(or `ponytail-review`)*, `verify-and-stop`, `pr` | Diff audit + fresh gate proof + structured PR body |
 
 ---
@@ -65,15 +65,35 @@ Step 7 uses this table (combining Layer 1 + active Layer 2 packs from `project-c
 
 ---
 
-## Step 8 Phase-Splitting Example (Keeping `≤ 3` Skills/Turn)
+## Step 8 Task Category-to-Skill & Builder Routing (Phased Implementation)
 
-Instead of loading 10 skills for all of Step 8, split implementation into separate phase sessions:
+Step 6 (`/speckit-tasks`) — or Step 5 on Profile `S` — uses this table plus active Layer 2 packs in `project-context.md` (governed by the **3-Question Skill Admission Filter**, `≤ 3` heavy domain skills/phase + `caveman-commit`) to populate `playbooks/<id>-<slug>.md` with one dedicated prompt and fresh chat session per Step 8 phase.
 
-| Step 8 Phase | Active Skills (`≤ 3`) | Focus |
-| :--- | :--- | :--- |
-| **Phase A — DB / API** | `tdd`, `nodejs-backend-patterns`, `caveman-commit` | Schema, validation, endpoints, unit/integration tests |
-| **Phase B — Frontend UI** | `accessibility`, `mui` *(or `tailwind-design-system`)*, `ponytail` | Components, state, responsive + keyboard polish |
-| **Phase C — E2E & QA** | `webapp-testing`, `a11y-debugging`, `verify-and-stop` | Playwright journeys, axe checks, regression proof |
+| Task Category | Builder Track | Best Skills (`≤ 3` heavy + commit) | Typical Scope |
+| :--- | :--- | :--- | :--- |
+| **Setup / Scaffolding / Shared Types & Contracts** | `8A` *(Standard)* or `8B` | `ponytail`, `typescript-advanced-types` *(if complex types)*, `caveman-commit` | Project config, shared schemas/DTOs, type contracts |
+| **Database / Schema / Migrations** | `8A` *(Thinking)* | `database-migration` *(or `migration`)*, `tdd` + active DB host skill (`neon-postgres`, `neon-postgres-egress-optimizer`, `supabase-postgres-best-practices`), `caveman-commit` | Tables, indexes, migrations, seeds, query tuning |
+| **Backend / API / Business Logic** | `8A` *(Thinking / Standard)* | `tdd`, `nodejs-backend-patterns`, `error-handling-patterns`, `caveman-commit` *(swap in `ponytail` for thin CRUD)* | Routes, controllers, services, validation, error/retry paths |
+| **Auth & Security** | `8A` *(Thinking)* *(or `8B` if tightly coupled w/ auth UI)* | `tdd`, `security-audit` + active auth pack (`better-auth-best-practices`, `better-auth-security-best-practices`, `email-and-password-best-practices`, `organization-best-practices`, `two-factor-authentication-best-practices`), `caveman-commit` | Login, sessions, cookies, RBAC/orgs, 2FA, permissions |
+| **Frontend / UI Components & State** | `8B` *(Orchestrator)* | `accessibility`, `ponytail` *(or `frontend-design` / `design-taste-frontend` / `polish` / `harden`)* + active UI stack skill (`mui`, `tailwind-design-system`, `shadcn`, `vercel-react-best-practices`, `vercel-composition-patterns`), `caveman-commit` | Screens, components, forms, state, responsive + keyboard UX |
+| **Frontend Performance / CWV & Visual Polish** | `8B` *(Orchestrator)* | `core-web-vitals`, `web-design-guidelines` *(or `performance` / `polish`)* + active UI stack skill (`vercel-react-best-practices`), `caveman-commit` | LCP/CLS/INP tuning, bundle/render fixes, final UI polish |
+| **Unit & Integration Testing / Lint** | `8C` *(Fast / Low)* | `tdd`, `verify-and-stop`, `caveman-commit` | Unit tests, service/API integration tests, fixtures, lint/type fixes |
+| **E2E / Browser QA & Accessibility Testing** | `8A` *(Thinking / Standard)* | `webapp-testing`, `a11y-debugging` *(or `chrome-devtools` / `cookie-debugging`)*, `verify-and-stop`, `caveman-commit` | Playwright journeys, axe/DevTools checks, regression proof |
+| **Refactoring / Bugfix / Regression Rescue** | `8B` *(multi-file refactor)* / `8A` *(targeted fix)* | `safe-refactor` *(refactor)* or `surgical-patch` + `investigate-first` / `diagnosing-bugs` *(bugfix)*, `ponytail`, `caveman-commit` | Structural cleanup, dead-code removal, narrow bug fixes |
+| **Cloud / CI / AI / MCP Integrations** *(Optional)* | `8A` *(Thinking / Standard)* | Active Cloud/CI/AI pack (`github-actions-templates`, `deployments-cicd`, `env-vars`, `vercel-functions`, `ai-sdk`, `ai-gateway`, `mcp-builder`, `gemini-api-dev`), `verify-and-stop`, `caveman-commit` | CI workflows, Vercel config, LLM/MCP endpoints (only when enabled in `project-context.md`) |
+
+> **Mixed-Category Phase Rule:**
+> - Prefer **1 primary category per Step 8 phase**.
+> - If a phase combines 2 closely-coupled categories (e.g., Backend API + Unit Tests) whose combined unique heavy domain skills remain `≤ 3`, keep them in one phase and list per-task-range category → `$skill` lines inside that phase's prompt.
+> - If a phase spans unrelated categories requiring `> 3` heavy domain skills (e.g., DB + UI + E2E), **split it into separate Step 8 phases** (`Phase Na`, `Phase Nb`, ...) so each gets its own fresh chat, right Builder Track, and lean skill budget.
+
+### Example 3-Phase Feature Breakdown
+
+| Step 8 Phase | Builder Track | Active Skills (`≤ 3` heavy + commit) | Focus |
+| :--- | :---: | :--- | :--- |
+| **Phase 1 — Backend / DB** | `8A` | `tdd`, `nodejs-backend-patterns`, `caveman-commit` | Schema, validation, endpoints, unit/integration tests |
+| **Phase 2 — Frontend / UI** | `8B` | `accessibility`, `mui` *(or `tailwind-design-system`)*, `ponytail`, `caveman-commit` | Components, state, responsive + keyboard polish |
+| **Phase 3 — E2E & QA** | `8A` | `webapp-testing`, `a11y-debugging`, `verify-and-stop`, `caveman-commit` | Playwright journeys, axe checks, regression proof |
 
 ---
 

@@ -27,11 +27,11 @@
 | `3` | `T2 (Auditor ≠ Step 2)` | Antigravity — `Gemini 4 Neon / Hydrogen (XHigh)` | Antigravity — `Gemini 4 Argon (XHigh)` → ZCode — `GLM-5.4 (Thinking)` *(or `Opus 5.5 (XHigh)` if Step 2 used Gemini)* | **Yes** | EGM *(if L)* | `## Clarifications` in `spec.md` | {{STEP3_STATUS}} |
 | `4` | `T4 (Clerk)` | Antigravity — `Gemini Flash (Low)` | ZCode — `GLM-5.3 (Fast / Low)` → Antigravity — `Gemini 4 Argon (Low)` | **Yes** | — | `{{SPEC_DIR}}/checklists/` | {{STEP4_STATUS}} |
 | `4b` | `T2 (Auditor ≠ Step 2)` | Antigravity — `Gemini 4 Neon / Hydrogen (High)` *(Turn 2 opt.: `Orchestrator (Default)`)* | Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` *(keep opposite Step 2 family)* | **Yes** | — | Reconciled `spec.md` + `[x]` `checklists/` | {{STEP4B_STATUS}} |
-| `5` | `T1 (Architect)` | Antigravity — `Claude Opus 5.5 (XHigh)` *(or `Neon/Hydrogen` for UI-heavy; `Max` if L greenfield/auth/DB)* | Antigravity — `Gemini 4 Neon / Hydrogen (XHigh)` → ZCode — `GLM-5.4 (Thinking)` | **Yes** | Archify *(if schema/auth)* | `{{SPEC_DIR}}/plan.md` (+ `research.md`) | {{STEP5_STATUS}} |
-| `6` | `T4 (Clerk)` | Antigravity — `Gemini Flash (Low)` | ZCode — `GLM-5.3 (Fast / Low)` → Antigravity — `Gemini 4 Argon (Low)` | **Yes** | — | `{{SPEC_DIR}}/tasks.md` | {{STEP6_STATUS}} |
+| `5` | `T1 (Architect)` | Antigravity — `Claude Opus 5.5 (XHigh)` *(or `Neon/Hydrogen` for UI-heavy; `Max` if L greenfield/auth/DB)* | Antigravity — `Gemini 4 Neon / Hydrogen (XHigh)` → ZCode — `GLM-5.4 (Thinking)` | **Yes** | Archify *(if schema/auth)* | `{{SPEC_DIR}}/plan.md` (+ `research.md`; + Step 8 phase prompts in `{{PLAYBOOK_PATH}}` if Profile S) | {{STEP5_STATUS}} |
+| `6` | `T4 (Clerk)` | Antigravity — `Gemini Flash (Low)` | ZCode — `GLM-5.3 (Fast / Low)` → Antigravity — `Gemini 4 Argon (Low)` | **Yes** | — | `{{SPEC_DIR}}/tasks.md` + Step 8 phase prompts in `{{PLAYBOOK_PATH}}` | {{STEP6_STATUS}} |
 | `7` | `T2 (Auditor ≠ Step 5)` | Antigravity — `Gemini 4 Neon / Hydrogen (High)` *(`XHigh` if L / multi-service)* | Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` *(or `Opus 5.5 (High)` if Step 5 used Gemini)* | **Yes** | — | `{{SPEC_DIR}}/analyze.md` + updated Step 7b prompt in `{{PLAYBOOK_PATH}}` *(if findings > 0)* | {{STEP7_STATUS}} |
-| `7b` | `T1 / T3 (Remediator)` | Antigravity — `Orchestrator (Default)` *(or `Claude Opus 5.5 (High/XHigh)` for `CRITICAL` arch/sec)* | Antigravity — `Claude Opus 5.5 (High)` → `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` | **Yes** | — | Remediated spec/plan/tasks/checklists + Closure Matrix *(consumes `{{SPEC_DIR}}/analyze.md`)* | {{STEP7B_STATUS}} |
-| `8` | `T3 (Builder) + T1 Rescue` | **A (API/DB/E2E):** ZCode `GLM-5.4 (Thinking/Std)`<br>**B (UI/Refactor):** Agy `Orchestrator (Default)`<br>**C (Tests/Lint):** ZCode `GLM-5.3 (Fast/Low)`<br>**D (Rescue):** Agy `Claude Opus 5.5 (XHigh/Max)` | **A:** Agy `Orchestrator (Default)` → `Argon (Med/High)`<br>**B:** Agy `Argon (Med/High)` → ZCode `GLM-5.4 (Thinking)`<br>**C:** Agy `Gemini Flash (Low)` → ZCode `GLM-5.4 (Std)`<br>**D:** Agy `Gemini 4 Neon / Hydrogen (XHigh)` | **Yes / Phase** | Floorplan *(if M/L)* | Branch `{{BRANCH_NAME}}` + `tasks.md` | {{STEP8_STATUS}} |
+| `7b` | `T1 / T3 (Remediator)` | Antigravity — `Orchestrator (Default)` *(or `Claude Opus 5.5 (High/XHigh)` for `CRITICAL` arch/sec)* | Antigravity — `Claude Opus 5.5 (High)` → `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` | **Yes** | — | Remediated spec/plan/tasks/checklists + Closure Matrix *(+ synced Step 8 prompts if tasks changed; consumes `{{SPEC_DIR}}/analyze.md`)* | {{STEP7B_STATUS}} |
+| `8` | `T3 (Builder) + T1 Rescue` | **A (API/DB/E2E):** ZCode `GLM-5.4 (Thinking/Std)`<br>**B (UI/Refactor):** Agy `Orchestrator (Default)`<br>**C (Tests/Lint):** ZCode `GLM-5.3 (Fast/Low)`<br>**D (Rescue):** Agy `Claude Opus 5.5 (XHigh/Max)` | **A:** Agy `Orchestrator (Default)` → `Argon (Med/High)`<br>**B:** Agy `Argon (Med/High)` → ZCode `GLM-5.4 (Thinking)`<br>**C:** Agy `Gemini Flash (Low)` → ZCode `GLM-5.4 (Std)`<br>**D:** Agy `Gemini 4 Neon / Hydrogen (XHigh)` | **Yes / Phase** | Floorplan *(if M/L)* | Branch `{{BRANCH_NAME}}` + `tasks.md` *(via Per-Phase Prompts below)* | {{STEP8_STATUS}} |
 | `9` | `T2 (Reviewer ≠ Step 8) + T4 Docs` | **A (Review):** Agy `Claude Opus 5.5 (High; XHigh auth/sec)`<br>**B (Gates/Docs):** Agy `Orchestrator (Default)` | **A:** Agy `Gemini 4 Neon / Hydrogen (High; XHigh auth/sec)`<br>**B:** Agy `Gemini Flash (Low)` → ZCode `GLM-5.3 (Fast/Low)` | **Yes** | Floorplan / Archify | PR summary + tracker `Done` | {{STEP9_STATUS}} |
 
 ---
@@ -59,9 +59,7 @@
 - **Step 5 (Plan):** `codebase-design`, `ponytail` *(+ 1 Backend/Auth/Migration skill if applicable)*
 - **Step 7 (Analyze):** `spec-review-best-practices`, `caveman-review`
 - **Step 7b (Remediate):** Auto-populated per finding by Step 7 in the Step 7b prompt below (`≤ 3` heavy skills/batch — see Finding-to-Skill Routing in Step 7b & [skills-catalog.md](../skills-catalog.md))
-- **Step 8 — Phase A (Backend / DB):** `tdd`, `ponytail`, `caveman-commit` *(swap in `nodejs-backend-patterns` / `security-audit` per phase focus, staying within the filter)*
-- **Step 8 — Phase B (Frontend / UI):** `accessibility`, `ponytail`, `<ui-stack-skill>`
-- **Step 8 — Phase C (E2E / QA):** `webapp-testing`, `a11y-debugging`, `verify-and-stop`
+- **Step 8 (Implement — Phased by Category):** Auto-populated per phase by Step 6 (synced by Step 7b; or by Step 5 on Profile `S`) in the Step 8 Phase Index & Per-Phase Prompts below (`≤ 3` heavy domain skills/phase + `caveman-commit` — see Task Category Routing in Step 8 & [skills-catalog.md](../skills-catalog.md))
 - **Step 9 (Converge):** `speckit-code-review`, `verify-and-stop`, `pr`
 
 ---
@@ -228,7 +226,8 @@ $ponytail
 Produce {{SPEC_DIR}}/plan.md (and research.md if needed):
 1. Design the smallest complete architecture reusing existing repo helpers, contracts, and patterns.
 2. Define exact file seams, API/DB contracts, error handling, and test strategy (unit + integration + E2E).
-3. Break execution into verification-gated phases with explicit acceptance checks before advancing.
+3. Break execution into verification-gated phases grouped around coherent task categories (so each Step 8 phase stays within `≤ 3` heavy domain skills) with explicit acceptance checks before advancing.
+4. Profile S only (since Step 6 is skipped): also read {{PLAYBOOK_PATH}} (Step 8 section) and populate the Step 8 Phase Index & Per-Phase Prompts directly from `plan.md` using the Step 8 Task Category-to-Skill Routing Table.
 ```
 
 **Compliance Check:** Plan avoids overbuilding/duplication; contract parity explicit; phase gates match `project-context.md`.
@@ -238,17 +237,24 @@ Produce {{SPEC_DIR}}/plan.md (and research.md if needed):
 ## Step 6: `/speckit-tasks`
 
 > **Roster:** `T4 (Clerk)` (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes
-> **Best:** Antigravity — `Gemini Flash (Low)`
+> **Best:** Antigravity — `Gemini Flash (Low)` *(bump to `Medium` if feature has 5+ multi-category phases)*
 > **Fallback (Unavailable / Limit):** ZCode — `GLM-5.3 (Fast / Low)` → Antigravity — `Gemini 4 Argon (Low)`
 
 ```prompt
 /speckit-tasks
 
-Read {{SPEC_DIR}}/spec.md and {{SPEC_DIR}}/plan.md.
-Generate a dependency-ordered {{SPEC_DIR}}/tasks.md with numbered tasks (`T001–T0NN`) grouped into the phases from plan.md, noting exact target files and deterministic verification commands per phase.
+Read {{PROJECT_CONTEXT_PATH}}, {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, and {{PLAYBOOK_PATH}} (Step 8 section).
+
+Write Boundary: ONLY create/update `{{SPEC_DIR}}/tasks.md` and the `### Step 8 Phase Index` + `### Step 8 Per-Phase Prompts` subsections inside `## Step 8` of `{{PLAYBOOK_PATH}}`. Leave the Step 8 Roster, Category Routing Table, Compliance Check, and every other section of `{{PLAYBOOK_PATH}}` untouched.
+
+1. Generate dependency-ordered `{{SPEC_DIR}}/tasks.md` with numbered tasks (`T001–T0NN`) grouped into category-aligned phases (`Phase 1..Phase N`), tagging every phase and task with its **Category** (matching Step 8's Task Category Routing Table), exact target files, and deterministic verification commands. Split any phase whose mixed task categories would require `> 3` heavy domain skills.
+2. Replace the starter rows in `### Step 8 Phase Index` and replace the starter phase subsections in `### Step 8 Per-Phase Prompts` inside `{{PLAYBOOK_PATH}}` with concrete `#### Phase 1` .. `#### Phase N` blocks matching `{{SPEC_DIR}}/tasks.md` 1:1 — each containing:
+   - Task IDs (`T00X–T00Y`), Primary Category, and recommended Builder Track (`8A` / `8B` / `8C`) with Best & Fallback model/effort from the Step 8 Roster.
+   - Exact `$skill-name` invocations from the Step 8 Category-to-Skill Routing Table + active Layer 2 packs in `{{PROJECT_CONTEXT_PATH}}` (`≤ 3` heavy domain skills + `$caveman-commit`; include per-task-range category → `$skill` lines whenever a phase combines 2 closely-coupled categories).
+   - Exact phase verification gate commands and the 4 standard Step 8 implementation rules.
 ```
 
-**Compliance Check:** Every `T00X` maps cleanly to `plan.md` phases and `FR`/`SC` requirements.
+**Compliance Check:** Every `T00X` maps cleanly to `plan.md` phases and `FR`/`SC` requirements; `### Step 8 Phase Index` and `### Step 8 Per-Phase Prompts` in `{{PLAYBOOK_PATH}}` match `{{SPEC_DIR}}/tasks.md` 1:1 with valid `≤ 3` heavy skills/phase and appropriate `8A`/`8B`/`8C` builder tracks.
 
 ---
 
@@ -261,7 +267,7 @@ Generate a dependency-ordered {{SPEC_DIR}}/tasks.md with numbered tasks (`T001�
 ```prompt
 /speckit-analyze
 
-Read {{PROJECT_CONTEXT_PATH}}, {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, {{SPEC_DIR}}/tasks.md, {{SPEC_DIR}}/checklists/, and {{PLAYBOOK_PATH}} (Step 7b prompt section).
+Read {{PROJECT_CONTEXT_PATH}}, {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, {{SPEC_DIR}}/tasks.md, {{SPEC_DIR}}/checklists/, and {{PLAYBOOK_PATH}} (Step 7b & Step 8 sections).
 
 Invoke skills (3-Question Admission Filter):
 $spec-review-best-practices
@@ -271,8 +277,8 @@ Perform a cross-artifact parity audit (READ-ONLY for all Spec-Kit & codebase art
 - Write Boundary (overrides `/speckit-analyze`'s default chat-only rule): DO NOT edit `spec.md`, `plan.md`, `tasks.md`, `checklists/`, `constitution.md`, any application code, or any other section of `{{PLAYBOOK_PATH}}`. The ONLY allowed file writes when findings >= 1 are:
   (a) creating/overwriting `{{SPEC_DIR}}/analyze.md`, and
   (b) updating ONLY the skills-per-finding block inside the Step 7b (`/speckit-remediate`) `prompt` in `{{PLAYBOOK_PATH}}`.
-1. Verify 100% FR/SC/Constitution coverage across spec ↔ plan ↔ tasks ↔ checklists (zero orphan requirements).
-2. Hunt for contract mismatches, security/a11y omissions, missing edge/error states, or over-engineered layers.
+1. Verify 100% FR/SC/Constitution coverage across spec ↔ plan ↔ tasks ↔ checklists (zero orphan requirements), and verify Step 8's Phase Index & Per-Phase Prompts in `{{PLAYBOOK_PATH}}` match `{{SPEC_DIR}}/tasks.md` 1:1 (every task covered, valid Layer 2 skills from `{{PROJECT_CONTEXT_PATH}}`, `≤ 3` heavy skills/phase, appropriate `8A`/`8B`/`8C` builder track).
+2. Hunt for contract mismatches, security/a11y omissions, missing edge/error states, over-engineered layers, or Step 8 phase/skill mismatches (log any mismatch as a finding for Step 7b).
 3. If findings >= 1, write the complete structured report to `{{SPEC_DIR}}/analyze.md` using this Markdown structure:
    - Header: `# Step 7 Analyze Report — {{TICKET_ID}} ({{FEATURE_TITLE}})`, `Date`, `Spec Dir: {{SPEC_DIR}}/`, and `Severity Summary` table (`CRITICAL | HIGH | MEDIUM | LOW | Total`).
    - Findings (`F-01..F-NN`), grouped by severity (`CRITICAL` → `HIGH` → `MEDIUM` → `LOW`), where EVERY finding includes:
@@ -334,15 +340,15 @@ Phase 1 — Triage & Approval (read-only if product/scope trade-offs exist):
 2. Pause for explicit user approval on any product/scope decision or proposed deferral.
 
 Phase 2 — Execute & Sync Artifacts:
-1. Apply approved remediations cleanly across {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, {{SPEC_DIR}}/tasks.md, and {{SPEC_DIR}}/checklists/ using each finding's mapped skills (preserving requirement/task IDs and ordering; DO NOT write Step 8 production app code here).
+1. Apply approved remediations cleanly across {{SPEC_DIR}}/spec.md, {{SPEC_DIR}}/plan.md, {{SPEC_DIR}}/tasks.md, and {{SPEC_DIR}}/checklists/ using each finding's mapped skills (preserving requirement/task IDs and ordering; DO NOT write Step 8 production app code here). If `{{SPEC_DIR}}/tasks.md` phases, task IDs, categories, or Step 8 skill mappings changed, re-sync the Step 8 Phase Index and Per-Phase Prompts in `{{PLAYBOOK_PATH}}` to match `tasks.md` 1:1.
 2. Re-verify cross-artifact parity and output a **Findings Closure Matrix** (`ID | Severity | Skills Used | Resolution | Updated Artifacts | Status`).
 ```
 
-**Compliance Check:** `100%` of `CRITICAL`/`HIGH` findings resolved; every `MEDIUM`/`LOW` finding either resolved or explicitly deferred with rationale in `Decisions`; `spec ↔ plan ↔ tasks ↔ checklists` 100% synchronized before cutting branch `{{BRANCH_NAME}}` for Step 8.
+**Compliance Check:** `100%` of `CRITICAL`/`HIGH` findings resolved; every `MEDIUM`/`LOW` finding either resolved or explicitly deferred with rationale in `Decisions`; `spec ↔ plan ↔ tasks ↔ checklists` 100% synchronized and Step 8 Phase Index / Per-Phase Prompts synced 1:1 with `tasks.md` before cutting branch `{{BRANCH_NAME}}` for Step 8.
 
 ---
 
-## Step 8: `/speckit-implement` *(Phased + Gated)*
+## Step 8: `/speckit-implement` *(Phased + Category-Routed + Gated)*
 
 > **Roster** (see [ai-roster.md](../ai-roster.md)) · **New Chat:** Yes, **one fresh session per phase**:
 > - **A. `T3 Builder — Core/API/DB/E2E`:** Best `ZCode — GLM-5.4 (Thinking on complex / Standard on CRUD)` · Fallback `Antigravity — Orchestrator (Default)` → `Gemini 4 Argon (Medium / High)`
@@ -350,23 +356,111 @@ Phase 2 — Execute & Sync Artifacts:
 > - **C. `T3/T4 — Unit tests & lint`:** Best `ZCode — GLM-5.3 (Fast / Low)` · Fallback `Antigravity — Gemini Flash (Low)` → `ZCode — GLM-5.4 (Standard)`
 > - **D. `T1 Rescue — 2-Strike Escalation (1 turn only)`:** Best `Antigravity — Claude Opus 5.5 (XHigh / Max)` · Fallback `Antigravity — Gemini 4 Neon / Hydrogen (XHigh)`
 
+### Step 8 Task Category → Best Skills & Builder Routing
+
+> Mirror of [skills-catalog.md](../skills-catalog.md) (`≤ 3` heavy domain skills/phase + `caveman-commit`; pull only active Layer 2 packs from [project-context.md]({{PROJECT_CONTEXT_PATH}})).
+
+| Task Category | Builder Track | Best Skills (`≤ 3` heavy + commit) |
+| :--- | :---: | :--- |
+| Setup / Scaffolding / Shared Types & Contracts | `8A` *(Std)* / `8B` | `ponytail`, `typescript-advanced-types` *(if complex)*, `caveman-commit` |
+| Database / Schema / Migrations | `8A` *(Thinking)* | `database-migration` *(or `migration`)*, `tdd` + active DB host skill, `caveman-commit` |
+| Backend / API / Business Logic | `8A` *(Think / Std)* | `tdd`, `nodejs-backend-patterns`, `error-handling-patterns` *(or `ponytail` for thin CRUD)*, `caveman-commit` |
+| Auth & Security | `8A` *(Thinking)* | `tdd`, `security-audit` + active auth pack, `caveman-commit` |
+| Frontend / UI Components & State | `8B` *(Orchestrator)* | `accessibility`, `ponytail` *(or UI design skill)* + active UI stack skill, `caveman-commit` |
+| Frontend Performance / CWV & Visual Polish | `8B` *(Orchestrator)* | `core-web-vitals`, `web-design-guidelines` *(or `performance` / `polish`)* + UI stack skill, `caveman-commit` |
+| Unit & Integration Testing / Lint | `8C` *(Fast / Low)* | `tdd`, `verify-and-stop`, `caveman-commit` |
+| E2E / Browser QA & Accessibility Testing | `8A` *(Think / Std)* | `webapp-testing`, `a11y-debugging` *(or `chrome-devtools` / `cookie-debugging`)*, `verify-and-stop`, `caveman-commit` |
+| Refactoring / Bugfix / Regression Rescue | `8B` / `8A` | `safe-refactor` *(or `surgical-patch` + `investigate-first` / `diagnosing-bugs`)*, `ponytail`, `caveman-commit` |
+| Cloud / CI / AI / MCP Integrations *(Optional)* | `8A` *(Think / Std)* | Active Cloud/CI/AI pack, `verify-and-stop`, `caveman-commit` |
+
+> **Mixed-Category Split Rule:** Prefer 1 primary category per phase; keep 2 closely-coupled categories together only when unique heavy domain skills remain `≤ 3` (list per-task-range category → `$skill` lines inside that phase's prompt). Split unrelated categories exceeding `3` heavy skills into separate phases (`Phase Na`, `Phase Nb`).
+
+### Step 8 Phase Index *(Auto-populated by Step 6; synced by Step 7b)*
+
+| Phase | Phase Name | Category | Tasks | Builder Track | Best Skills (`≤ 3` heavy + commit) | Status |
+| :---: | :--- | :--- | :--- | :---: | :--- | :---: |
+| `1` | `<Backend / DB Phase>` | Backend / DB | `T001–T00X` | `8A` | `tdd`, `nodejs-backend-patterns`, `caveman-commit` | ⬜ Pending |
+| `2` | `<Frontend / UI Phase>` | Frontend / UI | `T00X–T00Y` | `8B` | `accessibility`, `ponytail`, `<ui-stack-skill>`, `caveman-commit` | ⬜ Pending |
+| `3` | `<Testing / QA Phase>` | Testing / E2E QA | `T00Y–T00Z` | `8C / 8A` | `webapp-testing`, `a11y-debugging`, `verify-and-stop`, `caveman-commit` | ⬜ Pending |
+
+### Step 8 Per-Phase Prompts *(1 Fresh Chat Session per Phase)*
+
+> Step 6 replaces the 3 starter phase blocks below 1:1 with `Phase 1..Phase N` from `{{SPEC_DIR}}/tasks.md` (synced by Step 7b; or populated directly by Step 5 on Profile `S`).
+
+#### Phase 1: `<Phase Name>` *(Category: Backend / DB — Track 8A)*
+
+> **Builder Track:** `8A — Core/API/DB` · **New Chat:** Yes
+> **Best:** ZCode — `GLM-5.4 (Thinking on complex / Standard on CRUD)`
+> **Fallback (Unavailable / Limit):** Antigravity — `Orchestrator (Default)` → `Gemini 4 Argon (Medium / High)`
+
 ```prompt
 /speckit-implement
 
 Read {{PROJECT_CONTEXT_PATH}}, {{SPEC_DIR}}/plan.md, and {{SPEC_DIR}}/tasks.md.
-Execute ONLY Phase <N> (`T00X–T00Y`) from `{{SPEC_DIR}}/tasks.md` on branch `{{BRANCH_NAME}}` (cut from an up-to-date `main`).
+Execute ONLY Phase 1 (`T001–T00X`) from `{{SPEC_DIR}}/tasks.md` on branch `{{BRANCH_NAME}}` (cut from an up-to-date `main`).
 
-Invoke skills for THIS phase ONLY (3-Question Admission Filter):
-$<phase-skill-1>
-$<phase-skill-2>
-$caveman-commit
+Invoke skills for THIS phase ONLY (3-Question Admission Filter — `≤ 3` heavy + commit):
+- T001–T00X (Backend / DB): $tdd, $nodejs-backend-patterns
+- Commit hygiene: $caveman-commit
 
 Rules:
 1. Follow TDD / minimal diff; preserve existing helpers and unrelated comments, and follow Article VII documentation hygiene (high-signal JSDoc/docstrings explaining intent/invariants; no zero-value @param boilerplate).
-2. Run ALL binding quality gates from {{PROJECT_CONTEXT_PATH}} after completing the phase.
-3. 2-Strike Escalation: if the same bug or test fails twice, STOP looping and hand exact error + diff to your T1 Rescue model (see ai-roster.md) for 1 diagnostic turn.
-4. On GREEN: mark `T00X–T00Y` complete in tasks.md, propose one concise Conventional Commit message (`<type>(<scope>): <summary>` referencing `T00X–T00Y` and `{{TICKET_ID}}`), and STOP for approval before committing.
+2. Run ALL binding quality gates from {{PROJECT_CONTEXT_PATH}} after completing the phase (plus phase-specific checks in `tasks.md`).
+3. 2-Strike Escalation: if the same bug or test fails twice, STOP looping and hand exact error + diff to `8D T1 Rescue` (`Claude Opus 5.5 (XHigh / Max)`) for 1 diagnostic turn.
+4. On GREEN: mark `T001–T00X` complete in `tasks.md`, propose one concise Conventional Commit message (`<type>(<scope>): <summary>` referencing `T001–T00X` and `{{TICKET_ID}}`), and STOP for approval before committing.
 ```
+
+**Phase 1 Gate Check:** Deterministic gates green; `T001–T00X` marked complete; atomic commit approved.
+
+#### Phase 2: `<Phase Name>` *(Category: Frontend / UI — Track 8B)*
+
+> **Builder Track:** `8B — Multi-file UI/Refactor` · **New Chat:** Yes
+> **Best:** Antigravity — `Orchestrator (Default)`
+> **Fallback (Unavailable / Limit):** Antigravity — `Gemini 4 Argon (Medium / High)` → ZCode — `GLM-5.4 (Thinking)`
+
+```prompt
+/speckit-implement
+
+Read {{PROJECT_CONTEXT_PATH}}, {{SPEC_DIR}}/plan.md, and {{SPEC_DIR}}/tasks.md.
+Execute ONLY Phase 2 (`T00X–T00Y`) from `{{SPEC_DIR}}/tasks.md` on branch `{{BRANCH_NAME}}`.
+
+Invoke skills for THIS phase ONLY (3-Question Admission Filter — `≤ 3` heavy + commit):
+- T00X–T00Y (Frontend / UI): $accessibility, $ponytail, $<active-ui-stack-skill>
+- Commit hygiene: $caveman-commit
+
+Rules:
+1. Follow TDD / minimal diff; preserve existing helpers and unrelated comments, and follow Article VII documentation hygiene (high-signal JSDoc/docstrings explaining intent/invariants; no zero-value @param boilerplate).
+2. Run ALL binding quality gates from {{PROJECT_CONTEXT_PATH}} after completing the phase (plus phase-specific checks in `tasks.md`).
+3. 2-Strike Escalation: if the same bug or test fails twice, STOP looping and hand exact error + diff to `8D T1 Rescue` (`Claude Opus 5.5 (XHigh / Max)`) for 1 diagnostic turn.
+4. On GREEN: mark `T00X–T00Y` complete in `tasks.md`, propose one concise Conventional Commit message (`<type>(<scope>): <summary>` referencing `T00X–T00Y` and `{{TICKET_ID}}`), and STOP for approval before committing.
+```
+
+**Phase 2 Gate Check:** Deterministic gates green; responsive/a11y checks verified; `T00X–T00Y` marked complete; atomic commit approved.
+
+#### Phase 3: `<Phase Name>` *(Category: Testing / E2E QA — Track 8C or 8A)*
+
+> **Builder Track:** `8C — Unit/Integration & Lint` *(or `8A — E2E / Browser QA`)* · **New Chat:** Yes
+> **Best:** `8C`: ZCode — `GLM-5.3 (Fast / Low)` · `8A`: ZCode — `GLM-5.4 (Thinking / Standard)`
+> **Fallback (Unavailable / Limit):** `8C`: Antigravity — `Gemini Flash (Low)` → ZCode — `GLM-5.4 (Standard)` · `8A`: Antigravity — `Orchestrator (Default)` → `Gemini 4 Argon (Medium / High)`
+
+```prompt
+/speckit-implement
+
+Read {{PROJECT_CONTEXT_PATH}}, {{SPEC_DIR}}/plan.md, and {{SPEC_DIR}}/tasks.md.
+Execute ONLY Phase 3 (`T00Y–T00Z`) from `{{SPEC_DIR}}/tasks.md` on branch `{{BRANCH_NAME}}`.
+
+Invoke skills for THIS phase ONLY (3-Question Admission Filter — `≤ 3` heavy + commit):
+- T00Y–T00Z (E2E / Browser QA): $webapp-testing, $a11y-debugging, $verify-and-stop *(swap to $tdd, $verify-and-stop for Unit/Integration-only phases)*
+- Commit hygiene: $caveman-commit
+
+Rules:
+1. Follow TDD / minimal diff; never weaken or delete existing assertions, and follow Article VII documentation hygiene.
+2. Run ALL binding quality gates from {{PROJECT_CONTEXT_PATH}} after completing the phase (plus E2E/axe checks in `tasks.md`).
+3. 2-Strike Escalation: if the same bug or test fails twice, STOP looping and hand exact error + diff to `8D T1 Rescue` (`Claude Opus 5.5 (XHigh / Max)`) for 1 diagnostic turn.
+4. On GREEN: mark `T00Y–T00Z` complete in `tasks.md`, propose one concise Conventional Commit message (`<type>(<scope>): <summary>` referencing `T00Y–T00Z` and `{{TICKET_ID}}`), and STOP for approval before committing.
+```
+
+**Phase 3 Gate Check:** Deterministic gates & E2E/QA checks green; `T00Y–T00Z` marked complete; atomic commit approved.
 
 **Compliance Check:**
 - All deterministic gates green at every phase boundary; zero weakened/deleted tests.
@@ -412,7 +506,7 @@ Converge {{SPEC_DIR}}/:
 
 ### Cost & Rework Telemetry Log
 
-> Track across 3–5 features, then inspect in [guides/token-hygiene.md](../guides/token-hygiene.md) to tune `ai-roster.md`.
+> Track across 3–5 features, then inspect in [guides/token-hygiene.md](../guides/token-hygiene.md) to tune `ai-roster.md` *(duplicate row `8` per Step 8 phase if running multiple phases)*.
 
 | Step | Tool / Model Used (Best or Fallback) | Effort | Turns / Notes | Rework Needed? |
 | :---: | :--- | :--- | :--- | :--- |
@@ -426,7 +520,7 @@ Converge {{SPEC_DIR}}/:
 | `6` | | | | |
 | `7` | | | | |
 | `7b` | | | | |
-| `8` | | | | |
+| `8 (P1..PN)` | | | | |
 | `9` | | | | |
 
 ### Open Questions

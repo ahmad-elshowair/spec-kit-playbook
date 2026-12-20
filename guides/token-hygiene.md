@@ -22,7 +22,7 @@ Loading 8–10 skills simultaneously injects thousands of system tokens into eve
 3. Needed for deep procedural `HOW` or framework-specific patterns in **this exact phase**.
 
 - Default to a soft cap of **`≤ 3` heavy domain skills** per step/phase (`4` is fine when every skill is strictly orthogonal; tiny ~40-line style/commit skills barely count).
-- Needing **`5+` skills** in one Step 8 phase is a Single-Responsibility signal to **split the phase** rather than overload one prompt.
+- Needing **`5+` skills** in one Step 8 phase is a Single-Responsibility signal to **split the phase** rather than overload one prompt. Step 6 auto-populates category-aligned per-phase prompts in the feature playbook so each Step 8 phase loads only its category's `≤ 3` heavy domain skills.
 
 ---
 

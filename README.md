@@ -4,7 +4,7 @@ A reusable **Spec-Kit (`0 → 9`) engineering workflow template** built for solo
 
 - **Size Profiles (`S / M / L`)** so small bugfixes stay fast and greenfield builds get deep gating.
 - **A Master AI Roster** ([ai-roster.md](./ai-roster.md)) mapping Tool + Best Model + Fallback Model (Unavailable / Limit) + Effort Level + `Orchestrator` placement + the Two-Brain Rule (`Author ≠ Auditor`), Fallback & Quota Continuity, and 2-Strike Escalation.
-- **A Two-Layer Skill Architecture** ([skills-catalog.md](./skills-catalog.md)) separating Universal Core Skills from App-Type Skill Packs, governed by the **3-Question Skill Admission Filter (`Policy WHAT` vs. `Playbook HOW`)** (soft cap `≤ 3` heavy domain skills per step/phase) and **Step 7b Finding-to-Skill Routing**.
+- **A Two-Layer Skill Architecture** ([skills-catalog.md](./skills-catalog.md)) separating Universal Core Skills from App-Type Skill Packs, governed by the **3-Question Skill Admission Filter (`Policy WHAT` vs. `Playbook HOW`)** (soft cap `≤ 3` heavy domain skills per step/phase), **Step 7b Finding-to-Skill Routing**, and **Step 8 Task Category-to-Skill Routing**.
 - **Four Conditional Tool Plug-ins** ([tools-playbook.md](./tools-playbook.md)) — **Graphify**, **EGM**, **Floorplan**, and **Archify** — wired in only when a ticket profile warrants them.
 
 ---
@@ -64,6 +64,7 @@ flowchart LR
 
 - **Step 4b (`Spec-Checklist Reconcile`):** 2-turn human-in-the-loop pre-plan audit reconciling `checklists/` against `spec.md` and `constitution.md` before Step 5 (`/speckit-plan`).
 - **Step 7b (`Analyze Remediation Gate`):** Consumes the persisted Step 7 findings report (`specs/<id>-<slug>/analyze.md`) and the Step 7b prompt's per-finding skill list auto-populated by Step 7 in `playbooks/<id>-<slug>.md` (written only when Step 7 finds `≥ 1` issue while keeping `spec.md`/`plan.md`/`tasks.md`/`checklists/` and app code read-only), executes approved findings (`CRITICAL`/`HIGH` mandatory; `MEDIUM`/`LOW` fixed or explicitly deferred) across `spec.md`, `plan.md`, `tasks.md`, and `checklists/` using each finding's domain-matched skills (`≤ 3`/batch), and outputs a **Findings Closure Matrix** before cutting the Step 8 branch (skipped on Profile `S` or when Step 7 reports `0` findings).
+- **Step 8 (`Phased Category-Routed Implementation`):** Step 6 slices `tasks.md` into category-aligned phases and auto-populates per-phase prompts in `playbooks/<id>-<slug>.md` with category-matched best skills (`≤ 3` heavy/phase + `caveman-commit`) and builder tracks (`8A`/`8B`/`8C`), one fresh chat session per phase (synced by Step 7b; populated by Step 5 on Profile `S`).
 - **3-Question Skill Admission Filter (`Policy WHAT` vs. `Playbook HOW`):** Admits a skill only if not already enforced by Constitution/CI, non-overlapping, and needed for procedural `HOW` in that exact phase (soft cap `≤ 3` heavy domain skills/step or phase; `4` if strictly orthogonal; `5+` signals splitting the phase).
 - **Two-Brain Rule, Fallback Continuity & 2-Strike Escalation:** Keeps `Author ≠ Auditor` across paired steps even when dropping to a fallback model during outages or quota limits; escalates Step 8 builders to `T1 Rescue` (`Claude Opus 5.5` at `XHigh`/`Max`) for 1 diagnostic turn after 2 consecutive failures.
 - **Article VII Hygiene & Step 9 PR Standards:** High-signal JSDoc/docstrings (intent, invariants, preconditions, outcomes — no zero-value `@param` boilerplate) and Step 9 PR output combining a Conventional Commits title (`≤ 72` chars) with an evidence-separated body (`SOURCE / LOCAL / CI / STAGING / ACCEPTANCE`).
@@ -85,12 +86,12 @@ Keep engineering scaffolding cleanly separated from application source code:
 | File | Purpose |
 | :--- | :--- |
 | [ai-roster.md](./ai-roster.md) | 4-Tier Brain Architecture, `Orchestrator` guidance, Step `0–9` (incl. `4b` & `7b`) Best/Fallback models, Effort scale, `Author ≠ Auditor`, Fallback Continuity, and 2-Strike Escalation |
-| [skills-catalog.md](./skills-catalog.md) | 3-Question Skill Admission Filter (`Policy WHAT` vs. `Playbook HOW`), Layer 1 Core Skills, Layer 2 App-Type Packs, and Step 7b Finding-to-Skill Routing |
+| [skills-catalog.md](./skills-catalog.md) | 3-Question Skill Admission Filter (`Policy WHAT` vs. `Playbook HOW`), Layer 1 Core Skills, Layer 2 App-Type Packs, Step 7b Finding-to-Skill Routing, and Step 8 Task Category-to-Skill Routing |
 | [tools-playbook.md](./tools-playbook.md) | Trigger rules, commands, and git hygiene for Graphify, EGM, Floorplan, and Archify |
 | [project-context.template.md](./project-context.template.md) | Single source of truth per project (stack, paths, quality gates, active skill packs, local `ai-roster.md` overrides) |
 | [tracker.template.md](./tracker.template.md) | Master backlog tracker + per-spec `0–9` (incl. `4b` & `7b`) step progress tables |
 | [templates/constitution.starter.md](./templates/constitution.starter.md) | Stack-agnostic Articles `I–VII` starter constitution (incl. Article VII JSDoc/docstring hygiene) with SemVer governance |
-| [templates/feature-playbook.template.md](./templates/feature-playbook.template.md) | Parameterized `0–9` (incl. `4b` & `7b`) feature playbook with inline Best/Fallback models, Artifact Map, Step 9 Conventional Commits PR title, and Telemetry Log |
+| [templates/feature-playbook.template.md](./templates/feature-playbook.template.md) | Parameterized `0–9` (incl. `4b` & `7b`) feature playbook with inline Best/Fallback models, Artifact Map, Step 8 category-routed per-phase prompts, Step 9 Conventional Commits PR title, and Telemetry Log |
 | [templates/pr-summary.template.md](./templates/pr-summary.template.md) | Evidence-separated PR template (`SOURCE / LOCAL / CI / STAGING / ACCEPTANCE`) |
 | [guides/git-and-pr-techniques.md](./guides/git-and-pr-techniques.md) | Trunk-based branching (`0–7b` local before Step 8 branch), rebase/squash-merge recovery, `.git/info/exclude`, solo vs. team PR flow |
 | [guides/token-hygiene.md](./guides/token-hygiene.md) | Hard context resets, 3-Question Skill Admission Filter, deterministic gates, Effort discipline, fallback chains, 2-Strike escalation, telemetry |
