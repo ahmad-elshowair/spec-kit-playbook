@@ -60,7 +60,7 @@
 - **Step 7 (Analyze):** `spec-review-best-practices`, `caveman-review`
 - **Step 7b (Remediate):** Auto-populated per finding by Step 7 in the Step 7b prompt below (`≤ 3` heavy skills/batch — see Finding-to-Skill Routing in Step 7b & [skills-catalog.md](../skills-catalog.md))
 - **Step 8 (Implement — Phased by Category):** Auto-populated per phase by Step 6 (synced by Step 7b; or by Step 5 on Profile `S`) in the Step 8 Phase Index & Per-Phase Prompts below (`≤ 3` heavy domain skills/phase + `caveman-commit` — see Task Category Routing in Step 8 & [skills-catalog.md](../skills-catalog.md))
-- **Step 9 (Converge):** `speckit-code-review`, `verify-and-stop`, `pr`
+- **Step 9 (Converge):** `9A`: `speckit-code-review` + *1–2 diff-matched depth lenses (`≤ 3` heavy — see Step 9 Review Routing in [skills-catalog.md](../skills-catalog.md))* · `9B`: `verify-and-stop`, `pr`
 
 ---
 
@@ -480,8 +480,16 @@ Rules:
 
 Read {{PROJECT_CONTEXT_PATH}}, {{SPEC_DIR}}/tasks.md, {{SPEC_DIR}}/checklists/, and templates/pr-summary.template.md.
 
-Invoke skills (3-Question Admission Filter):
+Invoke skills (3-Question Admission Filter — `9A` review max `≤ 3` heavy):
 $speckit-code-review
+# Add 1–2 diff-matched 9A lenses ONLY for layers changed in `git diff main...HEAD`
+# (see Step 9 Review Category-to-Skill Routing in skills-catalog.md):
+# - Auth / Security / API Boundaries -> $security-audit
+# - Frontend / UI / A11y             -> $accessibility (or $web-design-guidelines)
+# - React / Next.js / Perf / CWV     -> $vercel-react-best-practices (or $core-web-vitals)
+# - DB / Migrations / Error paths    -> $database-migration (or $error-handling-patterns)
+# - Complex TS / Shared contracts    -> $typescript-advanced-types
+# - Small PR / quick pass            -> swap $speckit-code-review for $caveman-review
 $verify-and-stop
 $pr
 

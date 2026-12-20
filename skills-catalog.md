@@ -35,7 +35,7 @@ Treat `constitution.md` as **Layer 0** (always-on policy — **WHAT** must hold)
 | **7. Analyze** | `spec-review-best-practices`, `caveman-review` | Read-only on `spec.md`/`plan.md`/`tasks.md`/`checklists/` and app code; when findings `≥ 1`, writes `CRITICAL/HIGH/MEDIUM/LOW` findings (location, project-specific recommendations, best skills) to `specs/<id>-<slug>/analyze.md` and populates Step 7b's prompt in `playbooks/<id>-<slug>.md` with each finding's skills; also verifies Step 8 phase/skill parity in `playbooks/<id>-<slug>.md` against `tasks.md` (logging mismatches as findings in `analyze.md`) |
 | **7b. Remediate** | *Auto-populated per finding by Step 7 (`≤ 3` heavy skills/batch — see Step 7b Routing Table below)* | Executes approved findings from `specs/<id>-<slug>/analyze.md` (`CRITICAL/HIGH/MEDIUM/LOW`) across `spec.md`, `plan.md`, `tasks.md`, `checklists/` using each finding's mapped skills before Step 8; re-syncs the Step 8 Phase Index & Per-Phase Prompts in `playbooks/<id>-<slug>.md` whenever `tasks.md` phases/tasks change |
 | **8. Implement** | *Auto-populated per phase by Step 6 from the Step 8 Task Category-to-Skill Routing Table below (`≤ 3` heavy domain skills/phase + `caveman-commit`; baseline fallback: `tdd` or `surgical-patch`, `ponytail`, `caveman-commit`)* | Phased, category-routed TDD implementation (1 fresh chat session per phase), minimal diff, clean Conventional Commits |
-| **9. Converge** | `speckit-code-review` *(or `ponytail-review`)*, `verify-and-stop`, `pr` | Diff audit + fresh gate proof + structured PR body |
+| **9. Converge** | `speckit-code-review` *(or `ponytail-review`)* + conditional `9A` lens *(see Step 9 Routing Table below)*, `verify-and-stop`, `pr` | Category-routed diff audit + fresh gate proof + structured PR body |
 
 ---
 
@@ -96,6 +96,23 @@ Step 6 (`/speckit-tasks`) — or Step 5 on Profile `S` — uses this table plus 
 | **Phase 1 — Backend / DB** | `8A` | `tdd`, `nodejs-backend-patterns`, `caveman-commit` | Schema, validation, endpoints, unit/integration tests |
 | **Phase 2 — Frontend / UI** | `8B` | `accessibility`, `mui` *(or `tailwind-design-system`)*, `ponytail`, `caveman-commit` | Components, state, responsive + keyboard polish |
 | **Phase 3 — E2E & QA** | `8A` | `webapp-testing`, `a11y-debugging`, `verify-and-stop`, `caveman-commit` | Playwright journeys, axe checks, regression proof |
+
+---
+
+## Step 9 Review Category-to-Skill Routing (Post-Implement Code Review)
+
+Step 9 splits review (`9A`, `Author ≠ Reviewer`) from gates & PR docs (`9B`). Start with `speckit-code-review` as the baseline, then attach **1–2 matching depth lenses** only for the layers actually changed in `git diff main...HEAD` (keep `9A` at `≤ 3` heavy skills; leave `verify-and-stop` and `pr` on `9B`).
+
+| Diff Category (What Changed on Branch) | `9A` Review Skills (`≤ 3` heavy) | Focus |
+| :--- | :--- | :--- |
+| **General feature / scope / clean code** *(baseline)* | `speckit-code-review` *(or `ponytail-review` outside Spec-Kit)* | Diff scope vs. `plan.md`/`tasks.md`, Article VII, DRY/KISS/YAGNI, SOLID |
+| **Auth / Security / API Boundaries / Input Validation** | `speckit-code-review`, `security-audit` *(+ active auth pack if changed)* | Authz/authn, cookie/session flags, injection, input validation, secrets |
+| **Frontend / UI / Accessibility** | `speckit-code-review`, `accessibility` *(or `web-design-guidelines`)* | WCAG semantics, keyboard nav, focus states, UI states & visual hygiene |
+| **React / Next.js / Performance / CWV** | `speckit-code-review`, `vercel-react-best-practices` *(or `core-web-vitals`)* | Re-renders, waterfalls, bundle impact, LCP/CLS/INP regressions |
+| **Database / Migrations / Backend Error Paths** | `speckit-code-review`, `database-migration` *(or `error-handling-patterns`)* | Rollback safety, indexes, N+1/egress, error propagation & retries |
+| **Complex TypeScript / Shared Contracts** | `speckit-code-review`, `typescript-advanced-types` | Type soundness, narrowing, DTO/schema drift, generics |
+| **Small PR / Quick Sanity Check** | `caveman-review` *(replaces `speckit-code-review`)* | Fast, token-lean one-line-per-finding check |
+| **Addressing `9A` Review Findings** | `receiving-code-review` *(optional — `obra/superpowers`)* | Verify each finding technically before patching; avoid blind edits |
 
 ---
 
