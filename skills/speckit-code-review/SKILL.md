@@ -1,9 +1,16 @@
 ---
 name: speckit-code-review
 description: Post-implementation code review for Spec-Kit spec work. Run after speckit-implement or speckit-converge completes (or on any feature branch) to review the implemented code for clean-code and best-practice violations — DRY, KISS, YAGNI, SOLID, layering, framework idioms, and project conventions. Use when the user asks to review, audit, or critique the code produced for a spec, the branch diff, or "review what we built".
+metadata:
+  author: Ahmad Elshowair
+  version: "1.0.0"
+  license: MIT
+  repository: https://github.com/ahmad-elshowair/spec-kit-playbook
 ---
 
 # Post-implementation code review
+
+> **Author:** Ahmad Elshowair · Part of [spec-kit-playbook](https://github.com/ahmad-elshowair/spec-kit-playbook)
 
 Review the CODE a spec produced — not the spec itself (that is `speckit-converge`'s job) and not visual quality (that is the live browser gate). The deliverable is a severity-ranked findings report; nothing gets fixed until the user picks.
 

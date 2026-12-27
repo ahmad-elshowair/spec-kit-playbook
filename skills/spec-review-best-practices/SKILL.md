@@ -1,9 +1,16 @@
 ---
 name: spec-review-best-practices
 description: Review specs and codebases for structural refactoring best practices. Use when reviewing a spec for app structure refactoring, decomposing god components, extracting hooks, creating feature contexts, removing dead code, or planning directory reorganization. Triggers: "review spec", "refactor review", "structure review", "god component", "app structure", "spec review".
+metadata:
+  author: Ahmad Elshowair
+  version: "1.0.0"
+  license: MIT
+  repository: https://github.com/ahmad-elshowair/spec-kit-playbook
 ---
 
 # Spec & Codebase Review Best Practices
+
+> **Author:** Ahmad Elshowair · Part of [spec-kit-playbook](https://github.com/ahmad-elshowair/spec-kit-playbook)
 
 A curated set of best practices distilled from multi-round reviews of real-world TypeScript/React web applications. Apply these when reviewing specs for structural refactors, writing new specs, or auditing codebases.
 
