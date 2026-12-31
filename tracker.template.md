@@ -1,6 +1,6 @@
 # `{{PROJECT_NAME}}` — Spec-Kit Tracker
 
-> **Last Updated:** `{{DATE}}`
+> **Last Updated:** `{{DATE}}` · **Playbook Schema:** `2.0`
 > **Legend:** ⬜ Pending · 🔄 In Progress · ✅ Done · ⏭️ Skipped · 🔁 Superseded
 > **Progress:** Spec-Kit steps complete (`0–9` per feature, adjusted by Size Profile `S / M / L`)
 
@@ -43,3 +43,7 @@
 | `9` | `/speckit-converge` *(+ PR Summary)* | ⬜ Pending | — | |
 
 > **Session Summary (`YYYY-MM-DD`):** *(Append 1–3 lines here at the end of each work session recording exact commit SHA, gate results, and next action.)*
+
+---
+
+> Workflow powered by **Spec-Kit Playbook** by Ahmad Elshowair

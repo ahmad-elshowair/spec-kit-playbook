@@ -1,6 +1,7 @@
 # Project Context — `{{PROJECT_NAME}}`
 
 > **Single Source of Truth:** Copy this file to `project-context.md` once per project. All Spec-Kit prompts reference this file instead of repeating stack, paths, and quality gates in every prompt.
+> **Playbook Schema:** `2.0`
 
 ---
 
@@ -42,6 +43,7 @@ Replace with exact repo scripts run at every Step 8 phase boundary and in Step 9
 - **Unit / Integration Tests:** `{{UNIT_TEST_CMD}}` *(e.g., `pnpm test`)*
 - **End-to-End Tests:** `{{E2E_CMD}}` *(e.g., `pnpm test:e2e`)*
 - **Production Build:** `{{BUILD_CMD}}` *(e.g., `pnpm build`)*
+- **Monorepo Scoped Examples *(optional)*:** `pnpm --filter web typecheck && pnpm --filter web test` · `pnpm --filter api lint && pnpm --filter api test` · `npm test --workspace=packages/core`
 
 ---
 
@@ -56,6 +58,7 @@ Replace with exact repo scripts run at every Step 8 phase boundary and in Step 9
 ## 6. Active Layer 2 Skill Packs (Check Only What This App Uses)
 
 > Reference [skills-catalog.md](./skills-catalog.md). Keep **`≤ 3` skills total per step or Step 8 phase**.
+> **Reproducibility Tip:** If your team uses `skills.sh`, commit `skills-lock.json` and reinstall pinned versions with `npx skills install` (inspect untrusted setup scripts before running — see [guides/skills-install.md](./guides/skills-install.md)).
 
 - **Web Frontend / UI *(Steps 2, 8-UI, 9)*:**
   - [ ] `accessibility`
@@ -91,8 +94,19 @@ Replace with exact repo scripts run at every Step 8 phase boundary and in Step 9
 
 ---
 
-## 8. Local `ai-roster.md` Overrides *(Optional)*
+## 8. AI Tools, Agents & Model Mapping *(Bring Your Own Stack)*
 
-Leave blank to use [ai-roster.md](./ai-roster.md) defaults verbatim, or list project-specific swaps:
+Map each **Cognitive Tier (`T1–T4`)** to whatever AI coding tool, agent, IDE, CLI, cloud model, or local LLM you use (see [ai-roster.md](./ai-roster.md) for optional presets). Base playbooks stay completely tool- and model-agnostic.
 
-- *(Example: `Step 8 UI → Gemini 4 Argon (High)` or `Step 1 → Skip (constitution already v1.0.0)`)*
+| Tier | Typical Role & Steps | Primary Tool / Agent & Model | Default Depth | Fallback *(if unavailable / quota limit)* |
+| :---: | :--- | :--- | :--- | :--- |
+| `T1` | **Architect / Author** *(Steps 1-new, 2, 5, 8D Rescue)* | `{{T1_TOOL_MODEL}}` | `High / Max` | `{{T1_FALLBACK}}` |
+| `T2` | **Auditor / Reviewer** *(Steps 3, 4b, 7, 9A — ≠ Author family)* | `{{T2_TOOL_MODEL}}` | `High / Max` | `{{T2_FALLBACK}}` |
+| `T3` | **Builder** *(Steps 7b, 8A API/DB/E2E, 8B UI/Refactor, 8C Tests)* | `{{T3_TOOL_MODEL}}` | `Low / Medium / High` | `{{T3_FALLBACK}}` |
+| `T4` | **Clerk / Scout** *(Steps 0, 1-patch, 4, 6, 9B Docs)* | `{{T4_TOOL_MODEL}}` | `Low / Medium` | `{{T4_FALLBACK}}` |
+
+> **Two-Brain Rule (`Author ≠ Auditor`):** Whenever possible, map `T2` to a different model family than `T1` / `T3`. **Single-model stack?** Run `T2` in a **fresh chat session** with an explicit adversarial review prompt so prior reasoning does not bias the audit.
+
+---
+
+> Workflow powered by **Spec-Kit Playbook** by Ahmad Elshowair
