@@ -163,7 +163,12 @@ LINK_TARGETS=()
 [[ -f "${REPO_ROOT}/README.md" ]] && LINK_TARGETS+=("${REPO_ROOT}/README.md")
 [[ -f "${REPO_ROOT}/skills-catalog.md" ]] && LINK_TARGETS+=("${REPO_ROOT}/skills-catalog.md")
 for md in "${REPO_ROOT}/guides/"*.md "${REPO_ROOT}/skills/"*/*.md "${REPO_ROOT}/skills/"*/*/*.md; do
-  [[ -f "${md}" ]] && LINK_TARGETS+=("${md}")
+  [[ -f "${md}" ]] || continue
+  # Skip verbatim template copies under skills/*/references/ (parity checked in [3/5])
+  case "${md}" in
+    "${REPO_ROOT}/skills/"*/references/*.md) continue ;;
+  esac
+  LINK_TARGETS+=("${md}")
 done
 
 BROKEN_LINKS=0

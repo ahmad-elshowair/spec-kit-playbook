@@ -272,4 +272,20 @@ Aggregate **Cost & Rework Telemetry Logs** across `playbooks/*.md` (recommended 
 
 ---
 
+## Bundled References & Sync Ownership
+
+So `npx skills add ahmad-elshowair/spec-kit-playbook` works standalone in any repo, canonical templates are bundled inside `references/`:
+
+- [feature-playbook.template.md](references/feature-playbook.template.md) — full playbook template (Profiles `M` / `L`)
+- [feature-playbook-small.template.md](references/feature-playbook-small.template.md) — compact playbook template (Profile `S`)
+- [constitution.starter.md](references/constitution.starter.md) — starter constitution for `init`
+- [project-context.template.md](references/project-context.template.md) — project context template (Schema `2.0`)
+- [tracker.template.md](references/tracker.template.md) — feature tracker template (Schema `2.0`)
+- [pr-summary.template.md](references/pr-summary.template.md) — PR summary template
+- [ai-roster.md](references/ai-roster.md) — cognitive tier architecture & roster quick-ref
+
+The root repository files remain the **single source of truth**. Run `./scripts/sync-skill-refs.sh` before committing template changes; `./scripts/verify-repo.sh` enforces byte-for-byte parity.
+
+---
+
 > Workflow powered by **Spec-Kit Playbook** by Ahmad Elshowair
