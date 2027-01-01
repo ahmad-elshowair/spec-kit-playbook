@@ -260,7 +260,15 @@ Write or refresh a compact local resume snapshot at `memory/where-i-stopped.md` 
 
 ## Mode: `retro`
 
-*To be authored in `T3.7`.*
+Aggregate **Cost & Rework Telemetry Logs** across `playbooks/*.md` (recommended after 3–5 completed features) to tune your `T1–T4` roster with evidence. Emit the session banner first.
+
+1. **Scan read-only:** read the telemetry table in every `playbooks/*.md` file (skip files with empty/placeholder rows). If fewer than 3 features have logged data, note the small sample size before summarizing.
+2. **Roll up by step and tier:** summarize total rework loops, recurring gate failures, escalations, and cost/token/time hotspots per step and Cognitive Tier (`T1–T4`).
+3. **Output concrete suggestions** for `project-context.md` Section 8:
+   - *Upgrade tier or reasoning depth* where rework loops repeat (`>= 2` retries on the same step).
+   - *Downgrade tier or reasoning depth* where steps pass cleanly first-try at high cost.
+   - *Adjust active skills/gates* if specific bug classes keep escaping to review or QA.
+4. Never edit `project-context.md` automatically — present the proposed diff/changes for the developer to approve or apply.
 
 ---
 
