@@ -164,7 +164,46 @@ When working in a team repo, output a copy-ready ~10-line **"Developer Setup"** 
 
 ## Mode: `new`
 
-*To be authored in `T3.3`.*
+Create a new feature or bugfix playbook and register it in `tracker.md`. Emit the session banner first.
+
+### Step 1 — Intake Branch (`Feature` vs. `Bugfix / Hotfix`)
+
+Ask or infer the intake type from the user's input:
+
+- **Feature:**
+  - *Ticket / Brain-Dump ingestion:* accept a GitHub Issue, Linear ticket, or rough notes → extract `TICKET_ID`, kebab-case `slug`, title, use cases, edge cases, and non-goals → ask **only** for missing gaps.
+  - *Guided intake:* if no brief is provided, ask concisely for goal, target personas & core use cases, constitution/governance delta, explicit non-goals/out-of-scope fences, and acceptance targets.
+- **Bugfix / Hotfix:**
+  - Populate `## 0. Feature Brief` with **Reproduction Steps**, **Expected vs. Actual**, **Blast Radius**, and **Regression Test Target** (replacing Personas & Use Cases).
+  - Default to **Profile `S`** (escalate to `M` if auth, DB schema, or security is touched).
+  - Pre-wire `investigate-first` / `diagnosing-bugs` + `surgical-patch` in Step 8.
+
+### Step 2 — 3-Signal Auto-Size Recommender
+
+Score these three yes/no signals and recommend a profile + optional plug-in gates:
+
+1. **DB schema / migration?**
+2. **Auth / payments / security boundary?**
+3. **Greenfield or unfamiliar codebase area?**
+
+| Signals "Yes" | Recommended Profile | Template | Optional Plug-In Gates |
+| :---: | :---: | :--- | :--- |
+| `0` | **`S`** (compact) | `feature-playbook-small.template.md` *(Steps `2→5→8→9`)* | None by default (`--full` overrides to full template) |
+| `1` | **`M`** (standard) | `feature-playbook.template.md` | Enable `Graphify` if unfamiliar; `Floorplan` if UI-heavy |
+| `2–3` | **`L`** (full) | `feature-playbook.template.md` | Recommend `Graphify`, `EGM`, `Archify`, and `Floorplan` as relevant |
+
+Let the developer override the recommended profile or active plug-in gates.
+
+### Step 3 — Dry-Run File Action Preview & Write
+
+Before writing to disk, print a compact preview:
+- `Create` / `Update` / `Skip` for `playbooks/<id>-<slug>.md` (showing chosen profile `S`/`M`/`L` and template) and `tracker.md` (new feature row + per-spec step tracker).
+- Ask for a **single explicit confirmation**.
+
+On confirmation:
+1. Render `playbooks/<id>-<slug>.md` using the selected template (filling `TICKET_ID`, `SLUG`, `PROFILE`, `DATE`, `BRANCH_NAME`, and `PROJECT_NAME` from `project-context.md` when present) and pre-seed **`## 0. Feature Brief`**.
+2. Append the feature row and per-spec step tracker to `tracker.md`.
+3. Never overwrite an existing `playbooks/<id>-<slug>.md`; refuse and report if the target already exists.
 
 ## Mode: `next` / `status`
 
