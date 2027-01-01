@@ -224,7 +224,25 @@ Navigate the active feature or playbook step without guessing. Emit the session 
 
 ## Mode: `doctor`
 
-*To be authored in `T3.5`.*
+Run a read-only setup, hygiene, and drift check across the current repository. Emit the session banner first, then report each check as `PASS`, `WARN`, or `FAIL` with an exact fix command. Never edit files silently.
+
+1. **GitHub Spec-Kit Prerequisite (Check First):** verify `specify` CLI, `.specify/`, and `/speckit-*` commands. If missing, print:
+   ```bash
+   uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
+   specify init --here
+   ```
+2. **Stack-Aware Skill Gap Table:** re-scan repo stack indicators and audit multi-client skill dirs (`.agents/skills/`, `~/.agents/skills/`, `~/.claude/skills/`, `~/.cursor/skills/`, `~/.codex/skills/`, `~/.gemini/skills/`, `~/.zcode/skills/`, `~/.config/opencode/skills/`). Print `✅ Installed` vs. `⬜ Missing (Recommended)` with exact `npx skills add ...` commands, plus optional `npx skills find <tech>` for uncommon stacks outside the curated catalog.
+3. **Supply-Chain Safety & `skills-lock.json` Hygiene:**
+   - Prefer official vendor repositories over forks or clones.
+   - Flag suspicious installed skills: unexpected bundled binaries, obfuscated setup scripts, or untrusted `-kit` registry clones (per Snyk/JFrog *LeaderboardCoup* advisories).
+   - Recommend hash-pinned `skills-lock.json` (`npx skills install`) for reproducible team installs.
+4. **Context-Weight & Skill-Budget Guard:**
+   - Warn if `project-context.md` or `.specify/memory/constitution.md` exceeds `> 200` lines.
+   - Warn if any active playbook Step 8 phase lists `> 3` heavy domain skills.
+5. **Non-Destructive Schema Upgrade Check:** compare `Playbook Schema` in `project-context.md` and `tracker.md` against this skill's version (`2.0`). If older or missing, list **only** newly added optional sections to merge manually — never overwrite user customizations.
+6. **Boundary Hygiene:** verify `.git/info/exclude` (or sibling workspace setting) prevents accidental tracking of `.specify/`, `specs/`, `playbooks/`, `memory/`, `floorplan/`, `graphify-out/`, and `.archify/`. Run `git ls-files` against those paths and flag any tracked matches.
+7. **Quality Gate Drift:** verify commands recorded in `project-context.md` still exist in `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, or `Makefile`.
+8. **Tracker Link Integrity:** verify every playbook link in `tracker.md` resolves to an existing `playbooks/*.md` file.
 
 ## Mode: `handoff`
 
