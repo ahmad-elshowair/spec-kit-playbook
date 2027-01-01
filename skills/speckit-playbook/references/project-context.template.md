@@ -63,25 +63,36 @@ Replace with exact repo scripts run at every Step 8 phase boundary and in Step 9
 - **Web Frontend / UI *(Steps 2, 8-UI, 9)*:**
   - [ ] `accessibility`
   - [ ] `frontend-design` / `design-taste-frontend` / `polish` / `harden`
-  - [ ] `core-web-vitals` / `web-design-guidelines`
-  - [ ] Stack pack: `{{UI_STACK_SKILLS}}` *(e.g., `mui` or `tailwind-design-system` + `shadcn` + `vercel-react-best-practices`)*
-- **Backend / API / DB *(Steps 5, 8-Backend)*:**
-  - [ ] `nodejs-backend-patterns`
+  - [ ] `core-web-vitals` / `web-design-guidelines` / `seo`
+  - [ ] Stack pack: `{{UI_STACK_SKILLS}}` *(e.g., `mui` or `tailwind-design-system` + `shadcn` + `vercel-react-best-practices` / `figma`)*
+- **Backend / API / DB / ORM *(Steps 5, 8-Backend)*:**
+  - [ ] `nodejs-backend-patterns` *(or Python / FastAPI pack via `npx skills find fastapi`)*
   - [ ] `error-handling-patterns`
   - [ ] `typescript-advanced-types`
   - [ ] `database-migration`
-  - [ ] DB host pack: `{{DB_HOST_SKILLS}}` *(e.g., `neon-postgres`, `neon-postgres-egress-optimizer`)*
+  - [ ] DB host / ORM pack: `{{DB_HOST_SKILLS}}` *(e.g., `neon-postgres`, `neon-postgres-egress-optimizer`, `supabase-postgres-best-practices`, `prisma/skills`, `drizzle-best-practices`)*
+- **Mobile / Cross-Platform *(Steps 5, 8-Mobile, 9)*:**
+  - [ ] `expo/skills` *(Expo / React Native full-stack mobile)*
+  - [ ] `app-store-review` *(iOS / macOS / React Native / Expo store compliance)*
+- **Payments & Billing *(Steps 5, 8-Billing, 9)*:**
+  - [ ] Stripe (`stripe agent setup` / `npx skills add https://docs.stripe.com`)
 - **Auth & Security *(Steps 1, 5, 8-Auth, 9)*:**
   - [ ] `security-audit`
   - [ ] Better Auth pack: `better-auth-best-practices`, `better-auth-security-best-practices`, `email-and-password-best-practices`, `organization-best-practices`, `two-factor-authentication-best-practices`
+  - [ ] Auth alternative slot: `auth` *(Clerk / Auth0 / Vercel Auth)*
 - **E2E / Browser QA & Debugging *(Step 8-QA, bugfixes)*:**
-  - [ ] `webapp-testing`
+  - [ ] `webapp-testing` *(optional: `playwright-skill`, `agent-browser`)*
   - [ ] `chrome-devtools` / `a11y-debugging` / `cookie-debugging`
-  - [ ] `diagnosing-bugs` / `investigate-first`
-- **Cloud / CI / AI Features *(Optional)*:**
+  - [ ] `diagnosing-bugs` / `investigate-first` *(optional: `systematic-debugging`)*
+- **Cloud / Containers / CI / AI Features *(Optional)*:**
   - [ ] `github-actions-templates`
   - [ ] Vercel pack: `vercel-cli`, `deployments-cicd`, `env-vars`, `vercel-functions`
-  - [ ] AI / MCP pack: `ai-sdk`, `ai-gateway`, `mcp-builder`, `gemini-api-dev`
+  - [ ] Official vendor cloud/container packs: `cloudflare/skills`, `docker/skills`, `google/skills`, `microsoft/skills` *(or `aws-advisor`)*
+  - [ ] AI / MCP / Evals pack: `ai-sdk`, `ai-gateway`, `mcp-builder`, `gemini-api-dev`, `ai-evals-course/evals-skills`
+- **Workflow / Discovery / Zero-Extra-Repo Add-ons *(Optional)*:**
+  - [ ] `vercel-labs/skills@find-skills` *(live discovery for uncommon stacks)*
+  - [ ] `addyosmani/agent-skills` *(24-skill SDLC pack)* · `obra/superpowers` (`brainstorming`, `finishing-a-development-branch`, `receiving-code-review`) · `codegraph`
+  - [ ] Zero-extra-repo wins: `setup-pre-commit`, `git-advanced-workflows`, `lean-build`
 
 ---
 
