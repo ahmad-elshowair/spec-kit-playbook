@@ -207,7 +207,20 @@ On confirmation:
 
 ## Mode: `next` / `status`
 
-*To be authored in `T3.4`.*
+Navigate the active feature or playbook step without guessing. Emit the session banner first.
+
+1. **Read state (read-only):**
+   - `tracker.md` — identify the active feature row and its playbook path.
+   - The active `playbooks/<id>-<slug>.md` — inspect the Artifact Map / step checklist to find the first pending step or phase.
+   - `project-context.md` Section 8 — resolve the developer's `T1–T4` tool, model, reasoning depth, and fallback mapping (fall back to generic Cognitive Tier + Reasoning Depth labels if unset).
+   - `memory/` plans (e.g., `memory/where-i-stopped.md`) if present — cross-check for paused context or active branch notes.
+2. **Report concisely:**
+   - **Active Feature:** `<TICKET_ID> — <slug>` (Profile `S`/`M`/`L`) and current branch
+   - **Next Pending Step / Phase:** step ID, title, and prerequisite check (note any blocked dependency)
+   - **Recommended Assignment:** Cognitive Tier (`T1–T4`), Tool / Model, Reasoning Depth (`Low / Medium / High / Max`), and **Fallback**
+   - **Session Hygiene:** explicitly state **Fresh chat session required: Yes / No** (always **Yes** when switching Author → Auditor or entering a new phase)
+3. **Print the exact ready-to-paste prompt** copied verbatim from that step/phase in the active playbook.
+4. If no active feature exists in `tracker.md`, prompt the user to run **`new`** (or **`init`** if `project-context.md` is missing).
 
 ## Mode: `doctor`
 
