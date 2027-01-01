@@ -6,7 +6,7 @@ usage() {
   cat <<'EOF'
 Usage: init-feature.sh <ticket-id> <slug> [S|M|L] [--out <dir>]
 
-Generate a pre-configured feature playbook from templates/feature-playbook.template.md.
+Generate a pre-configured feature playbook from templates/ (compact for S, full for M/L).
 
 Arguments:
   <ticket-id>   Alphanumeric ticket/feature identifier (e.g., FEAT-001, BUG-14)
@@ -27,7 +27,8 @@ die() {
 # ───── ARGUMENT PARSING ─────────────────────────────────
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-TEMPLATE_FILE="${REPO_ROOT}/templates/feature-playbook.template.md"
+SMALL_TEMPLATE_FILE="${REPO_ROOT}/templates/feature-playbook-small.template.md"
+FULL_TEMPLATE_FILE="${REPO_ROOT}/templates/feature-playbook.template.md"
 OUT_DIR="${REPO_ROOT}/playbooks"
 
 POSITIONAL=()
@@ -70,11 +71,18 @@ RAW_PROFILE="${POSITIONAL[2]:-M}"
 
 PROFILE="$(printf '%s' "${RAW_PROFILE}" | tr '[:lower:]' '[:upper:]')"
 case "${PROFILE}" in
-  S|M|L) ;;
-  *) die "Invalid profile '${RAW_PROFILE}'. Must be S, M, or L." ;;
+  S)
+    TEMPLATE_FILE="${SMALL_TEMPLATE_FILE}"
+    ;;
+  M|L)
+    TEMPLATE_FILE="${FULL_TEMPLATE_FILE}"
+    ;;
+  *)
+    die "Invalid profile '${RAW_PROFILE}'. Must be S, M, or L."
+    ;;
 esac
 
-[[ -f "${TEMPLATE_FILE}" ]] || die "Template not found: ${TEMPLATE_FILE}"
+[[ -f "${TEMPLATE_FILE}" ]] || die "Template not found for profile '${PROFILE}': ${TEMPLATE_FILE}"
 
 LOWER_ID="$(printf '%s' "${TICKET_ID}" | tr '[:upper:]' '[:lower:]')"
 FEATURE_TITLE="$(printf '%s' "${SLUG}" | awk -F'-' '{
