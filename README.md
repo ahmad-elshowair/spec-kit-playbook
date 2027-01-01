@@ -121,7 +121,7 @@ Keep engineering scaffolding cleanly separated from application source code:
 | [scripts/init-feature.sh](./scripts/init-feature.sh) | Generator script (`--full`, `--out <dir>`, `PROJECT_NAME` auto-read) routing `S` to compact and `M`/`L` to full templates |
 | [scripts/sync-skill-refs.sh](./scripts/sync-skill-refs.sh) | 1-command sync from canonical root templates into `skills/speckit-playbook/references/` |
 | [scripts/verify-repo.sh](./scripts/verify-repo.sh) | Zero-dependency verifier (bash syntax, `/tmp` smoke tests, ref parity, YAML frontmatter, relative Markdown links) |
-| `examples/` | Realistic worked examples (`project-context.example.md` and `feat-001-csv-export.example.md`) *(added in `T5.4`)* |
+| [examples/](./examples/) | Realistic worked examples (`project-context.example.md` and `feat-001-csv-export.example.md`) |
 | `memory/` *(local-only)* | Excluded via `.git/info/exclude` — stores `where-i-stopped.md` handoff snapshots, never committed |
 
 ---
