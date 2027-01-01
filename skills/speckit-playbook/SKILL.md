@@ -78,7 +78,89 @@ Use this mode when a developer asks how the workflow works, what to install firs
 
 ## Mode: `init`
 
-*To be authored in `T3.2`.*
+Bootstrap a repository for Spec-Kit Playbook v2.0. Emit the session banner first, then run these steps in order.
+
+### Step 0 — Prerequisite Gate (GitHub Spec-Kit)
+
+Check whether GitHub Spec-Kit is installed before scanning or writing files:
+- Check for the `specify` CLI (`command -v specify`), `.specify/`, and `/speckit-*` commands.
+- If missing, print the exact install commands and **pause for user confirmation** before continuing:
+  ```bash
+  uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
+  specify init --here
+  ```
+
+### Step 1 — Auto-Scan Repo & Monorepo Detection
+
+Inspect the workspace read-only to pre-fill stack details and exact quality gate commands:
+- Manifests & configs: `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `tsconfig.json`, `Makefile`, CI workflows (`.github/workflows/*`), and existing `.specify/memory/constitution.md`.
+- **Monorepo detection:** check `pnpm-workspace.yaml`, `turbo.json`, `nx.json`, and `package.json` `workspaces`. If present, list workspace packages and record scoped quality gate commands (e.g., `pnpm --filter web typecheck`, `pnpm --filter api test`) instead of only root-level commands.
+- Extract real script names verbatim from manifests; never invent gate commands.
+
+### Step 2 — Stack-Aware Missing Skill Recommender
+
+1. Detect stack indicators: `package.json` deps, `Dockerfile`, `prisma/schema.prisma`, `drizzle.config.*`, `wrangler.toml`, `app.json` (Expo), `stripe` dependency, and cloud/IAC files.
+2. Audit multi-client skill directories (read-only):
+   - Project-local: `.agents/skills/`
+   - User-global: `~/.agents/skills/`, `~/.claude/skills/`, `~/.cursor/skills/`, `~/.codex/skills/`, `~/.gemini/skills/`, `~/.zcode/skills/`, `~/.config/opencode/skills/`
+3. Print a compact **Detected Stack → Skill Gap Table** (`✅ Installed` vs. `⬜ Not Installed (Recommended)`) grouped into:
+   - **(a) Required:** GitHub Spec-Kit (`specify-cli` / `.specify/`)
+   - **(b) Bundled:** `speckit-playbook`, `speckit-code-review`, `spec-review-best-practices`
+   - **(c) Layer 1 Core (Recommended):** lean universal workflow skills
+   - **(d) Layer 2 Stack-Matched (Optional):** only packs matching detected stack indicators, with exact copy-paste `npx skills add ...` commands
+4. For uncommon stacks outside the curated catalog (e.g., Go, Rust, Laravel, Rails, GraphQL, Kubernetes), offer optional live discovery:
+   ```bash
+   npx skills find <tech>
+   ```
+5. **Never auto-install skills silently.** Record only currently installed packs as enabled in `project-context.md`.
+
+### Step 3 — Local-vs-Git Boundary
+
+Ask the developer where Spec-Kit and playbook artifacts should live:
+- **In-repo (local-excluded via `.git/info/exclude`):** queue these exact lines to append (deduplicated):
+  ```text
+  .specify/
+  specs/
+  playbooks/
+  memory/
+  floorplan/
+  graphify-out/
+  .archify/
+  ```
+- **Sibling workspace (outside repo):** record the sibling path in `project-context.md` and leave `.git/info/exclude` untouched.
+
+### Step 4 — Bring-Your-Own AI Roster (`T1–T4`)
+
+Ask open-endedly what AI coding tool(s), agent(s), cloud model(s), or local LLM(s) the developer uses (never restrict to a fixed list). Map them to the 4 cognitive tiers in `project-context.md` Section 8:
+- **`T1 Architect`** — framing, specs, plans, architecture decisions
+- **`T2 Auditor`** — adversarial review, code review, security & drift checks
+- **`T3 Builder`** — scoped implementation & test writing
+- **`T4 Clerk`** — formatting, doc sync, commits, mechanical updates
+
+Enforce the **Two-Brain Rule (`Author ≠ Auditor`)**. If the developer uses a single model family, configure a **fresh-session adversarial fallback** (new session, clean context, different role prompt) for `T2`.
+
+### Step 5 — Constitution Starter (If Missing)
+
+If `.specify/memory/constitution.md` does not exist, offer 3 starter presets built from `constitution.starter.md`:
+1. **Strict Full-Stack Web** — strict typing, accessibility, browser QA, migration safety, comment hygiene
+2. **API / Backend Service** — contract-first APIs, input validation, auth/authz boundaries, integration tests, rollback safety
+3. **Fast Solo Prototype** — lean gates, minimal ceremony, strict secret/data hygiene, clear upgrade triggers
+
+### Step 6 — Dry-Run File Action Preview & Write
+
+Before modifying any file, print a compact preview table:
+- `Create` / `Update` / `Skip` for `project-context.md`, `tracker.md`, `.specify/memory/constitution.md`, and `.git/info/exclude` (showing exact lines to append).
+- Ask for a **single explicit confirmation**.
+
+On confirmation, write the approved files using the canonical templates (`Playbook Schema: 2.0` stamped in both `project-context.md` and `tracker.md`). Skip any file the developer declines or that already exists unless approved for update.
+
+### Step 7 — Team Setup Snippet Export (Optional / Team Mode)
+
+When working in a team repo, output a copy-ready ~10-line **"Developer Setup"** Markdown block for `CONTRIBUTING.md` containing:
+- Required GitHub Spec-Kit install + `specify init --here`
+- Bundled skill install (`npx skills add ahmad-elshowair/spec-kit-playbook`)
+- Required project skills (`npx skills add ...`, or `npx skills install` when `skills-lock.json` is committed)
+- Reminder to run `init` / `doctor` and set their own `T1–T4` mapping in `project-context.md`.
 
 ## Mode: `new`
 
