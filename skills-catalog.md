@@ -48,8 +48,43 @@ Only enable packs that match your project's actual stack, and attach each skill 
 | **Web Frontend / UI** *(React, Vite, Next.js)* | `accessibility`, `frontend-design` *(or `design-taste-frontend` / `polish` / `harden`)*, `core-web-vitals`, `web-design-guidelines`, plus stack match (`vercel-react-best-practices`, `vercel-composition-patterns`, `tailwind-design-system`, `mui`, `shadcn`) | Step 2 (UX/a11y criteria), Step 8 **UI phase**, Step 9 UI review |
 | **Backend / API / Database** *(Node, Express, Postgres)* | `nodejs-backend-patterns`, `error-handling-patterns`, `typescript-advanced-types`, `database-migration`, `neon-postgres`, `neon-postgres-egress-optimizer` *(or `supabase` / `supabase-postgres-best-practices`)* | Step 5 (API/DB plan), Step 8 **Backend/DB phase** |
 | **Auth & Security** *(Login, RBAC, 2FA, Cookies)* | `security-audit`, `better-auth-best-practices`, `better-auth-security-best-practices`, `email-and-password-best-practices`, `organization-best-practices`, `two-factor-authentication-best-practices` | Step 1/5 (security invariants), Step 8 **Auth phase**, Step 9 security audit |
-| **E2E / Browser QA & Debugging** *(Playwright, DevTools)* | `webapp-testing`, `chrome-devtools`, `a11y-debugging`, `cookie-debugging`, `diagnosing-bugs`, `investigate-first` | Step 8 **Testing/QA phase**, bugfix investigations |
-| **Cloud / CI / AI Features** *(Optional)* | `github-actions-templates`, `vercel-cli`, `deployments-cicd`, `env-vars`, `vercel-functions`, `ai-sdk`, `ai-gateway`, `mcp-builder`, `gemini-api-dev` | Only on repos deploying to Vercel, configuring GH Actions, or building AI/MCP features |
+| **E2E / Browser QA & Debugging** *(Playwright, DevTools)* | `webapp-testing`, `chrome-devtools`, `a11y-debugging`, `cookie-debugging`, `diagnosing-bugs`, `investigate-first` *(optional: `playwright-skill`, `agent-browser`)* | Step 8 **Testing/QA phase**, bugfix investigations |
+| **Mobile / Cross-Platform** *(Expo, React Native)* | `expo/skills`, `app-store-review` | Step 5 (mobile plan), Step 8 **Mobile UI phase**, Step 9 store-readiness review |
+| **ORM / Schema Layer** *(Prisma, Drizzle)* | `prisma/skills` *(Prisma 8+: `npx prisma skills sync`)* or `ofershap/drizzle-best-practices` | Step 5 (schema plan), Step 8 **Database/DB phase** |
+| **Payments & Billing** *(Stripe)* | Stripe (`stripe agent setup` / `npx skills add https://docs.stripe.com`) | Step 5 (checkout/webhook plan), Step 8 **Billing phase**, Step 9 security audit |
+| **Python / FastAPI Backend** *(Optional)* | Python / FastAPI backend pack *(e.g. via `npx skills find fastapi`)* | Step 5 (API plan), Step 8 **Backend/API phase** |
+| **Auth Alternatives** *(Clerk, Auth0, Vercel Auth)* | `auth` *(Vercel/Clerk/Auth0 alternative slot to `better-auth-*`)* | Step 1/5 (security invariants), Step 8 **Auth phase**, Step 9 security audit |
+| **Cloud / Containers / CI / AI Features** *(Optional)* | `github-actions-templates`, `vercel-cli`, `deployments-cicd`, `env-vars`, `vercel-functions`, `cloudflare/skills`, `docker/skills`, `google/skills`, `microsoft/skills`, `aws-advisor`, `ai-sdk`, `ai-gateway`, `mcp-builder`, `gemini-api-dev`, `ai-evals-course/evals-skills` | Only on repos deploying to matching cloud/container platforms, configuring GH Actions, or building AI/MCP/eval features |
+
+### Optional Layer 2 Ecosystem Reference
+
+Keep Layer 1 lean — enable these **only** when the project's stack or workflow calls for them (repo links, install commands, and `skills-lock.json` pinning live in [guides/skills-install.md](./guides/skills-install.md)):
+
+- **Official Vendor Packs** *(high trust, vendor-maintained)*:
+  - `prisma/skills` *(Prisma ORM; Prisma 8+: `npx prisma skills sync`)*
+  - `cloudflare/skills` *(Workers, D1, R2, Pages)*
+  - `docker/skills` *(Dockerfiles, Compose, container hygiene)*
+  - `expo/skills` *(Expo / React Native full-stack mobile)*
+  - **Stripe** (`stripe agent setup` / `npx skills add https://docs.stripe.com`) *(Checkout, webhooks, billing)*
+  - `google/skills` *(GCP, Cloud Run, IAM, BigQuery)*
+  - `microsoft/skills` *(Azure / GitHub Copilot ecosystem)*
+- **High-Signal Community / Ecosystem Packs:**
+  - `ofershap/drizzle-best-practices` *(Drizzle ORM)*
+  - `vercel-labs/skills@find-skills` *(`npx skills find <keyword>` live discovery for uncommon stacks)*
+  - `addyosmani/agent-skills` *(24-skill production SDLC pack complementing `addyosmani/web-quality-skills`)*
+  - `tech-leads-club/agent-skills` *(`playwright-skill`, `aws-advisor`, `figma` design-to-code)*
+  - `full-stack-skills/agent-skills` *(`agent-browser`, `codegraph` tree-sitter alternative to Graphify)*
+  - `ai-evals-course/evals-skills` *(LLM evals & trace debugging)*
+- **Zero-Extra-Repo Wins** *(already inside listed Layer 1/2 repos — no new repo to trust)*:
+  - `seo` (`addyosmani/web-quality-skills`)
+  - `setup-pre-commit` (`mattpocock/skills`)
+  - `git-advanced-workflows` (`wshobson/agents`)
+  - `lean-build` (`JuliusBrussee/caveman`)
+- **Additional Optional Workflow Packs:**
+  - `obra/superpowers` (`brainstorming`, `systematic-debugging`, `finishing-a-development-branch`, plus already-referenced `receiving-code-review`)
+  - Python / FastAPI backend pack *(discovered per project stack via `find-skills`)*
+  - Clerk / Auth0 / Vercel `auth` *(alternative slot to `better-auth-*`)*
+  - `app-store-review` *(iOS/macOS/React Native/Expo App Store compliance review)*
 
 ---
 
