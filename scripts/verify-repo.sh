@@ -162,7 +162,8 @@ printf '\n[5/5] Checking internal relative Markdown links...\n'
 LINK_TARGETS=()
 [[ -f "${REPO_ROOT}/README.md" ]] && LINK_TARGETS+=("${REPO_ROOT}/README.md")
 [[ -f "${REPO_ROOT}/skills-catalog.md" ]] && LINK_TARGETS+=("${REPO_ROOT}/skills-catalog.md")
-for md in "${REPO_ROOT}/guides/"*.md "${REPO_ROOT}/skills/"*/*.md "${REPO_ROOT}/skills/"*/*/*.md; do
+[[ -f "${REPO_ROOT}/ai-roster.md" ]] && LINK_TARGETS+=("${REPO_ROOT}/ai-roster.md")
+for md in "${REPO_ROOT}/guides/"*.md "${REPO_ROOT}/examples/"*.md "${REPO_ROOT}/skills/"*/*.md "${REPO_ROOT}/skills/"*/*/*.md; do
   [[ -f "${md}" ]] || continue
   # Skip verbatim template copies under skills/*/references/ (parity checked in [3/5])
   case "${md}" in

@@ -179,8 +179,7 @@ else
   PLAYBOOK_PATH="${OUT_FILE#./}"
 fi
 
-awk \
-  -v project_name="${PROJECT_NAME}" \
+PROJECT_NAME="${PROJECT_NAME}" awk \
   -v ticket_id="${TICKET_ID}" \
   -v slug="${SLUG}" \
   -v title="${FEATURE_TITLE}" \
@@ -215,7 +214,7 @@ function replace_all(str, pat, rep,    pos, out, plen) {
 }
 {
   line = $0
-  line = replace_all(line, "{{PROJECT_NAME}}", project_name)
+  line = replace_all(line, "{{PROJECT_NAME}}", ENVIRON["PROJECT_NAME"])
   line = replace_all(line, "{{TICKET_ID}}", ticket_id)
   line = replace_all(line, "{{SLUG}}", slug)
   line = replace_all(line, "{{FEATURE_TITLE}}", title)

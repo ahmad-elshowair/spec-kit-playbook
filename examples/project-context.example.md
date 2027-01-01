@@ -1,15 +1,31 @@
 # Project Context — `acme-ledger` *(Worked Example)*
 
-- **Playbook Schema:** `2.0`
-- **Project Name:** `acme-ledger`
-- **Target Repo Path:** `../acme-ledger` *(sibling layout — clean application PRs)*
-- **Default Branch:** `main`
-- **Active Constitution:** `.specify/memory/constitution.md` *(SemVer `1.2.0`)*
-- **Tracker Path:** `./tracker.md`
+> **Single Source of Truth:** Copy `project-context.template.md` to `project-context.md` once per project. This worked example mirrors the canonical section layout (`Playbook Schema: 2.0`).
+> **Playbook Schema:** `2.0`
 
 ---
 
-## 1. Tech Stack Summary
+## 1. Project Identity
+
+- **Project Name:** `acme-ledger`
+- **Mode:** `Team Repository`
+- **Role / Lane:** `Full-Stack Engineer`
+- **Default Size Profile:** `M` *(use `S` for small bugfixes, `L` for greenfield/auth/schema builds)*
+
+---
+
+## 2. Workspace & Boundary Paths
+
+- **Application Repo Path:** `../acme-ledger` *(sibling layout — clean application PRs)*
+- **Spec-Kit Root (`.specify/` & `specs/`):** `./` *(sibling workspace outside `../acme-ledger`)*
+- **Default Branch:** `main`
+- **Tracker Path:** `./tracker.md`
+- **Key App Paths:** `src/app/`, `src/components/`, `src/app/api/`, `src/server/services/`, `prisma/`, `tests/`
+- **Curated Visuals Only:** Copy finalized Archify diagrams to `docs/diagrams/` inside `../acme-ledger` only when sharing in docs/PRs.
+
+---
+
+## 3. Technology Stack
 
 - **Frontend:** Next.js `15` (App Router), TypeScript `5`, Tailwind CSS `4`, shadcn/ui
 - **Backend / API:** Next.js Route Handlers (`src/app/api/**`), Zod validation
@@ -20,24 +36,7 @@
 
 ---
 
-## 2. Key Repository Paths
-
-- **App Routes & UI:** `src/app/`, `src/components/`
-- **API Handlers:** `src/app/api/`
-- **Domain Services:** `src/server/services/`
-- **Database Schema & Migrations:** `prisma/schema.prisma`, `prisma/migrations/`
-- **Tests:** `tests/unit/`, `tests/e2e/`
-
----
-
-## 3. Workspace & Git Boundary
-
-- **Mode:** Sibling workspace *(keep `.specify/`, `specs/`, `playbooks/`, and `memory/` outside `../acme-ledger`)*
-- **Curated Visuals Only:** Copy finalized Archify diagrams to `docs/diagrams/` inside `../acme-ledger` only when sharing in docs/PRs.
-
----
-
-## 4. Binding Quality Gates
+## 4. Binding Quality Gates (Deterministic Checks)
 
 Every Step 8 phase and Step 9 convergence runs these commands fresh on the exact commit SHA:
 
@@ -49,12 +48,14 @@ Every Step 8 phase and Step 9 convergence runs these commands fresh on the exact
 
 ---
 
-## 5. Security, Auth & Data Rules
+## 5. Constitution Reference
 
-- Every API route validates input with Zod and enforces `requireOrgSession()` before querying Prisma.
-- Never return raw database errors or stack traces to the client.
-- CSV/export endpoints must neutralize formula injection (`=`, `+`, `-`, `@` leading characters).
-- Schema changes require a Prisma migration reviewed in Step 5 before Step 8 runs.
+- **Active Constitution:** `.specify/memory/constitution.md` *(SemVer `1.2.0`)*
+- **Key Project Rules:**
+  - Every API route validates input with Zod and enforces `requireOrgSession()` before querying Prisma.
+  - Never return raw database errors or stack traces to the client.
+  - CSV/export endpoints must neutralize formula injection (`=`, `+`, `-`, `@` leading characters).
+  - Schema changes require a Prisma migration reviewed in Step 5 before Step 8 runs.
 
 ---
 
