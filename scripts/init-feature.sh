@@ -4,9 +4,10 @@ set -euo pipefail
 # ───── USAGE & CLI HELPERS ──────────────────────────────
 usage() {
   cat <<'EOF'
-Usage: init-feature.sh <ticket-id> <slug> [S|M|L] [--out <dir>]
+Usage: init-feature.sh <ticket-id> <slug> [S|M|L] [--full] [--out <dir>]
 
 Generate a pre-configured feature playbook from templates/ (compact for S, full for M/L).
+If ./project-context.md is present, PROJECT_NAME is auto-read from it.
 
 Arguments:
   <ticket-id>   Alphanumeric ticket/feature identifier (e.g., FEAT-001, BUG-14)
@@ -14,6 +15,7 @@ Arguments:
   [S|M|L]       Size Profile: S (Small), M (Medium, default), L (Large)
 
 Options:
+  --full        Force the full playbook template even when profile is S
   --out <dir>   Output directory (default: <repo-root>/playbooks)
   -h, --help    Show this help message
 EOF
@@ -30,6 +32,7 @@ REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 SMALL_TEMPLATE_FILE="${REPO_ROOT}/templates/feature-playbook-small.template.md"
 FULL_TEMPLATE_FILE="${REPO_ROOT}/templates/feature-playbook.template.md"
 OUT_DIR="${REPO_ROOT}/playbooks"
+FORCE_FULL=false
 
 POSITIONAL=()
 while [[ $# -gt 0 ]]; do
@@ -37,6 +40,10 @@ while [[ $# -gt 0 ]]; do
     -h|--help)
       usage
       exit 0
+      ;;
+    --full)
+      FORCE_FULL=true
+      shift
       ;;
     --out)
       [[ $# -ge 2 ]] || die "--out requires a directory argument"
@@ -72,7 +79,11 @@ RAW_PROFILE="${POSITIONAL[2]:-M}"
 PROFILE="$(printf '%s' "${RAW_PROFILE}" | tr '[:lower:]' '[:upper:]')"
 case "${PROFILE}" in
   S)
-    TEMPLATE_FILE="${SMALL_TEMPLATE_FILE}"
+    if [[ "${FORCE_FULL}" == true ]]; then
+      TEMPLATE_FILE="${FULL_TEMPLATE_FILE}"
+    else
+      TEMPLATE_FILE="${SMALL_TEMPLATE_FILE}"
+    fi
     ;;
   M|L)
     TEMPLATE_FILE="${FULL_TEMPLATE_FILE}"
@@ -83,6 +94,25 @@ case "${PROFILE}" in
 esac
 
 [[ -f "${TEMPLATE_FILE}" ]] || die "Template not found for profile '${PROFILE}': ${TEMPLATE_FILE}"
+
+# Auto-read PROJECT_NAME from ./project-context.md when present; leave token intact if missing/unset
+PROJECT_NAME="{{PROJECT_NAME}}"
+if [[ -f "./project-context.md" ]]; then
+  PARSED_PROJECT_NAME="$(awk '
+    /^- \*\*Project Name:\*\*/ {
+      line = $0
+      sub(/^- \*\*Project Name:\*\*[[:space:]]*/, "", line)
+      sub(/^[`'\''"]/, "", line)
+      sub(/[`'\''"].*$/, "", line)
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+      print line
+      exit
+    }
+  ' "./project-context.md")"
+  if [[ -n "${PARSED_PROJECT_NAME}" && "${PARSED_PROJECT_NAME}" != "{{PROJECT_NAME}}" ]]; then
+    PROJECT_NAME="${PARSED_PROJECT_NAME}"
+  fi
+fi
 
 LOWER_ID="$(printf '%s' "${TICKET_ID}" | tr '[:upper:]' '[:lower:]')"
 FEATURE_TITLE="$(printf '%s' "${SLUG}" | awk -F'-' '{
@@ -150,6 +180,7 @@ else
 fi
 
 awk \
+  -v project_name="${PROJECT_NAME}" \
   -v ticket_id="${TICKET_ID}" \
   -v slug="${SLUG}" \
   -v title="${FEATURE_TITLE}" \
@@ -184,6 +215,7 @@ function replace_all(str, pat, rep,    pos, out, plen) {
 }
 {
   line = $0
+  line = replace_all(line, "{{PROJECT_NAME}}", project_name)
   line = replace_all(line, "{{TICKET_ID}}", ticket_id)
   line = replace_all(line, "{{SLUG}}", slug)
   line = replace_all(line, "{{FEATURE_TITLE}}", title)
