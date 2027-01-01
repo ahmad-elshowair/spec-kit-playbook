@@ -246,7 +246,17 @@ Run a read-only setup, hygiene, and drift check across the current repository. E
 
 ## Mode: `handoff`
 
-*To be authored in `T3.6`.*
+Write or refresh a compact local resume snapshot at `memory/where-i-stopped.md` so developers switching between AI tools (Antigravity, ZCode, Claude Code, Cursor, Codex, Gemini CLI, OpenCode, or any other agent) resume with zero re-explaining. Emit the session banner first.
+
+1. **Verify local exclusion:** confirm `memory/` is listed in `.git/info/exclude` (never commit `memory/` to Git). If missing, warn and ask before appending `memory/`.
+2. **Collect current state:**
+   - Active Git branch, HEAD short SHA, and dirty/uncommitted status (`git status -sb && git log -n 3 --oneline`)
+   - Active feature ID/slug and playbook path from `tracker.md`
+   - Last completed step/task (with commit SHA or `uncommitted`) and the next pending step/task
+   - Open decisions or blockers, if any
+   - The exact ready-to-paste prompt (or command) to resume next
+3. **Write/refresh `memory/where-i-stopped.md`** concisely (under ~30 lines), keeping a single-line timestamped history entry per session.
+4. Confirm to the user that the handoff note is saved and stays local-only.
 
 ## Mode: `retro`
 
