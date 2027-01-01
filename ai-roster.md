@@ -1,74 +1,102 @@
-# AI Roster — Tool, Model & Effort Map
+# AI Roster — Tool-Agnostic Cognitive Tiers & Example Presets
 
-> **Single Control Panel:** Feature prompts reference **Roles** (`Architect`, `Auditor`, `Builder`, `Clerk`) and look up concrete **Best Model, Fallback Model (Unavailable / Quota Limit), and Effort Levels** here. [templates/feature-playbook.template.md](./templates/feature-playbook.template.md) mirrors these defaults inline so newly scaffolded features have them immediately at hand (with `project-context.md` Section 8 overrides taking precedence). Upgrading `GLM-5.4 → GLM-5.5` or `Gemini 4 → Gemini 5` is a **1-line edit** in this file.
+> **Single Control Panel:** Base playbooks and prompts are **tool- and model-agnostic**. They reference **Cognitive Tiers (`T1–T4`)** and **Reasoning Depth (`Low / Medium / High / Max`)** rather than locking you to any specific IDE, agent, or vendor. Map your own stack in [project-context.md](./project-context.template.md) Section 8 (which takes precedence over presets here). Swapping models later is a **1-line edit**.
 
 ---
 
-## 1. The 4 Cognitive Tiers
+## 1. The 4 Cognitive Tiers (`T1–T4`)
 
 Optimize **total delivery cost** (tokens + rework loops + review time), not raw token price.
 
-| Tier | Role | Cognitive Job | Target Token Share |
-| :--- | :--- | :--- | :--- |
-| **T1** | **Architect** | High-leverage decisions where one flaw cascades into hundreds of lines of rework | ~10–15% |
-| **T2** | **Auditor** | Adversarial critique, edge-case hunting, spec↔plan↔code parity (`Author ≠ Auditor`) | ~10–15% |
-| **T3** | **Builder** | Bounded TDD implementation inside an already-locked plan + deterministic gates | ~60–65% |
-| **T4** | **Clerk** | Mechanical transforms, checklists, task slicing, doc/tracker sync, large-context scans | ~10–15% |
+| Tier | Role | Cognitive Job | Typical Steps | Default Depth | Target Token Share |
+| :---: | :--- | :--- | :--- | :--- | :---: |
+| **`T1`** | **Architect / Author** | High-leverage decisions where one flaw cascades into hundreds of lines of rework | `1` (new), `2`, `5`, `8D` Rescue | `High / Max` | ~10–15% |
+| **`T2`** | **Auditor / Reviewer** | Adversarial critique, edge-case hunting, spec↔plan↔code parity (`Author ≠ Auditor`) | `3`, `4b`, `7`, `9A` | `High / Max` | ~10–15% |
+| **`T3`** | **Builder** | Bounded TDD implementation inside an already-locked plan + deterministic gates | `7b`, `8A` (API/DB/E2E), `8B` (UI/Refactor), `8C` (Tests/Lint) | `Low / Medium / High` | ~60–65% |
+| **`T4`** | **Clerk / Scout** | Mechanical transforms, checklists, task slicing, doc/tracker sync, large-context scans | `0`, `1` (patch), `4`, `6`, `9B` | `Low / Medium` | ~10–15% |
 
 ---
 
-## 2. Where Antigravity `Orchestrator` Fits Best
+## 2. Tool- & Model-Agnostic Master Matrix (Steps `0 → 9`)
 
-**`Orchestrator`** runs a two-phase loop inside one session: a strong Planner reads and decides, then hands exact edits/commands to a fast Execution Worker (`Flash`).
-
-- **Use `Orchestrator`** when a step needs **both judgment and multi-file edits/commands**:
-  - **Step 1** (verifying and applying an approved PATCH to an existing constitution)
-  - **Step 7b (`Remediate`)** (applying approved Step 7 findings across `spec.md`, `plan.md`, `tasks.md`, and `checklists/`, with optional switch to direct `Claude Opus 5.5` for `CRITICAL` architecture/security redesigns)
-  - **Step 8** (tight multi-file UI/refactor phases built inside Antigravity where Plan-then-Execute safety matters)
-  - **Step 9** (running final release gates, fixing small review findings, syncing `tasks.md` and `tracker.md`)
-- **Skip `Orchestrator`** when a step is pure reasoning or pure mechanical conversion:
-  - Pure design/critique (`Steps 2, 3, 4b [Turn 1], 5, 7`) → use a direct flagship model (`High` / `XHigh`) to avoid handoff overhead (`Orchestrator` is optional for `Step 4b [Turn 2]` apply & gate). Step 7 (`Analyze`) stays read-only on `spec.md`/`plan.md`/`tasks.md`/`checklists/` and application code, and when findings `≥ 1`, persists its findings report to `specs/<id>-<slug>/analyze.md` and updates the Step 7b prompt in `playbooks/<id>-<slug>.md` with the skills mapped to each finding.
-  - Pure structured conversion (`Steps 4, 6`) → use direct `Gemini Flash` (or `GLM-5.3`) for speed and minimal cost. Step 6 (`Tasks`) also populates the Step 8 Phase Index & Per-Phase Prompts in `playbooks/<id>-<slug>.md` using the Task Category-to-Skill Routing Table.
-
----
-
-## 3. Master Roster (Steps `0 → 9`)
-
-| Step | Tier | Best Tool & Model | Best Effort | Fallback (Unavailable / Limit) & Effort | Notes & Escalation |
+| Step | Cognitive Tier & Role | Default Reasoning Depth | Tool / Model Slot *(from §8)* | Fallback Rule *(unavailable / quota limit)* | Notes & Escalation |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **0. Pre-Spec Audit** | `T4 / Long-Context` | Antigravity — `Gemini 4 Neon / Hydrogen` | **`Medium`** *(or `Low` on `Gemini Flash` if Graphify indexed)* | Antigravity — `Gemini 4 Argon (Medium)` → `Gemini Flash (Medium)` | Bump to `High` on messy monorepos. |
-| **1. Constitution** | `T1` (new)<br>`T4` (patch) | **New repo:** Antigravity — `Claude Opus 5.5`<br>**Verify & Patch:** Antigravity — `Orchestrator` | **New:** `High`<br>**Patch:** `Default` | **New:** Antigravity — `Gemini 4 Neon / Hydrogen (High)`<br>**Patch:** Antigravity — `Gemini 4 Argon (Medium)` → ZCode — `GLM-5.4 (Standard)` | Use `XHigh` only for strict greenfield compliance rules. |
-| **2. Specify** | `T1` *(Author)* | Antigravity — `Claude Opus 5.5` | **`High`** | Antigravity — `Gemini 4 Neon / Hydrogen (High)` → ZCode — `GLM-5.4 (Thinking)` | Bump to `XHigh` for complex multi-role, payment, or security specs. If fallback uses Gemini, flip Step 3/4b to `Claude Opus 5.5` or `GLM-5.4`. |
-| **3. Clarify** | `T2` *(Auditor)* | Antigravity — `Gemini 4 Neon / Hydrogen` | **`XHigh`** | Antigravity — `Gemini 4 Argon (XHigh)` → ZCode — `GLM-5.4 (Thinking)` *(or `Claude Opus 5.5 (XHigh)` if Step 2 used Gemini)* | Deliberate family switch (`Claude → Gemini`); add **EGM** on Profile L / greenfield. |
-| **4. Checklist** | `T4` *(Clerk)* | Antigravity — `Gemini Flash` | **`Low`** | ZCode — `GLM-5.3 (Fast / Low)` → Antigravity — `Gemini 4 Argon (Low)` | Mechanical conversion of locked FR/SC — never needs `Orchestrator` or `High`. |
-| **4b. Reconcile** | `T2` *(Auditor)* | Antigravity — `Gemini 4 Neon / Hydrogen` *(Turn 2 optional: `Orchestrator`)* | **`High`** *(Turn 2 `Orchestrator`: `Default`)* | Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` *(keep opposite Step 2 family)* | 2-turn audit of `checklists/` vs `spec.md` + `constitution.md` before Plan; skip on Profile S; bump to `XHigh` on Profile L. |
-| **5. Plan** | `T1` *(Architect)* | Antigravity — `Claude Opus 5.5` *(or `Gemini 4 Neon / Hydrogen` for UI-heavy)* | **`XHigh`** | Antigravity — `Gemini 4 Neon / Hydrogen (XHigh)` → ZCode — `GLM-5.4 (Thinking)` | Bump to **`Max`** only on Profile L greenfield, auth, or DB migrations; `High` for simple Profile S. |
-| **6. Tasks** | `T4` *(Clerk)* | Antigravity — `Gemini Flash` | **`Low`** | ZCode — `GLM-5.3 (Fast / Low)` → Antigravity — `Gemini 4 Argon (Low)` | Mechanical slicing of locked `plan.md`: generates category-tagged phases in `tasks.md` and auto-populates Step 8 per-phase prompts & category-matched skills in `playbooks/<id>-<slug>.md` (bump to `Medium` on 5+ multi-category phases). |
-| **7. Analyze** | `T2` *(Auditor)* | Antigravity — `Gemini 4 Neon / Hydrogen` *(opposite Step 5 family)* | **`High`** | Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` *(or `Claude Opus 5.5 (High)` if Step 5 used Gemini)* | Read-only on `spec.md`/`plan.md`/`tasks.md`/`checklists/` and app code; verifies Step 8 phase/skill parity alongside `spec/plan/tasks/checklists`; when findings `≥ 1`, writes `CRITICAL/HIGH/MEDIUM/LOW` findings (exact location, project-specific recommendations, best skills) to `specs/<id>-<slug>/analyze.md` and populates Step 7b's prompt in `playbooks/<id>-<slug>.md` with each finding's skills (chat shows brief summary + paths only); bump to `XHigh` on Profile L. |
-| **7b. Remediate** | `T1 / T3` *(Remediator)* | Antigravity — `Orchestrator` *(or direct `Claude Opus 5.5` for `CRITICAL` arch/security redesigns)* | **`Default`** *(`High` / `XHigh` for `CRITICAL` direct model; `Medium` for `MEDIUM`/`LOW` only)* | Antigravity — `Claude Opus 5.5 (High)` → Antigravity — `Gemini 4 Argon (High)` → ZCode — `GLM-5.4 (Thinking)` | Executes approved findings from `specs/<id>-<slug>/analyze.md` (`CRITICAL/HIGH/MEDIUM/LOW`) across spec/plan/tasks/checklists using the per-finding skills pre-populated by Step 7 (`≤ 3`/batch) and re-syncs Step 8 phase prompts if `tasks.md` changes. Skip on Profile S or when Step 7 reports `0` findings. |
-| **8. Implement** *(split by phase)* | `T3` *(Builder)* + `T1` Rescue | **A. Core/API/DB/E2E:** ZCode — `GLM-5.4`<br>**B. Multi-file UI/Refactor:** Antigravity — `Orchestrator`<br>**C. Unit tests/lint:** ZCode — `GLM-5.3`<br>**D. 2-Strike Rescue:** Antigravity — `Claude Opus 5.5` | **A:** `Thinking` (complex) / `Standard` (CRUD)<br>**B:** `Default`<br>**C:** `Fast` / `Low`<br>**D:** **`XHigh` / `Max`** *(1 turn)* | **A:** Antigravity — `Orchestrator (Default)` → `Gemini 4 Argon (Medium / High)`<br>**B:** Antigravity — `Gemini 4 Argon (Medium / High)` → ZCode — `GLM-5.4 (Thinking)`<br>**C:** Antigravity — `Gemini Flash (Low)` → ZCode — `GLM-5.4 (Standard)`<br>**D:** Antigravity — `Gemini 4 Neon / Hydrogen (XHigh)` | Each category-aligned phase gets its own prompt, skills (`≤ 3` heavy), builder track (`8A`/`8B`/`8C`), and fresh chat session. Use ZCode `GLM-5.4` / `5.3` to protect Antigravity quota; use `Orchestrator` for tight multi-file UI/refactor phases. |
-| **9. Converge** | `T2` Review + `T4` Docs | **A. Diff & Security Review:** Antigravity — `Claude Opus 5.5`<br>**B. Gates + Docs/Tracker:** Antigravity — `Orchestrator` | **A:** `High` *(`XHigh` for security/auth)*<br>**B:** `Default` | **A:** Antigravity — `Gemini 4 Neon / Hydrogen (High; XHigh for security/auth)` *(keep opposite Step 8 family)*<br>**B:** Antigravity — `Gemini Flash (Low)` → ZCode — `GLM-5.3 (Fast / Low)` | Enforces **Author (`ZCode GLM`) ≠ Reviewer (`Antigravity Opus`)**. |
+| **0. Pre-Spec Audit** | `T4` Long-Context Scout | `Medium` *(or `Low` if Graphify indexed)* | `T4 Primary` | `T4 Secondary` → `T3 Fast` | Bump to `High` on messy monorepos. |
+| **1. Constitution** | `T1` (new) · `T4` (patch) | **New:** `High` · **Patch:** `Medium` | **New:** `T1 Primary` · **Patch:** `T4 Primary` | **New:** `T1 Secondary` · **Patch:** `T3 Standard` | Use `Max` only for strict greenfield compliance rules. |
+| **2. Specify** | `T1` *(Author)* | `High` *(`Max` for multi-role/payment/sec)* | `T1 Primary` | `T1 Secondary` *(flip `3`/`4b` if family changes)* | Keep `Author ≠ Auditor` with Steps `3` & `4b`. |
+| **3. Clarify** | `T2` *(Auditor)* | `High / Max` | `T2 Primary` | `T2 Secondary` *(keep ≠ Step 2 family)* | Add **EGM** on Profile `L` / greenfield. |
+| **4. Checklist** | `T4` *(Clerk)* | `Low` | `T4 Fast` | `T4 Secondary` → `T3 Fast` | Mechanical conversion of locked FR/SC — never needs `High`/`Max`. |
+| **4b. Reconcile** | `T2` *(Auditor)* | `High` *(`Max` on Profile `L`)* | `T2 Primary` | `T2 Secondary` *(keep ≠ Step 2 family)* | 2-turn audit of `checklists/` vs `spec.md` + `constitution.md` before Plan; skip on Profile `S`. |
+| **5. Plan** | `T1` *(Architect)* | `High / Max` *(`Medium` for Profile `S`)* | `T1 Primary` | `T1 Secondary` *(flip `7` if family changes)* | Bump to `Max` only on Profile `L` greenfield, auth, or DB migrations. |
+| **6. Tasks** | `T4` *(Clerk)* | `Low` *(`Medium` on 5+ phases)* | `T4 Fast` | `T4 Secondary` → `T3 Fast` | Mechanical slicing of locked `plan.md`; populates Step 8 phase prompts & matched skills. |
+| **7. Analyze** | `T2` *(Auditor)* | `High` *(`Max` on `L` / multi-service)* | `T2 Primary` | `T2 Secondary` *(keep ≠ Step 5 family)* | Read-only audit; writes `analyze.md` & updates Step 7b prompt when findings `≥ 1`. |
+| **7b. Remediate** | `T1 / T3` *(Remediator)* | `Medium / High` *(`Max` for `CRITICAL`)* | `T3 Primary` *(or `T1 Primary` for `CRITICAL`)* | `T1 Secondary` → `T3 Secondary` | Applies approved findings using pre-populated skills (`≤ 3`/batch); skip on `S` or `0` findings. |
+| **8. Implement** *(phased)* | `T3` *(Builder)* + `T1` Rescue | **A (API/DB/E2E):** `Medium / High`<br>**B (UI/Refactor):** `Medium`<br>**C (Tests/Lint):** `Low`<br>**D (Rescue):** `Max` | **A:** `T3A Builder`<br>**B:** `T3B Builder`<br>**C:** `T3C Fast`<br>**D:** `T1 Rescue` | **A:** `T3B` → `T3 Secondary`<br>**B:** `T3A` → `T3 Secondary`<br>**C:** `T4 Fast` → `T3A`<br>**D:** `T2 Primary (Max)` | Each category-aligned phase gets its own prompt, skills (`≤ 3` heavy), and **fresh chat session**. |
+| **9. Converge** | `T2` Review + `T4` Docs | **A (Review):** `High` *(`Max` auth/sec)*<br>**B (Gates/Docs):** `Low / Medium` | **A:** `T2 Reviewer`<br>**B:** `T4 Docs` | **A:** `T2 Secondary` *(keep ≠ Step 8 family)*<br>**B:** `T4 Fast` → `T3C Fast` | Enforces `Author (Step 8) ≠ Reviewer (Step 9A)`. |
 
 ---
 
-## 4. Operating Rules
+## 3. Operating Rules
 
-1. **The Two-Brain Rule (`Author ≠ Auditor`):** Never use the same model family to critique a spec, plan, or diff that wrote it (`Claude → Gemini`, `ZCode GLM → Antigravity Opus`). Cross-family review eliminates shared blind spots for zero extra cost.
-2. **Reserve `XHigh` / `Max` for 3 Leverage Moments:** Spend top-end reasoning only on **Step 3 (`Clarify`)**, **Step 5 (`Plan`)**, and **Step 8D (`2-Strike Rescue`) / Step 9A (`Security/Auth Review`)** *(plus `CRITICAL` architecture/security redesigns in Step 7b)*. Never burn `XHigh`/`Max` on checklists, task lists, or tracker updates.
-3. **2-Strike Escalation Rule:** If a Step 8 builder fails the same bug or test twice, **stop looping** — hand the exact error + git diff to `Claude Opus 5.5 (XHigh/Max)` for **1 diagnostic turn**, apply the fix, and drop back to your T3 builder.
-4. **Fallback & Quota Continuity Rule:** When a Best Model is unavailable or hits a quota/rate limit, drop to the row's **Fallback** at its listed effort. If the fallback changes the Author's model family in Steps `2`, `5`, or `8`, flip the paired Auditor/Reviewer in Steps `3`/`4b`, `7`, or `9A` so `Author ≠ Auditor` always holds.
-5. **1-Line Upgrade Rule:** Prompts reference this file and `templates/feature-playbook.template.md` mirrors it; overrides go in `project-context.md` Section 8.
+1. **The Two-Brain Rule (`Author ≠ Auditor`):** Never use the same model family in the same context to critique a spec, plan, or diff it just wrote. Pair different families wherever possible (e.g., `Claude ↔ Gemini`, `Codex/GPT ↔ Claude`, `GLM ↔ Claude/Gemini`).
+   - **Single-Model / Local-LLM Fallback:** If you only have access to one model family, run `T2` in a **brand-new chat session** with an explicit adversarial prompt (*"Assume this artifact has hidden bugs and unmet constraints; prove me wrong with `file:line` evidence"*) so prior reasoning cannot bias the audit.
+2. **Reserve `Max` / Top Reasoning for Leverage Moments:** Spend top-end reasoning only on **Step 3 (`Clarify`)**, **Step 5 (`Plan`)**, **Step 8D (`2-Strike Rescue`)**, **Step 9A (`Security/Auth Review`)**, and `CRITICAL` Step 7b redesigns. Never burn it on checklists, task slicing, or tracker updates.
+3. **2-Strike Escalation Rule:** If a Step 8 builder fails the same bug or test twice, **stop looping** — hand the exact error + `git diff` to `T1 Rescue (Max)` for **1 diagnostic turn**, apply the fix, and drop back to your `T3` builder.
+4. **Fallback & Quota Continuity Rule:** When a Primary model is unavailable or rate-limited, drop to the Fallback slot at its listed depth. If the fallback changes the Author's model family in Steps `2`, `5`, or `8`, flip the paired Auditor/Reviewer in Steps `3`/`4b`, `7`, or `9A` so `Author ≠ Auditor` always holds.
+5. **1-Line Upgrade Rule:** Prompts reference tiers (`T1–T4`), never hardcoded versions; override locally in `project-context.md` Section 8.
 
 ---
 
-## 5. Effort Level Scale
+## 4. Reasoning Depth Scale
 
-| Effort Label | Where Used | Intended Scope |
+| Generic Depth | Intended Scope | Common Tool-Specific Equivalents |
 | :--- | :--- | :--- |
-| **`Low` / `Fast`** | Antigravity `Gemini Flash`, CLI relays, ZCode `GLM-5.3` | Mechanical conversions (`Steps 4, 6`), unit test/lint batches (`Step 8C`), tracker/doc sync |
-| **`Medium`** | Antigravity (`Argon` / `Neon` / `Hydrogen`) | Pre-spec repo audit (`Step 0`), `MEDIUM`/`LOW` remediation (`Step 7b`), standard multi-file edits |
-| **`Default`** | Antigravity `Orchestrator` | Planner + Execution Worker auto-balancing (`Steps 1 Patch, 4b Turn 2, 7b, 8B, 9B`) |
-| **`High`** | Antigravity (`Opus` / `Neon` / `Hydrogen` / `Argon`), CLI relays | Spec authoring (`Step 2`), audits (`Steps 4b, 7`), `CRITICAL`/`HIGH` remediation (`Step 7b`), diff review (`Step 9A`) |
-| **`XHigh`** | Antigravity flagship models, CLI relays | Adversarial clarification (`Step 3`), architecture planning (`Step 5`), security/auth review (`Step 9A`), `2-Strike Rescue` (`Step 8D`) |
-| **`Max`** | Antigravity `Claude Opus 5.5`, CLI relays | Profile L greenfield/auth/DB planning (`Step 5`) and `2-Strike Rescue` (`Step 8D`) only |
-| **ZCode `Fast / Standard / Thinking`** | ZCode app / `~/.zcode/cli/config.json` | `Fast` for lint/tests (`8C`), `Standard` for CRUD (`8A`), `Thinking` for complex API/DB/E2E (`8A`) and fallbacks |
+| **`Low`** | Mechanical conversions (`Steps 4, 6`), unit tests/lint (`8C`), doc/tracker sync (`9B`) | `Fast`, `Low`, `Minimal`, `Flash` |
+| **`Medium`** | Pre-spec repo audit (`Step 0`), CRUD implementation (`8A`), UI/refactor (`8B`), `MEDIUM`/`LOW` fixes (`7b`) | `Standard`, `Medium`, `Default` (planner/executor auto-balance) |
+| **`High`** | Spec authoring (`Step 2`), audits (`Steps 4b, 7`), `CRITICAL`/`HIGH` remediation (`7b`), diff review (`9A`) | `High`, `Thinking`, `Reasoning` |
+| **`Max`** | Complex multi-role/security specs (`2`), adversarial clarify (`3`), Profile `L` planning (`5`), `2-Strike Rescue` (`8D`) | `XHigh`, `Max`, `Deep Think` |
+
+---
+
+## 5. Bring-Your-Own-Stack Mapping (`project-context.md` §8)
+
+Copy and fill this table inside your project's `project-context.md` Section 8:
+
+```markdown
+| Tier | Primary Tool / Agent & Model | Default Depth | Fallback *(unavailable / quota limit)* |
+| :---: | :--- | :--- | :--- |
+| `T1` | `<your-tool> — <flagship-reasoning-model>` | `High / Max` | `<backup-family-model>` |
+| `T2` | `<your-tool> — <different-family-auditor>` | `High / Max` | `<fresh-session-adversarial-fallback>` |
+| `T3` | `<your-tool> — <fast-coding-model>` | `Low / Medium / High` | `<T1-or-secondary-coder>` |
+| `T4` | `<your-tool> — <cheap-fast-model>` | `Low / Medium` | `<T3-fast-mode>` |
+```
+
+---
+
+## 6. Example Presets *(Optional Reference Configurations)*
+
+Pick the preset closest to your setup — or mix and match any tools, agents, cloud models, or local LLMs.
+
+| Preset | `T1` Architect / Author | `T2` Auditor / Reviewer | `T3` Builder | `T4` Clerk / Scout | How Two-Brain Rule (`Author ≠ Auditor`) Applies |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Antigravity + ZCode** *(Ahmad's Reference)* | Antigravity — `Claude Opus 5.5` (`High / Max`) | Antigravity — `Gemini 4 Neon / Hydrogen` (`High / XHigh`) | `A/C`: ZCode `GLM-5.4` / `5.3` · `B`: Antigravity `Orchestrator` | Antigravity — `Gemini Flash` (`Low`) / `Neon` (`Medium` Step 0) | Cross-family: `Claude → Gemini`, `ZCode GLM → Antigravity Opus` |
+| **Claude Code** *(Single-Family)* | Claude Code — `Opus` (`High / Max`) | Claude Code — `Opus` *(fresh session, adversarial prompt)* | Claude Code — `Sonnet` (`Default`) | Claude Code — `Haiku` (`Low`) | **Fresh-session adversarial fallback** (same family, zero shared context) |
+| **Cursor** *(Multi-Model IDE)* | Cursor — `Claude Opus` / `GPT` flagship (`High`) | Cursor — opposite family (`Gemini Pro` / `GPT` / `Claude`) | Cursor — `Sonnet` / `Composer` (Agent mode) | Cursor — fast/small model (`Low`) | Native cross-family switch via Cursor model picker |
+| **OpenAI Codex + Claude** | Codex — flagship reasoning model (`High / Max`) | Claude (`Claude Code` or IDE) — `Opus` (`High`) | Codex — coding model (`Medium / High`) | Small/fast tier (`Low`) | Cross-family: `OpenAI ↔ Anthropic` |
+| **GitHub Copilot** | Copilot — `Claude Opus` / `o`-series reasoning (`High`) | Copilot — opposite model family (`Gemini` / `GPT` / `Claude`) | Copilot — `Sonnet` / `GPT` coding (`Medium`) | Copilot — lightweight/fast model (`Low`) | Cross-family via Copilot Chat model selector |
+| **Gemini CLI + Claude** | Gemini CLI — `Gemini Pro` (`High`) | Claude — `Opus / Sonnet` (`High`) | Gemini CLI — `Gemini Pro / Flash` (`Medium`) | Gemini CLI — `Gemini Flash` (`Low`) | Cross-family: `Google ↔ Anthropic` |
+| **Windsurf / Cline / OpenCode** | Primary reasoning provider via API / BYO-key (`High`) | Secondary provider via BYO-key (`High`) | Fast coding model (`Medium`) | Smallest low-cost model (`Low`) | Cross-family using two configured API providers |
+| **Single-Model / Local-LLM** *(Ollama, LM Studio, llama.cpp)* | Largest local coding/reasoning model (e.g., `Qwen` / `DeepSeek` / `Llama` 32B–70B+) | **Same model in a fresh session** *(adversarial checklist prompt)* | Mid-size local coding model (or same model, `Medium`) | Small local instruct model (`7B–14B`) | **Fresh-session adversarial fallback** + strict deterministic gates (tests/lint/typecheck) |
+
+### Reference Detail: Antigravity + ZCode Preset
+
+For developers using Ahmad's reference preset (**Antigravity** + **ZCode**):
+
+- **Use Antigravity `Orchestrator`** *(Planner + fast `Flash` Execution Worker)* when a step needs **both judgment and multi-file edits/commands**: `Step 1 (Patch)`, `Step 7b (Remediate)`, `Step 8B (UI/Refactor)`, and `Step 9B (Gates/Docs)`.
+- **Skip `Orchestrator`** for pure reasoning (`Steps 2, 3, 4b [Turn 1], 5, 7` → direct flagship `High/XHigh`) and pure mechanical transforms (`Steps 4, 6` → direct `Gemini Flash (Low)` or ZCode `GLM-5.3 (Fast)`).
+- **ZCode Track Mapping:** `Fast` for lint/unit tests (`8C`), `Standard` for CRUD (`8A`), `Thinking` for complex API/DB/E2E (`8A`) and quota fallbacks.
+- **Step 9A Review:** Run `Antigravity — Claude Opus 5.5 (High; XHigh for security/auth)` against `ZCode GLM` diffs to preserve `Author ≠ Reviewer`.
+
+---
+
+> Workflow powered by **Spec-Kit Playbook** by Ahmad Elshowair
