@@ -133,8 +133,18 @@ for skill_file in "${REPO_ROOT}/skills/"*/SKILL.md; do
     }
     in_fm && $0 == "---" { closed = 1; in_fm = 0; next }
     in_fm {
-      if ($0 ~ /^name:[[:space:]]*.+/) has_name = 1
-      if ($0 ~ /^description:[[:space:]]*.+/) has_desc = 1
+      if ($0 ~ /^name:[[:space:]]*.+/) {
+        has_name = 1
+        val = $0
+        sub(/^name:[[:space:]]*/, "", val)
+        if (val !~ /^["'\''|>]/ && index(val, ": ") > 0) bad_scalar = "name"
+      }
+      if ($0 ~ /^description:[[:space:]]*.+/) {
+        has_desc = 1
+        val = $0
+        sub(/^description:[[:space:]]*/, "", val)
+        if (val !~ /^["'\''|>]/ && index(val, ": ") > 0) bad_scalar = "description"
+      }
       if ($0 ~ /^metadata:[[:space:]]*$/) in_meta = 1
       else if (in_meta && $0 ~ /^[^[:space:]]/) in_meta = 0
       if (in_meta && $0 ~ /^[[:space:]]+author:[[:space:]]*.+/) has_author = 1
@@ -143,6 +153,7 @@ for skill_file in "${REPO_ROOT}/skills/"*/SKILL.md; do
       if (!closed) print "unclosed frontmatter"
       else if (!has_name) print "missing name"
       else if (!has_desc) print "missing description"
+      else if (bad_scalar != "") print "unquoted \x27: \x27 in YAML scalar (" bad_scalar ")"
       else if (!has_author) print "missing metadata.author"
       else print "OK"
     }

@@ -1,6 +1,6 @@
 ---
 name: spec-review-best-practices
-description: Review specs and codebases for structural refactoring best practices. Use when reviewing a spec for app structure refactoring, decomposing god components, extracting hooks, creating feature contexts, removing dead code, or planning directory reorganization. Triggers: "review spec", "refactor review", "structure review", "god component", "app structure", "spec review".
+description: 'Review specs and codebases for structural refactoring best practices. Use when reviewing a spec for app structure refactoring, decomposing god components, extracting hooks, creating feature contexts, removing dead code, or planning directory reorganization. Triggers: "review spec", "refactor review", "structure review", "god component", "app structure", "spec review".'
 metadata:
   author: Ahmad Elshowair
   version: "1.0.0"
