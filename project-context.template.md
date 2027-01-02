@@ -1,6 +1,7 @@
 # Project Context — `{{PROJECT_NAME}}`
 
 > **Single Source of Truth:** Copy this file to `project-context.md` once per project. All Spec-Kit prompts reference this file instead of repeating stack, paths, and quality gates in every prompt.
+> **Playbook Schema:** `2.0`
 
 ---
 
@@ -42,6 +43,7 @@ Replace with exact repo scripts run at every Step 8 phase boundary and in Step 9
 - **Unit / Integration Tests:** `{{UNIT_TEST_CMD}}` *(e.g., `pnpm test`)*
 - **End-to-End Tests:** `{{E2E_CMD}}` *(e.g., `pnpm test:e2e`)*
 - **Production Build:** `{{BUILD_CMD}}` *(e.g., `pnpm build`)*
+- **Monorepo Scoped Examples *(optional)*:** `pnpm --filter web typecheck && pnpm --filter web test` · `pnpm --filter api lint && pnpm --filter api test` · `npm test --workspace=packages/core`
 
 ---
 
@@ -56,29 +58,41 @@ Replace with exact repo scripts run at every Step 8 phase boundary and in Step 9
 ## 6. Active Layer 2 Skill Packs (Check Only What This App Uses)
 
 > Reference [skills-catalog.md](./skills-catalog.md). Keep **`≤ 3` skills total per step or Step 8 phase**.
+> **Reproducibility Tip:** If your team uses `skills.sh`, commit `skills-lock.json` and reinstall pinned versions with `npx skills install` (inspect untrusted setup scripts before running — see [guides/skills-install.md](./guides/skills-install.md)).
 
 - **Web Frontend / UI *(Steps 2, 8-UI, 9)*:**
   - [ ] `accessibility`
   - [ ] `frontend-design` / `design-taste-frontend` / `polish` / `harden`
-  - [ ] `core-web-vitals` / `web-design-guidelines`
-  - [ ] Stack pack: `{{UI_STACK_SKILLS}}` *(e.g., `mui` or `tailwind-design-system` + `shadcn` + `vercel-react-best-practices`)*
-- **Backend / API / DB *(Steps 5, 8-Backend)*:**
-  - [ ] `nodejs-backend-patterns`
+  - [ ] `core-web-vitals` / `web-design-guidelines` / `seo`
+  - [ ] Stack pack: `{{UI_STACK_SKILLS}}` *(e.g., `mui` or `tailwind-design-system` + `shadcn` + `vercel-react-best-practices` / `figma`)*
+- **Backend / API / DB / ORM *(Steps 5, 8-Backend)*:**
+  - [ ] `nodejs-backend-patterns` *(or Python / FastAPI pack via `npx skills find fastapi`)*
   - [ ] `error-handling-patterns`
   - [ ] `typescript-advanced-types`
   - [ ] `database-migration`
-  - [ ] DB host pack: `{{DB_HOST_SKILLS}}` *(e.g., `neon-postgres`, `neon-postgres-egress-optimizer`)*
+  - [ ] DB host / ORM pack: `{{DB_HOST_SKILLS}}` *(e.g., `neon-postgres`, `neon-postgres-egress-optimizer`, `supabase-postgres-best-practices`, `prisma/skills`, `drizzle-best-practices`)*
+- **Mobile / Cross-Platform *(Steps 5, 8-Mobile, 9)*:**
+  - [ ] `expo/skills` *(Expo / React Native full-stack mobile)*
+  - [ ] `app-store-review` *(iOS / macOS / React Native / Expo store compliance)*
+- **Payments & Billing *(Steps 5, 8-Billing, 9)*:**
+  - [ ] Stripe (`stripe agent setup` / `npx skills add https://docs.stripe.com`)
 - **Auth & Security *(Steps 1, 5, 8-Auth, 9)*:**
   - [ ] `security-audit`
   - [ ] Better Auth pack: `better-auth-best-practices`, `better-auth-security-best-practices`, `email-and-password-best-practices`, `organization-best-practices`, `two-factor-authentication-best-practices`
+  - [ ] Auth alternative slot: `auth` *(Clerk / Auth0 / Vercel Auth)*
 - **E2E / Browser QA & Debugging *(Step 8-QA, bugfixes)*:**
-  - [ ] `webapp-testing`
+  - [ ] `webapp-testing` *(optional: `playwright-skill`, `agent-browser`)*
   - [ ] `chrome-devtools` / `a11y-debugging` / `cookie-debugging`
-  - [ ] `diagnosing-bugs` / `investigate-first`
-- **Cloud / CI / AI Features *(Optional)*:**
+  - [ ] `diagnosing-bugs` / `investigate-first` *(optional: `systematic-debugging`)*
+- **Cloud / Containers / CI / AI Features *(Optional)*:**
   - [ ] `github-actions-templates`
   - [ ] Vercel pack: `vercel-cli`, `deployments-cicd`, `env-vars`, `vercel-functions`
-  - [ ] AI / MCP pack: `ai-sdk`, `ai-gateway`, `mcp-builder`, `gemini-api-dev`
+  - [ ] Official vendor cloud/container packs: `cloudflare/skills`, `docker/skills`, `google/skills`, `microsoft/skills` *(or `aws-advisor`)*
+  - [ ] AI / MCP / Evals pack: `ai-sdk`, `ai-gateway`, `mcp-builder`, `gemini-api-dev`, `ai-evals-course/evals-skills`
+- **Workflow / Discovery / Zero-Extra-Repo Add-ons *(Optional)*:**
+  - [ ] `vercel-labs/skills@find-skills` *(live discovery for uncommon stacks)*
+  - [ ] `addyosmani/agent-skills` *(24-skill SDLC pack)* · `obra/superpowers` (`brainstorming`, `finishing-a-development-branch`, `receiving-code-review`) · `codegraph`
+  - [ ] Zero-extra-repo wins: `setup-pre-commit`, `git-advanced-workflows`, `lean-build`
 
 ---
 
@@ -91,8 +105,19 @@ Replace with exact repo scripts run at every Step 8 phase boundary and in Step 9
 
 ---
 
-## 8. Local `ai-roster.md` Overrides *(Optional)*
+## 8. AI Tools, Agents & Model Mapping *(Bring Your Own Stack)*
 
-Leave blank to use [ai-roster.md](./ai-roster.md) defaults verbatim, or list project-specific swaps:
+Map each **Cognitive Tier (`T1–T4`)** to whatever AI coding tool, agent, IDE, CLI, cloud model, or local LLM you use (see [ai-roster.md](./ai-roster.md) for optional presets). Base playbooks stay completely tool- and model-agnostic.
 
-- *(Example: `Step 8 UI → Gemini 4 Argon (High)` or `Step 1 → Skip (constitution already v1.0.0)`)*
+| Tier | Typical Role & Steps | Primary Tool / Agent & Model | Default Depth | Fallback *(if unavailable / quota limit)* |
+| :---: | :--- | :--- | :--- | :--- |
+| `T1` | **Architect / Author** *(Steps 1-new, 2, 5, 8D Rescue)* | `{{T1_TOOL_MODEL}}` | `High / Max` | `{{T1_FALLBACK}}` |
+| `T2` | **Auditor / Reviewer** *(Steps 3, 4b, 7, 9A — ≠ Author family)* | `{{T2_TOOL_MODEL}}` | `High / Max` | `{{T2_FALLBACK}}` |
+| `T3` | **Builder** *(Steps 7b, 8A API/DB/E2E, 8B UI/Refactor, 8C Tests)* | `{{T3_TOOL_MODEL}}` | `Low / Medium / High` | `{{T3_FALLBACK}}` |
+| `T4` | **Clerk / Scout** *(Steps 0, 1-patch, 4, 6, 9B Docs)* | `{{T4_TOOL_MODEL}}` | `Low / Medium` | `{{T4_FALLBACK}}` |
+
+> **Two-Brain Rule (`Author ≠ Auditor`):** Whenever possible, map `T2` to a different model family than `T1` / `T3`. **Single-model stack?** Run `T2` in a **fresh chat session** with an explicit adversarial review prompt so prior reasoning does not bias the audit.
+
+---
+
+> Workflow powered by **Spec-Kit Playbook** by Ahmad Elshowair
